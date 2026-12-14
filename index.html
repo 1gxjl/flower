@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GU · 15 — 从云南寄来的一束花</title>
+  <title>GU · 15 — 从云南寄来的一束花 (4.0)</title>
   <style>
     :root {
       --bg-canvas: #F5F5F7;
@@ -16,10 +16,10 @@
       --ink-faint: #AEAEB2;
       --accent: #1D1D1F;
       --accent-hover: #000000;
-      --accent-tint: rgba(0, 0, 0, 0.045);
+      --accent-tint: rgba(0, 0, 0, 0.05);
       --accent-border: rgba(0, 0, 0, 0.14);
       --line: rgba(0, 0, 0, 0.07);
-      --line-strong: rgba(0, 0, 0, 0.12);
+      --line-strong: rgba(0, 0, 0, 0.13);
       --btn-bg: #1D1D1F;
       --btn-ink: #FFFFFF;
       --card-radius: 24px;
@@ -28,7 +28,7 @@
       --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
       --danger: #D70015;
       --danger-soft: rgba(215, 0, 21, 0.06);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -50,7 +50,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px 44px;
+      padding: 20px 16px 48px;
       position: relative;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -59,7 +59,7 @@
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 448px;
       position: relative;
       z-index: 2;
     }
@@ -73,9 +73,9 @@
       transition: background-color 0.55s var(--ease-apple), border-color 0.55s var(--ease-apple), box-shadow 0.55s var(--ease-apple);
     }
 
-    .apple-card.egg-triggered {
-      animation: cardDetent 0.65s var(--ease-apple);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.09), 0 0 0 1.5px rgba(29, 29, 31, 0.16);
+    .apple-card.moment-triggered {
+      animation: cardDetent 0.68s var(--ease-apple);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.09), 0 0 0 1.5px var(--accent-border);
     }
 
     @keyframes cardDetent {
@@ -89,7 +89,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      gap: 8px;
     }
 
     .brand-emblem {
@@ -114,16 +115,23 @@
       display: none;
       align-items: center;
       gap: 7px;
-      background: var(--ink-primary);
-      color: var(--bg-card);
-      padding: 5px 12px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
       user-select: none;
       border: none;
+      max-width: 225px;
       transition: transform 0.2s var(--ease-apple), opacity 0.3s;
+    }
+
+    .music-pill span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .music-pill:active {
@@ -140,6 +148,7 @@
       align-items: flex-end;
       gap: 2px;
       height: 11px;
+      flex-shrink: 0;
     }
 
     .eq-bars span {
@@ -147,7 +156,6 @@
       height: 3px;
       background: currentColor;
       border-radius: 1px;
-      transition: height 0.12s ease;
     }
 
     .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.52s ease-in-out infinite; }
@@ -286,7 +294,7 @@
     .hint {
       font-size: 13.5px;
       color: var(--ink-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.65;
     }
 
@@ -332,9 +340,10 @@
 
     textarea {
       resize: vertical;
-      min-height: 84px;
+      min-height: 78px;
     }
 
+    /* 生日植物信息卡片（常规日期） */
     .birth-card,
     .feedback-reply-box {
       margin-top: 16px;
@@ -346,6 +355,14 @@
       animation: fadeSlideUp 0.45s var(--ease-apple) forwards;
     }
 
+    .birth-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
     .birth-tag,
     .reply-tag {
       font-family: var(--font-mono);
@@ -353,7 +370,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .birth-flower-name {
@@ -378,9 +395,9 @@
     }
 
     /* ============================================================
-       专属彩蛋独立模块：腊肠犬舞台 + 音感脉动（只对触发彩蛋的生日出现）
+       专属日期揭示区（不提前剧透，输入匹配生日时突然浮现）
        ============================================================ */
-    .easter-egg-panel {
+    .date-moment-panel {
       margin-top: 14px;
       padding: 16px 16px 18px;
       border-radius: 18px;
@@ -391,44 +408,45 @@
       overflow: hidden;
     }
 
-    .easter-egg-panel.reveal {
+    .date-moment-panel.reveal {
       display: block;
-      animation: eggPopIn 0.62s var(--ease-apple) forwards;
+      animation: momentPopIn 0.64s var(--ease-apple) forwards;
     }
 
-    @keyframes eggPopIn {
+    @keyframes momentPopIn {
       0% { opacity: 0; transform: translateY(14px) scale(0.96); }
       55% { opacity: 1; transform: translateY(-3px) scale(1.015); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .egg-flash-ring {
+    .moment-flash-ring {
       position: absolute;
       inset: -2px;
       border-radius: 18px;
       pointer-events: none;
-      border: 2px solid rgba(29, 29, 31, 0.28);
+      border: 2px solid var(--accent);
       opacity: 0;
     }
 
-    .easter-egg-panel.pulse-ring .egg-flash-ring {
-      animation: ringExpand 0.9s var(--ease-apple) forwards;
+    .date-moment-panel.pulse-ring .moment-flash-ring {
+      animation: ringExpand 0.92s var(--ease-apple) forwards;
     }
 
     @keyframes ringExpand {
-      0% { opacity: 0.85; transform: scale(0.98); }
+      0% { opacity: 0.7; transform: scale(0.98); }
       100% { opacity: 0; transform: scale(1.03); }
     }
 
-    .egg-header {
+    .moment-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .egg-badge {
+    .moment-badge {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
@@ -439,30 +457,84 @@
       border-radius: 999px;
     }
 
-    .egg-sound-btn {
+    .moment-controls {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border: none;
+    }
+
+    .moment-sound-btn,
+    .moment-file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    .egg-sound-btn:active {
+    .moment-sound-btn {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: none;
+    }
+
+    .moment-file-btn {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--line-strong);
+    }
+
+    .moment-sound-btn:active,
+    .moment-file-btn:active {
       transform: scale(0.95);
+    }
+
+    /* 对应日期的专属花朵 + 腊肠犬互动舞台 */
+    .paired-flower-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .paired-flower-visual {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .paired-flower-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .paired-flower-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 2px;
     }
 
     .dachshund-stage {
       background: var(--bg-elevated);
       border-radius: 14px;
-      padding: 14px 12px 11px;
+      padding: 13px 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -473,15 +545,14 @@
       transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
     }
 
-    /* 跟着节拍微微律动的音感效果 */
     .dachshund-stage.beat-step {
-      transform: scale(1.018);
+      transform: scale(1.016);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     }
 
     .dachshund-svg {
       color: var(--accent);
-      width: 184px;
+      width: 178px;
       height: auto;
       transition: transform 0.22s var(--ease-apple);
     }
@@ -524,15 +595,15 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      height: 18px;
-      margin-top: 8px;
+      height: 16px;
+      margin-top: 6px;
     }
 
     .wave-bar {
       width: 3px;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--ink-primary);
+      background: var(--accent);
       opacity: 0.35;
       transition: height 0.14s ease, opacity 0.14s ease;
     }
@@ -551,24 +622,92 @@
 
     @keyframes wavePulse {
       0%, 100% { height: 4px; }
-      50% { height: 16px; }
+      50% { height: 15px; }
     }
 
-    .egg-caption {
-      margin-top: 6px;
+    .moment-caption {
+      margin-top: 5px;
       font-size: 12px;
       color: var(--ink-muted);
       text-align: center;
       line-height: 1.5;
     }
 
-    .egg-note-box {
-      margin-top: 12px;
-      padding-top: 12px;
+    .moment-track-meta {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .moment-track-meta strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .moment-note-box {
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--line);
       font-size: 13.5px;
       color: var(--ink-body);
-      line-height: 1.78;
+      line-height: 1.75;
+    }
+
+    /* 背面“背后我的留言”两段式结构：我的那句话 + 补充的那一句 */
+    .duet-note-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .duet-line-card {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border-left: 2.5px solid var(--accent);
+    }
+
+    .duet-line-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .duet-line-text {
+      font-size: 13.2px;
+      color: var(--ink-primary);
+      line-height: 1.65;
+    }
+
+    .my-line-editor-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    .my-line-editor-wrap label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .my-line-editor-wrap input {
+      padding: 9px 12px;
+      font-size: 13px;
+      background: var(--bg-elevated);
     }
 
     .reply-text {
@@ -806,7 +945,7 @@
       align-items: center;
       border-bottom: 1px solid var(--line);
       padding-bottom: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .spec-origin {
@@ -1074,7 +1213,7 @@
 
           <button type="button" class="music-pill" id="top-music-pill">
             <span class="eq-bars"><span></span><span></span><span></span></span>
-            <span id="top-music-label">彩蛋旋律 · 播放中</span>
+            <span id="top-music-label">轻音乐 · 播放中</span>
           </button>
         </div>
 
@@ -1152,47 +1291,65 @@
           </div>
         </div>
 
-        <!-- 步骤 2：生日 + 专属彩蛋模版（强化音感触发与律动） -->
+        <!-- 步骤 2：干净自然的生日输入页（不提前剧透隐藏内容） -->
         <div class="step-pane" id="step-2">
           <div class="kicker stagger-1">02 / 06</div>
           <h2 class="step-title stagger-1" id="title-step-2">你的生日是哪天？</h2>
-          <p class="hint stagger-2">顺手记个日子，看看你的生辰植物；如果是特定日子，会直接敲响专属彩蛋。</p>
+          <p class="hint stagger-2">顺手选个日子，看看那天对应的花与花语。</p>
           <div class="input-group stagger-3">
             <input type="date" id="birthday" min="1970-01-01" max="2015-12-31" />
           </div>
 
-          <!-- 普通/通用生辰植物信息 -->
+          <!-- 常规日期的生辰花 + 随机/AI随机库双段式卡片 -->
           <div class="birth-card" id="birth-card">
-            <div class="birth-tag" id="birth-tag">生辰植物</div>
-            <div class="birth-flower-name" id="birth-flower-name"></div>
+            <div class="birth-top-row">
+              <div>
+                <div class="birth-tag" id="birth-tag">生辰花</div>
+                <div class="birth-flower-name" id="birth-flower-name"></div>
+              </div>
+              <div id="birth-flower-icon" style="color: var(--accent); flex-shrink: 0;"></div>
+            </div>
             <div class="birth-lang" id="birth-lang"></div>
             <div class="birth-wish" id="birth-wish"></div>
+            <div class="duet-note-block" id="birth-random-duet" style="margin-top: 12px;">
+              <div class="duet-line-card">
+                <div class="duet-line-label" id="birth-quote-label">一句话</div>
+                <div class="duet-line-text" id="birth-quote-text"></div>
+              </div>
+              <div class="duet-line-card">
+                <div class="duet-line-label">补充的一段话</div>
+                <div class="duet-line-text" id="birth-supplement-text"></div>
+              </div>
+            </div>
           </div>
 
-          <!-- 专属彩蛋独立模块：腊肠犬 + 音感脉动 + 内置音乐 -->
-          <div class="easter-egg-panel" id="easter-egg-panel">
-            <div class="egg-flash-ring"></div>
-            <div class="egg-header">
-              <span class="egg-badge" id="egg-badge">EASTER EGG · 03.28</span>
-              <button type="button" class="egg-sound-btn" id="egg-sound-btn">
-                <span id="egg-sound-icon">❚❚</span>
-                <span id="egg-sound-label">内置旋律 · 播放中</span>
-              </button>
+          <!-- 特定生日输入后突然浮现的专属舞台（仅展示专属原句，不加额外补充） -->
+          <div class="date-moment-panel" id="date-moment-panel">
+            <div class="moment-flash-ring"></div>
+            <div class="moment-header">
+              <span class="moment-badge" id="moment-badge">03.28</span>
+              <div class="moment-controls">
+                <button type="button" class="moment-sound-btn" id="moment-sound-btn">
+                  <span id="moment-sound-icon">❚❚</span>
+                  <span id="moment-sound-label">播放中</span>
+                </button>
+                <button type="button" class="moment-file-btn" id="moment-file-btn" title="导入本地 mp3/m4a/wav">
+                  <span>♪ 换本地歌</span>
+                </button>
+                <input type="file" id="local-song-file-input" accept="audio/*" style="display: none;" />
+              </div>
             </div>
 
-            <div class="dachshund-stage" id="dachshund-stage" title="点一下腊肠犬，敲出音符和摇尾巴">
-              <svg class="dachshund-svg" viewBox="0 0 180 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <path class="dachshund-tail" d="M24 36 C16 26, 12 22, 10 16" />
-                <path d="M24 36 C46 35, 96 35, 124 35 C132 35, 138 25, 144 20 C150 15, 164 16, 168 22 C171 27, 166 33, 157 34 L144 36" />
-                <path class="dachshund-ear" d="M138 22 C133 31, 134 44, 139 47 C144 49, 148 39, 147 28" />
-                <circle cx="154" cy="21" r="1.8" fill="currentColor" stroke="none" />
-                <circle cx="168" cy="22" r="2.2" fill="currentColor" stroke="none" />
-                <path d="M36 36 L34 56 L39 56" />
-                <path d="M48 36 L50 56 L55 56" />
-                <path d="M112 35 L110 56 L115 56" />
-                <path d="M123 35 L125 56 L130 56" />
-                <line x1="20" y1="60" x2="148" y2="60" stroke-width="1.5" stroke-opacity="0.28" />
-              </svg>
+            <div class="paired-flower-card">
+              <div class="paired-flower-visual" id="paired-flower-visual"></div>
+              <div>
+                <div class="paired-flower-title" id="paired-flower-title"></div>
+                <div class="paired-flower-sub" id="paired-flower-sub"></div>
+              </div>
+            </div>
+
+            <div class="dachshund-stage" id="dachshund-stage" title="点一下触发专属音感与互动">
+              <div id="exclusive-art-host" style="width: 100%; display: flex; justify-content: center;"></div>
 
               <div class="sound-wave-strip active" id="sound-wave-strip" aria-hidden="true">
                 <span class="wave-bar"></span>
@@ -1204,10 +1361,15 @@
                 <span class="wave-bar"></span>
               </div>
 
-              <div class="egg-caption" id="egg-caption">彩蛋已敲响 · 点一下腊肠犬弹奏音符并加速摇尾巴</div>
+              <div class="moment-caption" id="moment-caption">点一下画面触发音感与互动</div>
             </div>
 
-            <div class="egg-note-box" id="egg-note-box"></div>
+            <div class="moment-track-meta">
+              <span>当前曲目：<strong id="moment-track-name">专属音感</strong></span>
+              <span id="moment-track-hint">支持导入本地歌</span>
+            </div>
+
+            <div class="moment-note-box" id="moment-note-box"></div>
           </div>
 
           <div class="error-msg" id="err-2">选一下生日再往下走</div>
@@ -1319,11 +1481,11 @@
           </div>
         </div>
 
-        <!-- 步骤 6 -->
+        <!-- 步骤 6：凭证 + 背面“背后我的留言”（我的那句话 + 补充的那一句） -->
         <div class="step-pane" id="step-6">
           <div class="kicker stagger-1">06 / 06</div>
           <h2 class="step-title stagger-1" style="margin-bottom: 6px;">收到，等我挑花寄出</h2>
-          <p class="hint stagger-2" style="margin-bottom: 12px;">点一下卡片能翻面看我留给你的话，顺手截个图把编号留好。</p>
+          <p class="hint stagger-2" style="margin-bottom: 12px;">点一下卡片能翻面看背后的留言，顺手截个图把编号留好。</p>
 
           <div class="flip-stage stagger-3">
             <div class="flip-card" id="receipt-flip-card">
@@ -1352,30 +1514,43 @@
                 </div>
 
                 <div class="spec-line"><span>收花人：</span><strong id="rcpt-name" style="color:var(--ink-primary);">-</strong></div>
-                <div class="spec-line"><span>生辰花：</span><strong id="rcpt-birth-flower" style="color:var(--ink-primary);">-</strong></div>
+                <div class="spec-line"><span>对应花：</span><strong id="rcpt-birth-flower" style="color:var(--ink-primary);">-</strong></div>
                 <div class="spec-line"><span>花材倾向：</span><strong id="rcpt-flower" style="color:var(--ink-primary);">-</strong></div>
                 <div class="spec-line"><span>收花地址：</span><span id="rcpt-addr">-</span></div>
 
-                <div class="flip-hint">↻ 点卡片翻面看古的留言</div>
+                <div class="flip-hint">↻ 点卡片翻面看背后我的留言</div>
               </div>
 
               <div class="specimen-face specimen-back">
                 <div>
                   <div class="spec-head">
-                    <span class="spec-origin">古的手记</span>
+                    <span class="spec-origin">背后我的留言</span>
                     <span class="spec-origin">GU · 15</span>
                   </div>
-                  <div id="rcpt-back-tag" style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); margin-bottom: 10px;">NOTE</div>
-                  <p id="rcpt-back-msg" style="font-size: 13.8px; line-height: 1.85; color: var(--ink-primary);">
-                    地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号或者手机号就能看到走到哪了。
-                  </p>
+
+                  <div class="duet-note-block">
+                    <div class="duet-line-card">
+                      <div class="duet-line-label">我的那句话</div>
+                      <div class="duet-line-text" id="rcpt-my-line">把想说的话留在这句话里，顺着当下的心情写一句就好。</div>
+                    </div>
+                    <div class="duet-line-card">
+                      <div class="duet-line-label">补充的那一句（古）</div>
+                      <div class="duet-line-text" id="rcpt-supplement-line">这一句我帮你接着：花会按时出发，你只管把这一天过得舒展一点。</div>
+                    </div>
+                  </div>
                 </div>
+
                 <div class="flip-hint">↻ 再点一下翻回正面</div>
               </div>
             </div>
           </div>
 
-          <div class="btn-row stagger-4" style="margin-top: 12px;">
+          <div class="my-line-editor-wrap stagger-3">
+            <label for="my-custom-line-input">改写“我的那句话”（卡片背面会同步更新，提交时也会一起存下）：</label>
+            <input type="text" id="my-custom-line-input" placeholder="写下你想说的那句话，比如：希望今年别太累，多去吹吹风" autocomplete="off" />
+          </div>
+
+          <div class="btn-row stagger-4" style="margin-top: 14px;">
             <button type="button" class="btn-back" id="reset-all-btn">再填一份</button>
             <button type="button" class="btn-primary" id="rcpt-track-btn">去查物流</button>
           </div>
@@ -1445,46 +1620,387 @@
     const ADMIN_PASSWORD = "2026";
 
     /* =================================================================
-       【彩蛋模版配置区】
+       【日期与花的对应 + 音乐接入配置区（4.0）】
+       1. 常规日期：按月份匹配对应的花（如三月洋牡丹、四月雏菊、八月向日葵等）。
+       2. 专属日期（SPECIAL_DATE_REVEALS）：
+          输入指定生日（如 "2004-03-28" 或其他日期）时，页面不会提前剧透，
+          而是突然浮现对应的花、腊肠犬音感舞台、音符律动与专属两段式留言。
+       3. 音乐怎么弄进去（从零开始）：
+          - 方式一（免准备文件）：audioUrl 留空 "" 时，自动使用内置合成旋律与和弦。
+          - 方式二（放同级或 music/ 文件夹）：在你的网站/本地目录里建一个 music 文件夹，
+            放入比如 eason.mp3、jay.mp3、english.mp3，然后把 audioUrl 写成 "./music/eason.mp3" 即可。
+          - 方式三（现场选歌）：在页面里点“♪ 换本地歌”，直接从手机/电脑选一首 mp3/m4a/wav 就能立刻听。
        ================================================================= */
-    const BIRTHDAY_EASTER_EGGS = {
+    const FLOWER_MOTIFS = {
+      ranunculus: '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="8"/><circle cx="20" cy="18" r="4"/><path d="M20 26 L20 35"/><path d="M20 31 C14 31 12 27 12 27"/><path d="M20 32 C26 32 28 28 28 28"/></svg>',
+      sunflower:  '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="17" r="5" fill="currentColor" fill-opacity="0.2"/><path d="M20 8 L22 12 L20 14 L18 12 Z"/><path d="M20 26 L22 22 L20 20 L18 22 Z"/><path d="M11 17 L15 15 L17 17 L15 19 Z"/><path d="M29 17 L25 15 L23 17 L25 19 Z"/><path d="M20 26 L20 35"/><path d="M20 31 C15 31 13 28 13 28"/></svg>',
+      tulip:      '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 C12 21 15 24 20 24 C25 24 28 21 28 12 L24 16 L20 10 L16 16 Z"/><path d="M20 24 L20 35"/><path d="M20 30 C25 30 28 26 28 26"/></svg>',
+      lily:       '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="15" r="3"/><path d="M20 12 C17 7 13 9 15 13"/><path d="M23 14 C28 12 29 16 24 17"/><path d="M21 18 C24 23 20 25 19 20"/><path d="M17 17 C12 19 11 15 16 14"/><path d="M20 21 L20 35"/></svg>',
+      daisy:      '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="17" r="3.5"/><ellipse cx="20" cy="10.5" rx="2.3" ry="3.2"/><ellipse cx="20" cy="23.5" rx="2.3" ry="3.2"/><ellipse cx="13.5" cy="17" rx="3.2" ry="2.3"/><ellipse cx="26.5" cy="17" rx="3.2" ry="2.3"/><path d="M20 26.5 L20 35"/></svg>'
+    };
+
+    const SPECIAL_DATE_REVEALS = {
+      "2003-10-03": {
+        badge: "10.03 · 金喇叭",
+        flowerName: "洋桔梗 · Eustoma",
+        flowerSub: "对应 10.03 的花：温柔通透，在人间慢慢走稳每一步。",
+        motif: "tulip",
+        artType: "horn",
+        soundMode: "upbeat",
+        lang: "在人潮与风声里保持清亮，自在前行。",
+        wish: "祝你在尘世中幸福修行，每一步都踏实欢喜。",
+        exactText: "祝福你在尘世中幸福修行",
+        captionIdle: "点一下金喇叭，吹响欢快音符",
+        captionTap: "叮咚 ♪ 金喇叭吹出欢快音符",
+        songTitle: "欢快铜管旋律",
+        audioUrl: ""
+      },
+      "2004-10-03": {
+        badge: "10.03 · 金喇叭",
+        flowerName: "洋桔梗 · Eustoma",
+        flowerSub: "对应 10.03 的花：温柔通透，在人间慢慢走稳每一步。",
+        motif: "tulip",
+        artType: "horn",
+        soundMode: "upbeat",
+        lang: "在人潮与风声里保持清亮，自在前行。",
+        wish: "祝你在尘世中幸福修行，每一步都踏实欢喜。",
+        exactText: "祝福你在尘世中幸福修行",
+        captionIdle: "点一下金喇叭，吹响欢快音符",
+        captionTap: "叮咚 ♪ 金喇叭吹出欢快音符",
+        songTitle: "欢快铜管旋律",
+        audioUrl: ""
+      },
+      "2003-12-21": {
+        badge: "12.21 · 压哨时刻",
+        flowerName: "银莲花 · Anemone",
+        flowerSub: "对应 12.21 的花：冬日里静候出手的笃定与锋芒。",
+        motif: "lily",
+        artType: "lillard",
+        soundMode: "hype",
+        lang: "越到关键时刻，越看得到出手时的冷静。",
+        wish: "愿你每次起跳都有稳稳落地的底气。",
+        exactText: "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
+        captionIdle: "点一下利拉德名场面简笔画，触发高燃脉冲",
+        captionTap: "砰 ♪ 压哨弧线拉满，高燃节拍跳动",
+        songTitle: "高燃脉冲节拍",
+        audioUrl: ""
+      },
       "2004-03-28": {
-        badge: "EASTER EGG · 03.28",
-        flower: "洋牡丹 · Ranunculus",
+        badge: "03.28 · 腊肠犬",
+        flowerName: "洋牡丹 · Ranunculus",
+        flowerSub: "对应 03.28 的花：层层叠叠、不急不躁，自带安静的主场感。",
+        motif: "ranunculus",
+        artType: "dachshund",
+        soundMode: "reflective",
         lang: "在春风里层层舒展，不喧哗，自带主场感。",
         wish: "3月28日生日快乐，愿你新的一岁自在生长，有风也有花。",
-        note: "【03.28 专属彩蛋 · 腊肠犬】这一天触发了专属彩蛋。点一下上面的腊肠犬，看它摇尾巴；旁边按钮控制音乐开关。",
-        backNote: "【03.28 专属手记 · 古】有些偏爱不需要理由。愿你永远保持自己的节奏，坦荡明朗，岁岁常欢愉。",
-        songTitle: "内置轻音乐 · 03.28",
+        exactText: "对不起",
+        captionIdle: "点一下腊肠犬，看它摇尾巴并弹奏音符",
+        captionTap: "叮 ♪ 腊肠犬弹出一颗音符并快速摇尾巴",
+        songTitle: "安静回响旋律",
+        audioUrl: ""
+      },
+      "2004-08-29": {
+        badge: "08.29 · 守护出警",
+        flowerName: "向日葵 · Helianthus",
+        flowerSub: "对应 08.29 的花：炽热坦荡，危急时刻总能稳住阵脚。",
+        motif: "sunflower",
+        artType: "firefighter",
+        soundMode: "siren",
+        lang: "逆风与热浪里，依然守着清醒与担当。",
+        wish: "愿每一次出发都平安归来，一路顺风。",
+        exactText: "兄弟，别开那么快",
+        captionIdle: "点一下消防员徽标，触发警笛与稳健律动",
+        captionTap: "嘟— ♪ 警笛脉冲响起，稳住车速",
+        songTitle: "消防警笛与稳健律动",
+        audioUrl: ""
+      },
+      "2001-12-14": {
+        badge: "12.14 · 青草水牛",
+        flowerName: "银莲花 · Anemone",
+        flowerSub: "对应 12.14 的花：冬日里留存的一抹温润与念想。",
+        motif: "lily",
+        artType: "buffalo",
+        soundMode: "pastoral",
+        lang: "有些时光走远了，但记忆里的草地依然青绿。",
+        wish: "愿你带着怀念的温度，好好过好眼前每一天。",
+        exactText: "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
+        captionIdle: "点一下水牛吃草简笔画，听见草地清音",
+        captionTap: "轻风 ♪ 水牛低头吃草，草叶轻轻晃动",
+        songTitle: "田园草地清音",
+        audioUrl: ""
+      },
+      "2003-08-22": {
+        badge: "08.22 · 黄毛小狗熊",
+        flowerName: "向日葵 · Helianthus",
+        flowerSub: "对应 08.22 的花：像午后阳光一样暖烘烘的小熊。",
+        motif: "sunflower",
+        artType: "cub",
+        soundMode: "warm",
+        lang: "隔着距离也记得彼此的笑声与约定。",
+        wish: "愿下一次见面来得刚刚好，不必太久。",
+        exactText: "狗熊，我们啥时候能再聚呀？",
+        captionIdle: "点一下黄毛小狗熊，敲响温暖小铃铛",
+        captionTap: "叮铃 ♪ 黄毛小狗熊晃了晃耳朵",
+        songTitle: "温暖小铃铛旋律",
+        audioUrl: ""
+      },
+      "2003-12-28": {
+        badge: "12.28 · 赛道飞驰",
+        flowerName: "郁金香 · Tulipa",
+        flowerSub: "对应 12.28 的花：冬夜里蓄力冲线的利落与热烈。",
+        motif: "tulip",
+        artType: "f1",
+        soundMode: "race",
+        lang: "弯道再急，方向盘始终握在自己手里。",
+        wish: "愿好事准时过弯，一路向前不狼狈。",
+        exactText: "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
+        captionIdle: "点一下 F1 赛车，听引擎轰鸣与换挡声",
+        captionTap: "嗡— ♪ 赛车掠过风线，准备冲线",
+        songTitle: "赛道引擎节拍",
         audioUrl: ""
       }
     };
 
+    const RANDOM_DUET_POOL = [
+      {
+        source: "原句",
+        quote: "静中真味至淡至冷",
+        supplement: "闹声退去之后，留下的往往是最耐品的那一口。不用急着把生活填满，安静下来时，连呼吸都变得清楚，慢慢就会听见自己真正想走的路。"
+      },
+      {
+        source: "原句",
+        quote: "你拥有炼金术般的蜕变，点石成金的奇迹",
+        supplement: "那些曾被当作弯路、磨砺甚至普通石子的日子，只要没把你压垮，总会在某个节点长出新的分量。把旧经验拆开重组，原本平淡的时刻也能发光。"
+      },
+      {
+        source: "原句",
+        quote: "As we make our nirvana, sacred, so pure.",
+        supplement: "在喧嚣与执念之外，给自己留出一块不被打扰的净土。不需要宏大的仪式，哪怕是一束花、一段安静的旋律或一次深呼吸，都能让心重新归位。"
+      },
+      {
+        source: "AI 随机库",
+        quote: "晚风路过花市的时候，顺便带走了半天的疲惫。",
+        supplement: "有些累不是因为走得太远，而是太久没有停下来看看脚边。允许自己慢半拍，晚风吹过之后，明天重新出发会轻快很多。"
+      },
+      {
+        source: "AI 随机库",
+        quote: "不必每一朵花都在同一天盛开，各有各的节气。",
+        supplement: "别人的进度条和你的花期并不冲突。只要根扎得稳、水给得够，属于你的那阵风来时，自然会开出最舒展的样子。"
+      },
+      {
+        source: "AI 随机库",
+        quote: "把零碎的好奇心留着，生活就不会彻底变旧。",
+        supplement: "哪怕只是换一条路回家、听一首没听过的曲子，或者认真挑一束喜欢的花，都是在给平凡的日子添一点新的质地。"
+      },
+      {
+        source: "AI 随机库",
+        quote: "情绪像天气一样来去，不需要替每一阵雨定罪。",
+        supplement: "低落或紧绷只是暂时的气压变化，不必急着责怪自己不够好。等云层散开，阳光落下来时，该做的事依然可以稳稳接着做。"
+      }
+    ];
+
+    const EXCLUSIVE_ART_SVGS = {
+      horn: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44 L86 24 L126 12 L126 66 L86 54 L24 34 Z" fill="#F5C542" fill-opacity="0.32"/><ellipse cx="126" cy="39" rx="7" ry="27" fill="#F5C542" fill-opacity="0.45"/><path d="M62 32 L62 46" stroke-width="2.2"/><path d="M140 25 C147 29 147 49 140 53" stroke-width="2"/><path d="M150 20 C160 27 160 51 150 58" stroke-width="1.8"/><line x1="22" y1="68" x2="156" y2="68" stroke-width="1.5" stroke-opacity="0.28"/></svg>',
+      lillard: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M122 22 C96 8 62 12 42 36" stroke-dasharray="4 3" stroke-width="1.8"/><circle cx="42" cy="37" r="6" fill="currentColor" fill-opacity="0.18"/><circle cx="126" cy="24" r="4.5"/><path d="M124 29 L116 44 L128 50 L134 64"/><path d="M116 44 L104 34 L94 27"/><path d="M128 50 L118 65"/><line x1="20" y1="68" x2="164" y2="68" stroke-width="1.5" stroke-opacity="0.35"/></svg>',
+      dachshund: '<svg class="dachshund-svg" viewBox="0 0 180 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="dachshund-tail" d="M24 36 C16 26, 12 22, 10 16" /><path d="M24 36 C46 35, 96 35, 124 35 C132 35, 138 25, 144 20 C150 15, 164 16, 168 22 C171 27, 166 33, 157 34 L144 36" /><path class="dachshund-ear" d="M138 22 C133 31, 134 44, 139 47 C144 49, 148 39, 147 28" /><circle cx="154" cy="21" r="1.8" fill="currentColor" stroke="none" /><circle cx="168" cy="22" r="2.2" fill="currentColor" stroke="none" /><path d="M36 36 L34 56 L39 56" /><path d="M48 36 L50 56 L55 56" /><path d="M112 35 L110 56 L115 56" /><path d="M123 35 L125 56 L130 56" /><line x1="20" y1="60" x2="148" y2="60" stroke-width="1.5" stroke-opacity="0.28" /></svg>',
+      firefighter: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M58 38 C58 21 73 14 92 14 C111 14 126 21 126 38 Z" fill="currentColor" fill-opacity="0.14"/><path d="M48 38 L136 38 L128 44 L56 44 Z"/><path d="M92 14 L92 38"/><circle cx="92" cy="28" r="4"/><path d="M42 26 C36 31 36 45 42 50"/><path d="M142 26 C148 31 148 45 142 50"/><line x1="24" y1="66" x2="160" y2="66" stroke-width="1.5" stroke-opacity="0.28"/></svg>',
+      buffalo: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 36 C48 25 76 24 98 30 C112 34 122 42 126 48 L46 50 Z"/><path class="dachshund-tail" d="M44 38 C35 42 32 50 30 56"/><path d="M126 46 C135 47 142 52 142 58 C136 60 128 58 124 53"/><path d="M128 45 C122 38 124 31 130 30"/><path d="M133 45 C139 38 138 31 132 30"/><path d="M56 50 L54 64"/><path d="M68 50 L68 64"/><path d="M106 50 L106 64"/><path d="M116 50 L118 64"/><path d="M24 65 L34 57 M44 65 L52 58 M78 65 L86 58 M136 65 L146 58" stroke-width="1.7"/></svg>',
+      cub: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="68" cy="22" r="7" fill="#E6A93C" fill-opacity="0.45"/><circle cx="116" cy="22" r="7" fill="#E6A93C" fill-opacity="0.45"/><ellipse cx="92" cy="42" rx="32" ry="23" fill="#E6A93C" fill-opacity="0.35"/><circle cx="80" cy="39" r="2.2" fill="currentColor" stroke="none"/><circle cx="104" cy="39" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="92" cy="47" rx="8" ry="6" fill="#FFF7E4"/><circle cx="92" cy="45" r="2.2" fill="currentColor" stroke="none"/><path d="M87 50 Q92 54 97 50"/></svg>',
+      f1: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44 L54 38 L86 35 L128 38 L158 43 L156 49 L26 49 Z" fill="currentColor" fill-opacity="0.14"/><path d="M22 32 L38 32 L35 44 L22 44 Z"/><path d="M78 35 L88 26 L104 26 L108 36"/><circle cx="52" cy="52" r="10" fill="var(--bg-card)"/><circle cx="134" cy="52" r="10" fill="var(--bg-card)"/><line x1="14" y1="24" x2="56" y2="24" stroke-width="1.5" stroke-opacity="0.45"/><line x1="28" y1="18" x2="72" y2="18" stroke-width="1.5" stroke-opacity="0.3"/></svg>'
+    };
+
+    let activeSoundMode = "reflective";
+
+    function playModePluck(mode) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const scales = {
+        upbeat:     [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50],
+        hype:       [293.66, 440.00, 587.33, 880.00, 587.33, 880.00],
+        reflective: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50],
+        siren:      [587.33, 783.99, 587.33, 880.00],
+        pastoral:   [392.00, 493.88, 587.33, 783.99],
+        warm:       [659.25, 783.99, 987.77, 1174.66],
+        race:       [220.00, 329.63, 440.00, 659.25]
+      };
+      const arr = scales[mode] || scales.reflective;
+      const freq = arr[tapScaleIndex % arr.length];
+      tapScaleIndex++;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = mode === "hype" || mode === "race" ? "sawtooth" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(mode === "hype" || mode === "race" ? 0.042 : 0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function startModeSynth(mode) {
+      stopSynth();
+      usingSynth = true;
+      activeSoundMode = mode || "reflective";
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const patterns = {
+        upbeat: {
+          intervalMs: 1400,
+          beatMs: 420,
+          chords: [
+            [523.25, 659.25, 783.99, 1046.50],
+            [587.33, 739.99, 880.00, 1174.66],
+            [659.25, 783.99, 987.77, 1318.51],
+            [523.25, 659.25, 783.99, 1046.50]
+          ],
+          wave: "triangle",
+          vol: 0.036
+        },
+        hype: {
+          intervalMs: 1100,
+          beatMs: 280,
+          chords: [
+            [293.66, 440.00, 587.33],
+            [329.63, 493.88, 659.25],
+            [392.00, 587.33, 783.99],
+            [440.00, 659.25, 880.00]
+          ],
+          wave: "sawtooth",
+          vol: 0.025
+        },
+        siren: {
+          intervalMs: 1600,
+          beatMs: 400,
+          chords: [
+            [523.25, 783.99],
+            [659.25, 880.00],
+            [523.25, 783.99],
+            [587.33, 880.00]
+          ],
+          wave: "sine",
+          vol: 0.034
+        },
+        pastoral: {
+          intervalMs: 2600,
+          beatMs: 680,
+          chords: [
+            [392.00, 493.88, 587.33],
+            [329.63, 493.88, 659.25],
+            [349.23, 440.00, 587.33],
+            [392.00, 493.88, 587.33]
+          ],
+          wave: "sine",
+          vol: 0.03
+        },
+        warm: {
+          intervalMs: 2100,
+          beatMs: 520,
+          chords: [
+            [523.25, 659.25, 783.99, 987.77],
+            [440.00, 523.25, 659.25, 783.99],
+            [349.23, 440.00, 523.25, 698.46],
+            [392.00, 493.88, 587.33, 783.99]
+          ],
+          wave: "sine",
+          vol: 0.032
+        },
+        race: {
+          intervalMs: 1200,
+          beatMs: 300,
+          chords: [
+            [220.00, 329.63, 440.00],
+            [246.94, 369.99, 493.88],
+            [293.66, 440.00, 587.33],
+            [329.63, 493.88, 659.25]
+          ],
+          wave: "sawtooth",
+          vol: 0.024
+        },
+        reflective: {
+          intervalMs: 2500,
+          beatMs: 625,
+          chords: [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 349.23],
+            [196.00, 246.94, 293.66, 392.00]
+          ],
+          wave: "sine",
+          vol: 0.032
+        }
+      };
+
+      const cfg = patterns[activeSoundMode] || patterns.reflective;
+      let step = 0;
+
+      function tick() {
+        if (!isMusicPlaying || !usingSynth) return;
+        const notes = cfg.chords[step % cfg.chords.length];
+        const now = ctx.currentTime;
+        notes.forEach(function (freq, idx) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = cfg.wave;
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(cfg.vol, now + idx * 0.12 + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + (cfg.intervalMs / 1000) * 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + (cfg.intervalMs / 1000) * 0.95);
+        });
+        step++;
+      }
+
+      tick();
+      stopBeatPulse();
+      const stage = document.getElementById("dachshund-stage");
+      if (stage) {
+        beatTimer = setInterval(function () {
+          if (!isMusicPlaying) return;
+          stage.classList.add("beat-step");
+          setTimeout(function () {
+            stage.classList.remove("beat-step");
+          }, 160);
+        }, cfg.beatMs);
+      }
+      synthTimer = setInterval(tick, cfg.intervalMs);
+    }
+    };
+
     const MONTHLY_FLOWERS = {
-      1:  { flower: "水仙 · Narcissus", lang: "清冷自持，岁首的第一缕暗香。", wish: "一月生日快乐，愿你在安静的时光里积蓄属于自己的锋芒。" },
-      2:  { flower: "紫罗兰 · Viola", lang: "克制的温柔与长久的诚意。", wish: "二月生日快乐，愿春风先一步吹散疲惫。" },
-      3:  { flower: "洋牡丹 · Ranunculus", lang: "春日里悄然舒展的生命力。", wish: "三月生日快乐，昆明的三月满城都是花，愿你这一年也同样舒展。" },
-      4:  { flower: "雏菊 · Bellis", lang: "坦率与不费力的快乐。", wish: "四月生日快乐，愿你永远保有不被世故磨平的好奇心。" },
-      5:  { flower: "铃兰 · Convallaria", lang: "归来的幸福与不动声色的好运。", wish: "五月生日快乐，愿所有期待的事都在初夏慢慢兑现。" },
-      6:  { flower: "栀子 · Gardenia", lang: "盛夏白昼里的一阵清风。", wish: "六月生日快乐，愿你的夏天永远有晚风和好消息。" },
-      7:  { flower: "绣球 · Hydrangea", lang: "丰盈、包容与暖意。", wish: "七月生日快乐，愿你被真诚的人和事稳稳接住。" },
-      8:  { flower: "向日葵 · Helianthus", lang: "永远朝向光亮的坦荡与热忱。", wish: "八月生日快乐，愿你永远有说走就走的底气和生命力。" },
-      9:  { flower: "洋桔梗 · Eustoma", lang: "不变的真诚与柔和的质感。", wish: "九月生日快乐，秋风起时，收获一整个季节的从容。" },
-      10: { flower: "大丽花 · Dahlia", lang: "丰盛、优雅与内心的笃定。", wish: "十月生日快乐，走过的每一步都算数，自在且笃定。" },
-      11: { flower: "郁金香 · Tulipa", lang: "初冬里克制而高级的浪漫。", wish: "十一月生日快乐，微凉天气里依然保有热气腾腾的生活。" },
-      12: { flower: "银莲花 · Anemone", lang: "静候春归的期待与守护。", wish: "十二月生日快乐，把所有遗憾留在过去，轻装迎接新一年。" }
+      1:  { flower: "水仙 · Narcissus", motif: "lily",       lang: "清冷自持，岁首的第一缕暗香。", wish: "一月生日快乐，愿你在安静的时光里积蓄属于自己的锋芒。" },
+      2:  { flower: "紫罗兰 · Viola",    motif: "daisy",      lang: "克制的温柔与长久的诚意。", wish: "二月生日快乐，愿春风先一步吹散疲惫。" },
+      3:  { flower: "洋牡丹 · Ranunculus", motif: "ranunculus", lang: "春日里悄然舒展的生命力。", wish: "三月生日快乐，昆明的三月满城都是花，愿你这一年也同样舒展。" },
+      4:  { flower: "雏菊 · Bellis",     motif: "daisy",      lang: "坦率与不费力的快乐。", wish: "四月生日快乐，愿你永远保有不被世故磨平的好奇心。" },
+      5:  { flower: "铃兰 · Convallaria",motif: "lily",       lang: "归来的幸福与不动声色的好运。", wish: "五月生日快乐，愿所有期待的事都在初夏慢慢兑现。" },
+      6:  { flower: "栀子 · Gardenia",   motif: "ranunculus", lang: "盛夏白昼里的一阵清风。", wish: "六月生日快乐，愿你的夏天永远有晚风和好消息。" },
+      7:  { flower: "绣球 · Hydrangea",  motif: "ranunculus", lang: "丰盈、包容与暖意。", wish: "七月生日快乐，愿你被真诚的人和事稳稳接住。" },
+      8:  { flower: "向日葵 · Helianthus", motif: "sunflower",  lang: "永远朝向光亮的坦荡与热忱。", wish: "八月生日快乐，愿你永远有说走就走的底气和生命力。" },
+      9:  { flower: "洋桔梗 · Eustoma", motif: "tulip",      lang: "不变的真诚与柔和的质感。", wish: "九月生日快乐，秋风起时，收获一整个季节的从容。" },
+      10: { flower: "大丽花 · Dahlia",   motif: "ranunculus", lang: "丰盛、优雅与内心的笃定。", wish: "十月生日快乐，走过的每一步都算数，自在且笃定。" },
+      11: { flower: "郁金香 · Tulipa",   motif: "tulip",      lang: "初冬里克制而高级的浪漫。", wish: "十一月生日快乐，微凉天气里依然保有热气腾腾的生活。" },
+      12: { flower: "银莲花 · Anemone",  motif: "lily",       lang: "静候春归的期待与守护。", wish: "十二月生日快乐，把所有遗憾留在过去，轻装迎接新一年。" }
     };
 
     /* =================================================================
-       【音感引擎：开场敲响和弦 + 旋律循环 + 点腊肠犬弹奏音符】
+       【音感与音频引擎（内置合成旋律 + 外部/本地歌单文件支持）】
        ================================================================= */
     const audioEl = document.getElementById("vip-audio-el");
     let isMusicPlaying = false;
-    let usingSynth = false;
+    let usingSynth = true;
     let synthTimer = null;
     let beatTimer = null;
     let audioCtx = null;
     let activeSongTitle = "内置轻音乐";
+    let customUploadedSongUrl = "";
     let tapScaleIndex = 0;
 
     function ensureAudioCtx() {
@@ -1495,24 +2011,22 @@
       return audioCtx;
     }
 
-    // 彩蛋命中的瞬间：敲响一段有层次的琶音+暖和弦（营造“彩蛋打开”的音感）
-    function playEggFanfare() {
+    // 触发特殊日期时敲响的开场琶音（增强“突然被击中”的音感）
+    function playMomentFanfare() {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const fanfareNotes = [523.25, 659.25, 783.99, 987.77, 1046.50]; // C5 E5 G5 B5 C6
-      fanfareNotes.forEach(function (freq, i) {
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+      notes.forEach(function (freq, i) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = i === fanfareNotes.length - 1 ? "triangle" : "sine";
+        osc.type = i === notes.length - 1 ? "triangle" : "sine";
         const startAt = now + i * 0.085;
-        const dur = i === fanfareNotes.length - 1 ? 0.75 : 0.36;
-
+        const dur = i === notes.length - 1 ? 0.72 : 0.34;
         osc.frequency.setValueAtTime(freq, startAt);
         gain.gain.setValueAtTime(0.0001, startAt);
         gain.gain.exponentialRampToValueAtTime(0.055, startAt + 0.03);
         gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(startAt);
@@ -1520,7 +2034,7 @@
       });
     }
 
-    // 点击腊肠犬时，按五声音阶弹出一颗清脆音符（互动音感）
+    // 点击腊肠犬时按五声音阶弹奏一颗音符
     function playDachshundPluck() {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
@@ -1533,31 +2047,30 @@
       const gain = ctx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.015, now + 0.14);
-
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(0.065, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.3);
     }
 
-    function syncAudioButtons(playing, title) {
+    function syncAudioUI(playing, title) {
       isMusicPlaying = playing;
       if (title) activeSongTitle = title;
 
       const topPill = document.getElementById("top-music-pill");
       const topLabel = document.getElementById("top-music-label");
-      const eggIcon = document.getElementById("egg-sound-icon");
-      const eggLabel = document.getElementById("egg-sound-label");
+      const momentIcon = document.getElementById("moment-sound-icon");
+      const momentLabel = document.getElementById("moment-sound-label");
+      const trackNameEl = document.getElementById("moment-track-name");
       const waveStrip = document.getElementById("sound-wave-strip");
 
       if (topLabel) topLabel.textContent = activeSongTitle + (playing ? " · 播放中" : " · 已暂停");
-      if (eggIcon) eggIcon.textContent = playing ? "❚❚" : "▶";
-      if (eggLabel) eggLabel.textContent = playing ? (activeSongTitle + " · 播放中") : "点击播放旋律";
+      if (momentIcon) momentIcon.textContent = playing ? "❚❚" : "▶";
+      if (momentLabel) momentLabel.textContent = playing ? "播放中" : "已暂停";
+      if (trackNameEl) trackNameEl.textContent = activeSongTitle;
 
       if (playing) {
         topPill.classList.add("playing");
@@ -1587,7 +2100,7 @@
         setTimeout(function () {
           stage.classList.remove("beat-step");
         }, 170);
-      }, 625); // 约 96 BPM 轻快律动
+      }, 625);
     }
 
     function stopSynth() {
@@ -1637,89 +2150,118 @@
       synthTimer = setInterval(tick, 2500);
     }
 
-    function triggerEggEntranceEffects() {
-      const card = document.getElementById("main-apple-card");
-      const panel = document.getElementById("easter-egg-panel");
-
-      card.classList.remove("egg-triggered");
-      void card.offsetWidth;
-      card.classList.add("egg-triggered");
-
-      panel.classList.remove("reveal", "pulse-ring");
-      void panel.offsetWidth;
-      panel.classList.add("reveal", "pulse-ring");
-
-      playEggFanfare();
+    function playAudioSource(src, labelText) {
+      usingSynth = false;
+      stopSynth();
+      audioEl.src = src;
+      syncAudioUI(true, labelText);
+      startBeatPulse();
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          // 浏览器限制或文件未找到时平稳退回内置旋律
+          startSynth();
+        });
+      }
+      audioEl.onerror = function () {
+        if (isMusicPlaying) startSynth();
+      };
     }
 
-    function startEggMusic(eggConfig) {
-      const topPill = document.getElementById("top-music-pill");
-      topPill.classList.add("visible");
-      syncAudioButtons(true, eggConfig.songTitle || "内置轻音乐");
-
-      if (eggConfig.audioUrl) {
-        usingSynth = false;
-        stopSynth();
-        audioEl.src = eggConfig.audioUrl;
-        const p = audioEl.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function () { startSynth(); });
-        }
-        audioEl.onerror = function () {
-          if (isMusicPlaying) startSynth();
-        };
+    function startRevealMusic(config) {
+      document.getElementById("top-music-pill").classList.add("visible");
+      if (customUploadedSongUrl) {
+        playAudioSource(customUploadedSongUrl, activeSongTitle);
+      } else if (config && config.audioUrl) {
+        playAudioSource(config.audioUrl, config.songTitle || "专属曲目");
       } else {
+        syncAudioUI(true, (config && config.songTitle) || "内置轻音乐");
         startSynth();
       }
     }
 
-    function stopEggMusic() {
+    function stopRevealMusic() {
       audioEl.pause();
       audioEl.currentTime = 0;
       stopSynth();
-      usingSynth = false;
       isMusicPlaying = false;
       const topPill = document.getElementById("top-music-pill");
       topPill.classList.remove("visible", "playing");
     }
 
-    function toggleEggMusic() {
-      if (!currentBirthdayInfo || !currentBirthdayInfo.egg) return;
+    function toggleRevealMusic() {
+      if (!currentBirthdayInfo || !currentBirthdayInfo.isSpecial) return;
       if (isMusicPlaying) {
         audioEl.pause();
         stopSynth();
-        syncAudioButtons(false, activeSongTitle);
+        syncAudioUI(false, activeSongTitle);
       } else {
-        syncAudioButtons(true, activeSongTitle);
-        if (usingSynth) startSynth();
-        else audioEl.play().catch(function () { startSynth(); });
+        syncAudioUI(true, activeSongTitle);
+        if (usingSynth) {
+          startSynth();
+        } else {
+          startBeatPulse();
+          audioEl.play().catch(function () { startSynth(); });
+        }
       }
     }
 
-    document.getElementById("top-music-pill").addEventListener("click", toggleEggMusic);
-    document.getElementById("egg-sound-btn").addEventListener("click", toggleEggMusic);
+    document.getElementById("top-music-pill").addEventListener("click", toggleRevealMusic);
+    document.getElementById("moment-sound-btn").addEventListener("click", toggleRevealMusic);
+
+    // 导入本地音乐文件（mp3 / m4a / wav 等）
+    document.getElementById("moment-file-btn").addEventListener("click", function () {
+      document.getElementById("local-song-file-input").click();
+    });
+
+    document.getElementById("local-song-file-input").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (customUploadedSongUrl) {
+        URL.revokeObjectURL(customUploadedSongUrl);
+      }
+      customUploadedSongUrl = URL.createObjectURL(file);
+      const cleanName = file.name.replace(/\.[^/.]+$/, "");
+      document.getElementById("top-music-pill").classList.add("visible");
+      playAudioSource(customUploadedSongUrl, cleanName);
+      showToast("已载入本地歌曲：" + cleanName);
+    });
 
     let excitedTimer = null;
     document.getElementById("dachshund-stage").addEventListener("click", function () {
       const stage = this;
-      const cap = document.getElementById("egg-caption");
-      playDachshundPluck();
+      const cap = document.getElementById("moment-caption");
+      const cfg = currentBirthdayInfo && currentBirthdayInfo.config ? currentBirthdayInfo.config : null;
+      playModePluck(cfg ? cfg.soundMode : "reflective");
       stage.classList.add("excited");
-      cap.textContent = "叮 ♪ 腊肠犬弹出一颗音符并快速摇尾巴";
+      cap.textContent = cfg && cfg.captionTap ? cfg.captionTap : "叮 ♪ 触发了音感互动";
       clearTimeout(excitedTimer);
       excitedTimer = setTimeout(function () {
         stage.classList.remove("excited");
-        cap.textContent = "彩蛋已敲响 · 点一下腊肠犬弹奏音符并加速摇尾巴";
+        cap.textContent = cfg && cfg.captionIdle ? cfg.captionIdle : "点一下画面触发音感与互动";
       }, 1600);
     });
 
     /* =================================================================
-       【主流程状态与数据提交】
+       【主流程状态与背面留言同步】
        ================================================================= */
     let cachedResponses = [];
     let currentBirthdayInfo = null;
     let selectedLinkChoice = "";
     let lastReceiptCode = "";
+    let currentMyLine = "把想说的话留在这句话里，顺着当下的心情写一句就好。";
+    let currentSupplementLine = "古的补充：花会按时出发，你只管把这一天过得舒展一点。";
+
+    function syncBackDuetNote() {
+      document.getElementById("rcpt-my-line").textContent =
+        currentMyLine.trim() || "（还没有写下你的那句话，点下面输入框就能改）";
+      document.getElementById("rcpt-supplement-line").textContent = currentSupplementLine;
+    }
+
+    document.getElementById("my-custom-line-input").addEventListener("input", function () {
+      currentMyLine = this.value;
+      syncBackDuetNote();
+    });
 
     function getHeaders(extra) {
       const headers = Object.assign({
@@ -1815,13 +2357,13 @@
     document.getElementById("birthday").addEventListener("change", function () {
       const val = this.value;
       const birthCard = document.getElementById("birth-card");
-      const eggPanel = document.getElementById("easter-egg-panel");
+      const momentPanel = document.getElementById("date-moment-panel");
 
       if (!val) {
         birthCard.style.display = "none";
-        eggPanel.classList.remove("reveal", "pulse-ring");
+        momentPanel.classList.remove("reveal", "pulse-ring");
         currentBirthdayInfo = null;
-        stopEggMusic();
+        stopRevealMusic();
         return;
       }
 
@@ -1830,43 +2372,83 @@
       const month = parseInt(parts[1], 10);
       const day = parts[2];
 
-      if (BIRTHDAY_EASTER_EGGS[val]) {
-        const egg = BIRTHDAY_EASTER_EGGS[val];
+      if (SPECIAL_DATE_REVEALS[val]) {
+        const cfg = SPECIAL_DATE_REVEALS[val];
         currentBirthdayInfo = {
           date: val,
-          hasEgg: true,
-          egg: egg,
-          flower: egg.flower,
-          lang: egg.lang,
-          wish: egg.wish,
-          backNote: egg.backNote
+          isSpecial: true,
+          config: cfg,
+          flower: cfg.flowerName,
+          lang: cfg.lang,
+          wish: cfg.wish
         };
 
+        // 专属日期：只保留用户原句，不追加任何额外补充段落
+        currentMyLine = cfg.exactText;
+        currentSupplementLine = "（此日期为专属原句，未添加额外补充。）";
+        document.getElementById("my-custom-line-input").value = cfg.exactText;
+        syncBackDuetNote();
+
         birthCard.style.display = "none";
-        document.getElementById("egg-badge").textContent = egg.badge;
-        document.getElementById("egg-note-box").textContent = egg.note;
-        triggerEggEntranceEffects();
-        startEggMusic(egg);
+        document.getElementById("moment-badge").textContent = cfg.badge;
+        document.getElementById("paired-flower-visual").innerHTML = FLOWER_MOTIFS[cfg.motif] || FLOWER_MOTIFS.ranunculus;
+        document.getElementById("paired-flower-title").textContent = cfg.flowerName;
+        document.getElementById("paired-flower-sub").textContent = cfg.flowerSub;
+        document.getElementById("exclusive-art-host").innerHTML = EXCLUSIVE_ART_SVGS[cfg.artType] || EXCLUSIVE_ART_SVGS.dachshund;
+        document.getElementById("moment-caption").textContent = cfg.captionIdle;
+        document.getElementById("moment-note-box").textContent = cfg.exactText;
+
+        const card = document.getElementById("main-apple-card");
+        card.classList.remove("moment-triggered");
+        void card.offsetWidth;
+        card.classList.add("moment-triggered");
+
+        momentPanel.classList.remove("reveal", "pulse-ring");
+        void momentPanel.offsetWidth;
+        momentPanel.classList.add("reveal", "pulse-ring");
+
+        playMomentFanfare();
+        activeSoundMode = cfg.soundMode || "reflective";
+        document.getElementById("top-music-pill").classList.add("visible");
+        if (customUploadedSongUrl) {
+          playAudioSource(customUploadedSongUrl, activeSongTitle);
+        } else if (cfg.audioUrl) {
+          playAudioSource(cfg.audioUrl, cfg.songTitle || "专属曲目");
+        } else {
+          syncAudioUI(true, cfg.songTitle || "专属音感");
+          startModeSynth(activeSoundMode);
+        }
       } else {
         const mInfo = MONTHLY_FLOWERS[month] || MONTHLY_FLOWERS[3];
         const mmdd = (month < 10 ? "0" + month : month) + "." + day;
+        const seedIdx = (month * 7 + parseInt(day, 10)) % RANDOM_DUET_POOL.length;
+        const pickedDuet = RANDOM_DUET_POOL[seedIdx];
+
         currentBirthdayInfo = {
           date: val,
-          hasEgg: false,
-          egg: null,
+          isSpecial: false,
+          config: null,
           flower: mInfo.flower,
           lang: mInfo.lang,
-          wish: mInfo.wish,
-          backNote: ""
+          wish: mInfo.wish
         };
 
-        eggPanel.classList.remove("reveal", "pulse-ring");
-        document.getElementById("birth-tag").textContent = mmdd + " · 生辰植物";
+        currentMyLine = pickedDuet.quote;
+        currentSupplementLine = pickedDuet.supplement;
+        document.getElementById("my-custom-line-input").value = pickedDuet.quote;
+        syncBackDuetNote();
+
+        momentPanel.classList.remove("reveal", "pulse-ring");
+        document.getElementById("birth-tag").textContent = mmdd + " · 对应生辰花";
         document.getElementById("birth-flower-name").textContent = mInfo.flower;
+        document.getElementById("birth-flower-icon").innerHTML = FLOWER_MOTIFS[mInfo.motif] || FLOWER_MOTIFS.ranunculus;
         document.getElementById("birth-lang").textContent = mInfo.lang;
         document.getElementById("birth-wish").textContent = mInfo.wish;
+        document.getElementById("birth-quote-label").textContent = pickedDuet.source;
+        document.getElementById("birth-quote-text").textContent = pickedDuet.quote;
+        document.getElementById("birth-supplement-text").textContent = pickedDuet.supplement;
         birthCard.style.display = "block";
-        stopEggMusic();
+        stopRevealMusic();
       }
     });
 
@@ -1999,7 +2581,9 @@
 
       const specimenCode = generateSpecimenCode();
       const birthFlowerName = currentBirthdayInfo ? currentBirthdayInfo.flower : "";
-      const hasEgg = currentBirthdayInfo ? currentBirthdayInfo.hasEgg : false;
+      const isSpecial = currentBirthdayInfo ? currentBirthdayInfo.isSpecial : false;
+
+      syncBackDuetNote();
 
       const payload = {
         answers: {
@@ -2007,7 +2591,10 @@
           nickname: nickname,
           birthday: birthday,
           birth_flower: birthFlowerName,
-          has_egg: hasEgg,
+          has_egg: isSpecial,
+          my_line: currentMyLine,
+          supplement_line: currentSupplementLine,
+          song_title: activeSongTitle,
           phone: phone,
           address: address,
           flower: flower,
@@ -2037,17 +2624,9 @@
         document.getElementById("rcpt-birth-flower").textContent = birthFlowerName || "春日限定";
         document.getElementById("rcpt-flower").textContent = flower;
         document.getElementById("rcpt-addr").textContent = address;
-
-        if (hasEgg && currentBirthdayInfo.egg) {
-          document.getElementById("rcpt-brand").textContent = currentBirthdayInfo.egg.badge;
-          document.getElementById("rcpt-back-tag").textContent = currentBirthdayInfo.egg.badge;
-          document.getElementById("rcpt-back-msg").textContent = currentBirthdayInfo.backNote;
-        } else {
-          document.getElementById("rcpt-brand").textContent = "GU · 15";
-          document.getElementById("rcpt-back-tag").textContent = "TO " + nickname;
-          document.getElementById("rcpt-back-msg").textContent =
-            "地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号「" + specimenCode + "」或者手机号就能看到走到哪了。";
-        }
+        document.getElementById("rcpt-brand").textContent = isSpecial && currentBirthdayInfo.config
+          ? currentBirthdayInfo.config.badge
+          : "GU · 15";
 
         document.getElementById("receipt-flip-card").classList.remove("flipped");
         goStep(6);
@@ -2080,7 +2659,7 @@
       document.getElementById("nickname").value = "";
       document.getElementById("birthday").value = "";
       document.getElementById("birth-card").style.display = "none";
-      document.getElementById("easter-egg-panel").classList.remove("reveal", "pulse-ring");
+      document.getElementById("date-moment-panel").classList.remove("reveal", "pulse-ring");
       document.getElementById("flower").value = "";
       document.getElementById("phone").value = "";
       document.getElementById("address").value = "";
@@ -2092,7 +2671,7 @@
       document.getElementById("custom-rating-input").value = "";
       document.getElementById("feedback-reply-box").style.display = "none";
       currentBirthdayInfo = null;
-      stopEggMusic();
+      stopRevealMusic();
       goStep(0);
     });
 
@@ -2261,8 +2840,8 @@
             month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
           });
           const taboos = Array.isArray(a.taboos) ? a.taboos : [];
-          const eggBadge = a.has_egg
-            ? '<div class="vip-pill">彩蛋 (' + escapeHtml(a.birthday) + ')</div>'
+          const specialBadge = a.has_egg
+            ? '<div class="vip-pill">专属 (' + escapeHtml(a.birthday) + ')</div>'
             : "";
           const tabooHtml = taboos.length > 0
             ? '<div class="alert-badge">忌口：' + escapeHtml(taboos.join("；")) + '</div>'
@@ -2274,8 +2853,10 @@
               '<div class="resp-top"><div><span class="resp-name">' + escapeHtml(a.nickname || "未命名") + '</span>' +
               (a.code ? '<span class="code-pill">' + escapeHtml(a.code) + '</span>' : '') + '</div>' +
               '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">' + timeStr + '</span></div>' +
-              eggBadge + tabooHtml +
-              '<div class="resp-row"><span class="resp-label">生日 / 生辰花：</span>' + escapeHtml(a.birthday || "-") + (a.birth_flower ? "（" + escapeHtml(a.birth_flower) + "）" : "") + '</div>' +
+              specialBadge + tabooHtml +
+              '<div class="resp-row"><span class="resp-label">生日 / 对应花：</span>' + escapeHtml(a.birthday || "-") + (a.birth_flower ? "（" + escapeHtml(a.birth_flower) + "）" : "") + '</div>' +
+              (a.my_line ? '<div class="resp-row"><span class="resp-label">我的那句话：</span>' + escapeHtml(a.my_line) + '</div>' : '') +
+              (a.song_title ? '<div class="resp-row"><span class="resp-label">当时曲目：</span>' + escapeHtml(a.song_title) + '</div>' : '') +
               '<div class="resp-row"><span class="resp-label">花材倾向：</span><strong style="color:var(--ink-primary);">' + escapeHtml(a.flower || "-") + '</strong></div>' +
               '<div class="resp-row"><span class="resp-label">联系电话：</span>' + escapeHtml(a.phone || "-") + '</div>' +
               '<div class="resp-row"><span class="resp-label">收花地址：</span>' + escapeHtml(a.address || "-") + '</div>' +
@@ -2376,14 +2957,15 @@
         showToast("暂无数据可导出");
         return;
       }
-      const rows = [["编号", "提交时间", "昵称", "生日", "生辰花", "电话", "地址", "花材", "忌口", "链接评价", "物流状态", "快递单号"]];
+      const rows = [["编号", "提交时间", "昵称", "生日", "对应花", "我的那句话", "曲目", "电话", "地址", "花材", "忌口", "链接评价", "物流状态", "快递单号"]];
       cachedResponses.forEach(function (item) {
         const a = item.answers || {};
         const t = new Date(item.created_at).toLocaleString("zh-CN");
         const tb = Array.isArray(a.taboos) ? a.taboos.join(" / ") : "";
         rows.push([
           a.code || "", t, a.nickname || "", a.birthday || "", a.birth_flower || "",
-          a.phone || "", a.address || "", a.flower || "", tb, a.link_rating || "", a.status || "", a.tracking_no || ""
+          a.my_line || "", a.song_title || "", a.phone || "", a.address || "",
+          a.flower || "", tb, a.link_rating || "", a.status || "", a.tracking_no || ""
         ]);
       });
       const csvContent = "\uFEFF" + rows.map(function (r) {
