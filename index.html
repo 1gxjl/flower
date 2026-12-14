@@ -3,2986 +3,1647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GU · 15 — 从云南寄来的一束花 (4.0)</title>
+  <title>生辰花信 · 4.2</title>
   <style>
     :root {
-      --bg-canvas: #F5F5F7;
-      --bg-card: #FFFFFF;
-      --bg-elevated: #F5F5F7;
-      --bg-input: #F5F5F7;
-      --ink-primary: #1D1D1F;
-      --ink-body: #333336;
-      --ink-muted: #86868B;
-      --ink-faint: #AEAEB2;
-      --accent: #1D1D1F;
-      --accent-hover: #000000;
-      --accent-tint: rgba(0, 0, 0, 0.05);
-      --accent-border: rgba(0, 0, 0, 0.14);
-      --line: rgba(0, 0, 0, 0.07);
-      --line-strong: rgba(0, 0, 0, 0.13);
-      --btn-bg: #1D1D1F;
-      --btn-ink: #FFFFFF;
-      --card-radius: 24px;
-      --input-radius: 13px;
-      --btn-radius: 980px;
-      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
-      --danger: #D70015;
-      --danger-soft: rgba(215, 0, 21, 0.06);
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #f6f2ea;
+      --paper: #fcfaf5;
+      --paper-2: #f1ece1;
+      --ink: #1f1d1a;
+      --muted: #6c665c;
+      --line: rgba(31, 29, 26, 0.12);
+      --accent: #7a4938;
+      --accent-soft: rgba(122, 73, 56, 0.1);
+      --gold: #a67c37;
+      --shadow: 0 18px 44px rgba(31, 29, 26, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      line-height: 1.7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px 48px;
-      position: relative;
-      overflow-x: hidden;
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(166, 124, 55, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(122, 73, 56, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif SC", "Songti SC", "Hiragino Sans GB", sans-serif;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.55s var(--ease-apple), color 0.45s var(--ease-apple);
     }
 
-    .container {
-      width: 100%;
-      max-width: 448px;
-      position: relative;
-      z-index: 2;
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
     }
 
-    .apple-card {
-      background: var(--bg-card);
-      border-radius: var(--card-radius);
-      border: 1px solid var(--line);
-      padding: 22px 26px 30px;
-      box-shadow: var(--card-shadow);
-      transition: background-color 0.55s var(--ease-apple), border-color 0.55s var(--ease-apple), box-shadow 0.55s var(--ease-apple);
-    }
-
-    .apple-card.moment-triggered {
-      animation: cardDetent 0.68s var(--ease-apple);
-      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.09), 0 0 0 1.5px var(--accent-border);
-    }
-
-    @keyframes cardDetent {
-      0% { transform: scale(1); }
-      28% { transform: scale(0.985) translateY(2px); }
-      65% { transform: scale(1.012) translateY(-2px); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    .top-bar {
+    .topbar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-      gap: 8px;
-    }
-
-    .brand-emblem {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      user-select: none;
-      cursor: default;
-    }
-
-    .brand-emblem svg {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .music-pill {
-      display: none;
-      align-items: center;
-      gap: 7px;
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      padding: 6px 12px;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: rgba(252, 250, 245, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      border: none;
-      max-width: 225px;
-      transition: transform 0.2s var(--ease-apple), opacity 0.3s;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
     }
 
-    .music-pill span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
       white-space: nowrap;
     }
 
-    .music-pill:active {
-      transform: scale(0.96);
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
-    .music-pill.visible {
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .step-pills::-webkit-scrollbar { display: none; }
+
+    .step-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+      white-space: nowrap;
+    }
+
+    .step-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .step-pill.done {
+      background: var(--paper-2);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      animation: fadeRise 0.36s var(--ease) both;
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 32px 30px; }
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    h1 { font-size: clamp(24px, 5vw, 32px); line-height: 1.3; }
+    h2 { font-size: clamp(20px, 4vw, 25px); line-height: 1.35; }
+    h3 { font-size: 17px; line-height: 1.4; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.18s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), opacity 0.2s;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
       display: inline-flex;
-      animation: fadeSlideUp 0.45s var(--ease-apple) forwards;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background: #33302b; }
+
+    .btn-secondary {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover { background: #e8e1d2; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover { color: var(--ink); background: rgba(31, 29, 26, 0.04); }
+
+    .field-group {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .field-group.two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      background: #fffefa;
+      border: 1px solid rgba(31, 29, 26, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--ink);
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .hint-box {
+      background: var(--paper-2);
+      border: 1px dashed rgba(31, 29, 26, 0.18);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .flower-panel {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #fffefa 0%, var(--paper-2) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .flower-panel.has-art {
+        grid-template-columns: 170px 1fr;
+        align-items: center;
+      }
+    }
+
+    .art-box {
+      width: 100%;
+      min-height: 150px;
+      border-radius: var(--radius-md);
+      background: #fcfaf5;
+      border: 1px solid rgba(31, 29, 26, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-box svg {
+      width: 100%;
+      max-width: 152px;
+      height: auto;
+      display: block;
+    }
+
+    .flower-meta-tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .flower-meaning {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 6px 0 0;
+    }
+
+    .flower-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .secret-stage {
+      margin-top: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(122, 73, 56, 0.28);
+      background: linear-gradient(145deg, #fffdf9 0%, #f7efe2 100%);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: secretPop 0.48s var(--ease) both;
+    }
+
+    @keyframes secretPop {
+      0% { opacity: 0; transform: scale(0.97) translateY(10px); }
+      65% { transform: scale(1.01) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .secret-pulse {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle at 75% 25%, rgba(166, 124, 55, 0.16), transparent 58%);
+      pointer-events: none;
+    }
+
+    .secret-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 14px;
+    }
+
+    .secret-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(122, 73, 56, 0.12);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .secret-body {
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 560px) {
+      .secret-body {
+        grid-template-columns: 168px 1fr;
+        align-items: center;
+      }
+    }
+
+    .interactive-art {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .interactive-art:hover {
+      border-color: rgba(122, 73, 56, 0.42);
+    }
+
+    .wiggle-note {
+      animation: noteBounce 0.42s var(--ease);
+    }
+
+    @keyframes noteBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06) rotate(-1.5deg); }
+      70% { transform: scale(0.98) rotate(1.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .secret-quote {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .eq-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-      flex-shrink: 0;
+      gap: 3px;
+      height: 16px;
+      padding: 0 4px;
     }
 
     .eq-bars span {
-      width: 2.2px;
-      height: 3px;
-      background: currentColor;
-      border-radius: 1px;
-    }
-
-    .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.52s ease-in-out infinite; }
-    .music-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.41s ease-in-out 0.12s infinite; }
-    .music-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.63s ease-in-out 0.24s infinite; }
-
-    @keyframes eqBounce {
-      0%, 100% { height: 3px; }
-      50% { height: 11px; }
-    }
-
-    .portrait-stage {
-      display: flex;
-      justify-content: center;
-      margin: 4px 0 22px;
-    }
-
-    .portrait-avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gauge-header {
-      margin-bottom: 22px;
-    }
-
-    .gauge-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-    }
-
-    .gauge-nodes {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-    }
-
-    .gauge-bar {
-      height: 2.5px;
-      border-radius: 999px;
-      background: var(--line-strong);
-      transition: background-color 0.4s var(--ease-apple);
-    }
-
-    .gauge-bar.active {
-      background: var(--accent);
-    }
-
-    .step-pane {
-      display: none;
-    }
-
-    .step-pane.active {
-      display: block;
-    }
-
-    .step-pane.active .stagger-1 { opacity: 0; animation: fadeSlideUp 0.5s var(--ease-apple) 0.02s forwards; }
-    .step-pane.active .stagger-2 { opacity: 0; animation: fadeSlideUp 0.5s var(--ease-apple) 0.08s forwards; }
-    .step-pane.active .stagger-3 { opacity: 0; animation: fadeSlideUp 0.5s var(--ease-apple) 0.14s forwards; }
-    .step-pane.active .stagger-4 { opacity: 0; animation: fadeSlideUp 0.5s var(--ease-apple) 0.20s forwards; }
-    .step-pane.active .stagger-5 { opacity: 0; animation: fadeSlideUp 0.5s var(--ease-apple) 0.26s forwards; }
-
-    @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.32;
-      letter-spacing: -0.02em;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    h2.step-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
-    }
-
-    .letter-body { padding: 0 2px; }
-    .letter-body p {
-      font-size: 15.5px;
-      color: var(--ink-body);
-      line-height: 1.92;
-      margin-bottom: 14px;
-      letter-spacing: -0.005em;
-    }
-
-    .letter-closing-line {
-      color: var(--ink-primary);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .minimal-signoff {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
-      margin-bottom: 26px;
-    }
-
-    .signoff-name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-    }
-
-    .hint {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-      line-height: 1.65;
-    }
-
-    .input-group { margin-bottom: 16px; }
-    .sub-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="password"],
-    input[type="date"],
-    select,
-    textarea {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1.5px solid transparent;
-      border-radius: var(--input-radius);
-      padding: 14px 16px;
-      font-size: 15.5px;
-      color: var(--ink-primary);
-      font-family: inherit;
-      transition: all 0.22s var(--ease-apple);
-      outline: none;
-      -webkit-appearance: none;
-      color-scheme: light;
-    }
-
-    input::placeholder,
-    textarea::placeholder { color: var(--ink-faint); }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      background: var(--bg-card);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3.5px var(--accent-tint);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 78px;
-    }
-
-    /* 生日植物信息卡片（常规日期） */
-    .birth-card,
-    .feedback-reply-box {
-      margin-top: 16px;
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--accent-border);
-      display: none;
-      animation: fadeSlideUp 0.45s var(--ease-apple) forwards;
-    }
-
-    .birth-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .birth-tag,
-    .reply-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .birth-flower-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 4px;
-    }
-
-    .birth-lang {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .birth-wish {
-      font-size: 13.8px;
-      color: var(--ink-body);
-      line-height: 1.72;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-    }
-
-    /* ============================================================
-       专属日期揭示区（不提前剧透，输入匹配生日时突然浮现）
-       ============================================================ */
-    .date-moment-panel {
-      margin-top: 14px;
-      padding: 16px 16px 18px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--accent-border);
-      display: none;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .date-moment-panel.reveal {
-      display: block;
-      animation: momentPopIn 0.64s var(--ease-apple) forwards;
-    }
-
-    @keyframes momentPopIn {
-      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
-      55% { opacity: 1; transform: translateY(-3px) scale(1.015); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .moment-flash-ring {
-      position: absolute;
-      inset: -2px;
-      border-radius: 18px;
-      pointer-events: none;
-      border: 2px solid var(--accent);
-      opacity: 0;
-    }
-
-    .date-moment-panel.pulse-ring .moment-flash-ring {
-      animation: ringExpand 0.92s var(--ease-apple) forwards;
-    }
-
-    @keyframes ringExpand {
-      0% { opacity: 0.7; transform: scale(0.98); }
-      100% { opacity: 0; transform: scale(1.03); }
-    }
-
-    .moment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .moment-badge {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      background: var(--accent-tint);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .moment-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .moment-sound-btn,
-    .moment-file-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .moment-sound-btn {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border: none;
-    }
-
-    .moment-file-btn {
-      background: var(--bg-elevated);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-strong);
-    }
-
-    .moment-sound-btn:active,
-    .moment-file-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* 对应日期的专属花朵 + 腊肠犬互动舞台 */
-    .paired-flower-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-elevated);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .paired-flower-visual {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .paired-flower-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .paired-flower-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-      margin-top: 2px;
-    }
-
-    .dachshund-stage {
-      background: var(--bg-elevated);
-      border-radius: 14px;
-      padding: 13px 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
-    }
-
-    .dachshund-stage.beat-step {
-      transform: scale(1.016);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .dachshund-svg {
-      color: var(--accent);
-      width: 178px;
-      height: auto;
-      transition: transform 0.22s var(--ease-apple);
-    }
-
-    .dachshund-stage.excited .dachshund-svg {
-      transform: translateY(-4px) scale(1.05);
-    }
-
-    .dachshund-tail {
-      transform-origin: 24px 36px;
-      animation: tailWagSlow 0.85s ease-in-out infinite alternate;
-    }
-
-    .dachshund-stage.excited .dachshund-tail {
-      animation: tailWagFast 0.18s ease-in-out infinite alternate;
-    }
-
-    @keyframes tailWagSlow {
-      0% { transform: rotate(-14deg); }
-      100% { transform: rotate(16deg); }
-    }
-
-    @keyframes tailWagFast {
-      0% { transform: rotate(-32deg); }
-      100% { transform: rotate(34deg); }
-    }
-
-    .dachshund-ear {
-      transform-origin: 138px 22px;
-      transition: transform 0.25s var(--ease-apple);
-    }
-
-    .dachshund-stage.excited .dachshund-ear,
-    .dachshund-stage.beat-step .dachshund-ear {
-      transform: rotate(-12deg);
-    }
-
-    .sound-wave-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      height: 16px;
-      margin-top: 6px;
-    }
-
-    .wave-bar {
       width: 3px;
-      height: 4px;
-      border-radius: 999px;
+      height: 5px;
+      border-radius: 2px;
       background: var(--accent);
-      opacity: 0.35;
-      transition: height 0.14s ease, opacity 0.14s ease;
+      opacity: 0.45;
+      transition: height 0.2s ease, opacity 0.2s ease;
     }
 
-    .sound-wave-strip.active .wave-bar {
-      opacity: 0.85;
-      animation: wavePulse 0.65s ease-in-out infinite;
+    .eq-bars.playing span {
+      opacity: 1;
+      animation: eqDance 0.75s ease-in-out infinite;
     }
 
-    .sound-wave-strip.active .wave-bar:nth-child(2) { animation-delay: 0.08s; }
-    .sound-wave-strip.active .wave-bar:nth-child(3) { animation-delay: 0.16s; }
-    .sound-wave-strip.active .wave-bar:nth-child(4) { animation-delay: 0.24s; }
-    .sound-wave-strip.active .wave-bar:nth-child(5) { animation-delay: 0.32s; }
-    .sound-wave-strip.active .wave-bar:nth-child(6) { animation-delay: 0.18s; }
-    .sound-wave-strip.active .wave-bar:nth-child(7) { animation-delay: 0.06s; }
+    .eq-bars.playing span:nth-child(2) { animation-delay: 0.14s; }
+    .eq-bars.playing span:nth-child(3) { animation-delay: 0.28s; }
+    .eq-bars.playing span:nth-child(4) { animation-delay: 0.42s; }
 
-    @keyframes wavePulse {
+    @keyframes eqDance {
       0%, 100% { height: 4px; }
-      50% { height: 15px; }
+      50% { height: 16px; }
     }
 
-    .moment-caption {
-      margin-top: 5px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      text-align: center;
-      line-height: 1.5;
+    .audio-status {
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    .moment-track-meta {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      font-size: 12px;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .moment-track-meta strong {
-      color: var(--ink-primary);
-      font-weight: 600;
-    }
-
-    .moment-note-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--ink-body);
-      line-height: 1.75;
-    }
-
-    /* 背面“背后我的留言”两段式结构：我的那句话 + 补充的那一句 */
-    .duet-note-block {
-      display: flex;
-      flex-direction: column;
+    .choice-grid {
+      display: grid;
       gap: 10px;
-      margin-top: 6px;
+      margin: 14px 0 6px;
     }
 
-    .duet-line-card {
-      background: var(--bg-elevated);
-      border-radius: 12px;
-      padding: 10px 12px;
-      border-left: 2.5px solid var(--accent);
+    @media (min-width: 540px) {
+      .choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
     }
 
-    .duet-line-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .duet-line-text {
-      font-size: 13.2px;
-      color: var(--ink-primary);
-      line-height: 1.65;
-    }
-
-    .my-line-editor-wrap {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line-strong);
-    }
-
-    .my-line-editor-wrap label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-
-    .my-line-editor-wrap input {
-      padding: 9px 12px;
-      font-size: 13px;
-      background: var(--bg-elevated);
-    }
-
-    .reply-text {
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-primary);
-      line-height: 1.75;
-    }
-
-    .choice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .choice-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-elevated);
-      border: 1.5px solid transparent;
-      border-radius: 15px;
-      padding: 13px 16px;
+    .choice-btn {
       text-align: left;
-      cursor: pointer;
-      transition: all 0.2s var(--ease-apple);
-      font-family: inherit;
-    }
-
-    .choice-item:hover { border-color: var(--line-strong); }
-    .choice-item.active {
-      background: var(--bg-card);
-      border-color: var(--accent);
-      box-shadow: 0 4px 16px var(--accent-tint);
-    }
-
-    .choice-letter {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--line-strong);
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .choice-item.active .choice-letter {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--btn-ink);
-    }
-
-    .choice-label {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink-primary);
-    }
-
-    .tags-wrap {
+      background: #fffefa;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      color: var(--ink);
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .tag-btn {
-      background: var(--bg-elevated);
-      border: 1px solid transparent;
-      border-radius: 999px;
-      color: var(--ink-body);
+    .choice-btn:hover {
+      border-color: rgba(122, 73, 56, 0.45);
+      background: #fcf8ef;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(122, 73, 56, 0.14);
+    }
+
+    .choice-title {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .choice-sub {
       font-size: 12.5px;
-      font-weight: 500;
-      padding: 8px 13px;
-      cursor: pointer;
-      transition: all 0.2s var(--ease-apple);
-      font-family: inherit;
+      color: var(--muted);
     }
 
-    .tag-btn.active {
-      background: var(--accent);
-      color: var(--btn-ink);
-    }
-
-    .safety-box {
+    .random-card {
       margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
     }
 
-    .safety-title {
-      font-size: 12px;
+    .random-line-main {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 17px;
       font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 9px;
+      color: var(--ink);
+      margin: 0 0 10px;
     }
 
-    .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--ink-body);
-      background: var(--bg-elevated);
-      border-radius: 12px;
-      padding: 10px 13px;
-      cursor: pointer;
-      margin-bottom: 8px;
-      user-select: none;
-    }
-
-    .check-pill input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      flex: 1;
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border: none;
-      border-radius: var(--btn-radius);
-      padding: 15px 20px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: background-color 0.25s, transform 0.16s var(--ease-apple);
-      font-family: inherit;
-    }
-
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-primary:active { transform: scale(0.985); }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-back {
-      background: var(--bg-elevated);
-      border: none;
-      border-radius: var(--btn-radius);
-      color: var(--ink-primary);
-      padding: 15px 18px;
+    .random-line-sub {
       font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
+      color: #464139;
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(31, 29, 26, 0.1);
     }
 
-    .btn-secondary-link {
-      display: block;
-      width: 100%;
-      text-align: center;
+    .flip-wrap {
+      perspective: 1400px;
       margin-top: 14px;
-      background: transparent;
-      border: none;
-      color: var(--ink-muted);
-      padding: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      transition: color 0.2s;
-    }
-
-    .btn-secondary-link:hover { color: var(--ink-primary); }
-
-    .error-msg {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12.5px;
-      font-weight: 500;
-      display: none;
-    }
-
-    .flip-stage {
-      perspective: 1100px;
-      margin: 12px 0 18px;
     }
 
     .flip-card {
-      width: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.75s var(--ease-apple);
-      cursor: pointer;
+      transition: transform 0.68s var(--ease);
+      min-height: 340px;
     }
 
-    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
 
-    .specimen-face {
+    .card-face {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: var(--bg-elevated);
-      border-radius: 18px;
-      border: 1px solid var(--line-strong);
-      padding: 18px;
-      position: relative;
+      background: linear-gradient(160deg, #fffdf9 0%, #f5efe3 100%);
+      border: 1px solid rgba(31, 29, 26, 0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
     }
 
-    .specimen-back {
+    @media (min-width: 600px) {
+      .card-face { padding: 28px 28px; }
+    }
+
+    .card-back {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       transform: rotateY(180deg);
-      background: var(--bg-card);
-      border: 1.5px solid var(--accent);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      overflow-y: auto;
     }
 
-    .spec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+    .cert-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .cert-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .cert-k {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .cert-v {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .back-block {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin-bottom: 12px;
     }
 
-    .spec-origin {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-    }
-
-    .spec-code-box {
-      background: var(--bg-card);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .spec-code-label { font-size: 11px; color: var(--ink-muted); }
-    .spec-code-val {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      letter-spacing: 0.06em;
-    }
-
-    .mini-copy-btn {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .spec-line { font-size: 13px; margin-bottom: 6px; color: var(--ink-body); }
-    .spec-line span { color: var(--ink-muted); }
-
-    .flip-hint {
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--accent);
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-    }
-
-    .timeline {
-      margin-top: 18px;
-      padding-left: 16px;
-      border-left: 1.5px solid var(--line-strong);
-    }
-
-    .tl-item { position: relative; padding-bottom: 18px; padding-left: 14px; }
-    .tl-item:last-child { padding-bottom: 0; }
-
-    .tl-dot {
-      position: absolute;
-      left: -21px;
-      top: 5px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 2px solid var(--ink-faint);
-    }
-
-    .tl-item.done .tl-dot { background: var(--accent); border-color: var(--accent); }
-    .tl-item.current .tl-dot {
-      background: var(--bg-card);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3.5px var(--accent-tint);
-    }
-
-    .tl-title { font-size: 13.5px; font-weight: 600; color: var(--ink-primary); }
-    .tl-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
-
-    .tracking-box {
-      margin-top: 10px;
-      background: var(--bg-elevated);
-      border-radius: 12px;
-      padding: 10px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #admin-view { display: none; }
-    .admin-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-sm {
-      background: var(--bg-card);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      color: var(--ink-primary);
-      padding: 6px 12px;
+    .back-label {
       font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .resp-card {
-      background: var(--bg-card);
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    }
-
-    .resp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .resp-name { font-size: 16px; font-weight: 700; color: var(--ink-primary); }
-    .code-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--accent-tint);
       color: var(--accent);
-      border-radius: 999px;
-      padding: 2px 9px;
-      margin-left: 6px;
-    }
-
-    .vip-pill {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--btn-ink);
-      border-radius: 999px;
-      font-size: 11px;
       font-weight: 600;
-      padding: 2px 10px;
-      margin-bottom: 8px;
-      margin-right: 6px;
+      margin-bottom: 4px;
     }
 
-    .alert-badge {
-      display: inline-block;
-      background: var(--danger-soft);
-      border-radius: 999px;
-      color: var(--danger);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 10px;
-      margin-bottom: 8px;
+    .back-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
     }
-
-    .resp-row { font-size: 13.5px; margin-bottom: 5px; word-break: break-all; color: var(--ink-body); }
-    .resp-label { color: var(--ink-muted); }
-
-    .logistics-edit {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--bg-elevated);
-    }
-
-    .logistics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .logistics-edit select,
-    .logistics-edit input {
-      background: var(--bg-card);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-    }
-
-    .card-btn-row { display: flex; gap: 8px; margin-top: 10px; }
-    .copy-btn {
-      flex: 1;
-      background: var(--btn-bg);
-      border: none;
-      border-radius: 999px;
-      color: var(--btn-ink);
-      font-weight: 600;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: 1px solid rgba(215, 0, 21, 0.3);
-      border-radius: 999px;
-      color: var(--danger);
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .del-btn.confirming { background: var(--danger); color: #FFFFFF; }
 
     .toast {
       position: fixed;
-      bottom: 26px;
       left: 50%;
-      transform: translateX(-50%);
-      background: rgba(29, 29, 31, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #FFFFFF;
-      font-weight: 500;
-      padding: 10px 18px;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s;
-      z-index: 1000;
-      white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      transition: all 0.25s var(--ease);
+      z-index: 99;
     }
 
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div id="main-flow-view">
-      <div class="apple-card" id="main-apple-card">
-        <div class="top-bar">
-          <div class="brand-emblem" id="secret-emblem">
-            <svg id="emblem-default-svg" width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="32" r="29" stroke-width="1.6" stroke-opacity="0.3" />
-              <path d="M18 25 C18 16.5 24.5 11.5 33 11.5 C41.5 11.5 47 16.5 47 25" />
-              <path d="M18 25 L7 27.5 C11 29.2 16 28.8 20 27.5" />
-              <rect x="21" y="29" width="10" height="7" rx="1.5" />
-              <rect x="35" y="29" width="10" height="7" rx="1.5" />
-              <line x1="31" y1="32" x2="35" y2="32" />
-              <path d="M27 43 Q33 48 39 43" />
-            </svg>
-            <span id="emblem-text">GU · 15</span>
-          </div>
-
-          <button type="button" class="music-pill" id="top-music-pill">
-            <span class="eq-bars"><span></span><span></span><span></span></span>
-            <span id="top-music-label">轻音乐 · 播放中</span>
-          </button>
-        </div>
-
-        <div class="gauge-header" id="step-meta" style="display: none;">
-          <div class="gauge-top">
-            <span id="step-index">01 / 06</span>
-            <span id="recipient-badge">TO: FRIEND</span>
-          </div>
-          <div class="gauge-nodes">
-            <div class="gauge-bar active" id="gb-1"></div>
-            <div class="gauge-bar" id="gb-2"></div>
-            <div class="gauge-bar" id="gb-3"></div>
-            <div class="gauge-bar" id="gb-4"></div>
-            <div class="gauge-bar" id="gb-5"></div>
-            <div class="gauge-bar" id="gb-6"></div>
-          </div>
-        </div>
-
-        <!-- 封面 -->
-        <div class="step-pane active" id="step-0">
-          <div class="portrait-stage stagger-1" aria-hidden="true">
-            <div class="portrait-avatar">
-              <svg width="54" height="54" viewBox="0 0 100 100" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M29 41 C29 27.5 39 20 52 20 C65 20 73 27.5 73 41" stroke-width="2.3" />
-                <path d="M29 41 L12 44.5 C18 47.2 26 46.8 32 44.5" stroke-width="2.3" />
-                <path d="M51 17.5 L53 17.5" stroke-width="2.6" />
-                <path d="M52 20 C49 27 49 34 50 40" stroke-width="1.1" stroke-opacity="0.35" />
-                <path d="M67 36 A5 5 0 0 1 72 41" stroke-width="1.5" />
-                <path d="M32 43 C32 58 39 74 52 76 C65 74 71 58 71 43" stroke-width="2.1" />
-                <rect x="35" y="45" width="14" height="10" rx="2.2" stroke-width="2.2" fill="var(--bg-elevated)" />
-                <rect x="55" y="45" width="14" height="10" rx="2.2" stroke-width="2.2" fill="var(--bg-elevated)" />
-                <path d="M49 49 Q52 47.5 55 49" stroke-width="2.2" />
-                <line x1="31.5" y1="48" x2="35" y2="49" stroke-width="2" />
-                <line x1="69" y1="49" x2="72" y2="47.5" stroke-width="2" />
-                <line x1="38" y1="52" x2="41" y2="48" stroke-width="1.1" stroke-opacity="0.35" />
-                <line x1="58" y1="52" x2="61" y2="48" stroke-width="1.1" stroke-opacity="0.35" />
-                <path d="M52 53 L50.5 59.5 L53 60.5" stroke-width="1.5" />
-                <path d="M44 65 Q52 71.5 61 64.5" stroke-width="2.2" />
-                <path d="M43 64.5 L44.5 65.5" stroke-width="1.5" />
-                <path d="M60.5 65 L62 63.8" stroke-width="1.5" />
-              </svg>
-            </div>
-          </div>
-
-          <h1 class="stagger-1">从云南寄来的一束花</h1>
-
-          <div class="letter-body stagger-2">
-            <p>最近一个人在云南，晚上常逛斗南花市。</p>
-            <p>我想做一些让大家开心的事，这样我也会很开心的。</p>
-            <p class="letter-closing-line">这是古的风格，一定要填啊。</p>
-          </div>
-
-          <div class="minimal-signoff stagger-3">
-            <span class="signoff-name">—— 古</span>
-          </div>
-
-          <div class="stagger-4">
-            <button type="button" class="btn-primary" id="start-btn">开始填写</button>
-            <button type="button" class="btn-secondary-link" id="goto-lookup-btn">已填过？查一下花到哪了</button>
-          </div>
-        </div>
-
-        <!-- 步骤 1 -->
-        <div class="step-pane" id="step-1">
-          <div class="kicker stagger-1">01 / 06</div>
-          <h2 class="step-title stagger-1">怎么称呼你？</h2>
-          <p class="hint stagger-2">微信名、小名或者平时我叫你的外号都行，系统会给你生成一个专属编号。</p>
-          <div class="input-group stagger-3">
-            <input type="text" id="nickname" placeholder="比如：老陈 / 阿泽" autocomplete="off" />
-          </div>
-          <div class="error-msg" id="err-1">先告诉我怎么称呼你呀</div>
-          <div class="btn-row stagger-4">
-            <button type="button" class="btn-back" data-prev="0">返回</button>
-            <button type="button" class="btn-primary" id="next-1">下一步</button>
-          </div>
-        </div>
-
-        <!-- 步骤 2：干净自然的生日输入页（不提前剧透隐藏内容） -->
-        <div class="step-pane" id="step-2">
-          <div class="kicker stagger-1">02 / 06</div>
-          <h2 class="step-title stagger-1" id="title-step-2">你的生日是哪天？</h2>
-          <p class="hint stagger-2">顺手选个日子，看看那天对应的花与花语。</p>
-          <div class="input-group stagger-3">
-            <input type="date" id="birthday" min="1970-01-01" max="2015-12-31" />
-          </div>
-
-          <!-- 常规日期的生辰花 + 随机/AI随机库双段式卡片 -->
-          <div class="birth-card" id="birth-card">
-            <div class="birth-top-row">
-              <div>
-                <div class="birth-tag" id="birth-tag">生辰花</div>
-                <div class="birth-flower-name" id="birth-flower-name"></div>
-              </div>
-              <div id="birth-flower-icon" style="color: var(--accent); flex-shrink: 0;"></div>
-            </div>
-            <div class="birth-lang" id="birth-lang"></div>
-            <div class="birth-wish" id="birth-wish"></div>
-            <div class="duet-note-block" id="birth-random-duet" style="margin-top: 12px;">
-              <div class="duet-line-card">
-                <div class="duet-line-label" id="birth-quote-label">一句话</div>
-                <div class="duet-line-text" id="birth-quote-text"></div>
-              </div>
-              <div class="duet-line-card">
-                <div class="duet-line-label">补充的一段话</div>
-                <div class="duet-line-text" id="birth-supplement-text"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 特定生日输入后突然浮现的专属舞台（仅展示专属原句，不加额外补充） -->
-          <div class="date-moment-panel" id="date-moment-panel">
-            <div class="moment-flash-ring"></div>
-            <div class="moment-header">
-              <span class="moment-badge" id="moment-badge">03.28</span>
-              <div class="moment-controls">
-                <button type="button" class="moment-sound-btn" id="moment-sound-btn">
-                  <span id="moment-sound-icon">❚❚</span>
-                  <span id="moment-sound-label">播放中</span>
-                </button>
-                <button type="button" class="moment-file-btn" id="moment-file-btn" title="导入本地 mp3/m4a/wav">
-                  <span>♪ 换本地歌</span>
-                </button>
-                <input type="file" id="local-song-file-input" accept="audio/*" style="display: none;" />
-              </div>
-            </div>
-
-            <div class="paired-flower-card">
-              <div class="paired-flower-visual" id="paired-flower-visual"></div>
-              <div>
-                <div class="paired-flower-title" id="paired-flower-title"></div>
-                <div class="paired-flower-sub" id="paired-flower-sub"></div>
-              </div>
-            </div>
-
-            <div class="dachshund-stage" id="dachshund-stage" title="点一下触发专属音感与互动">
-              <div id="exclusive-art-host" style="width: 100%; display: flex; justify-content: center;"></div>
-
-              <div class="sound-wave-strip active" id="sound-wave-strip" aria-hidden="true">
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-              </div>
-
-              <div class="moment-caption" id="moment-caption">点一下画面触发音感与互动</div>
-            </div>
-
-            <div class="moment-track-meta">
-              <span>当前曲目：<strong id="moment-track-name">专属音感</strong></span>
-              <span id="moment-track-hint">支持导入本地歌</span>
-            </div>
-
-            <div class="moment-note-box" id="moment-note-box"></div>
-          </div>
-
-          <div class="error-msg" id="err-2">选一下生日再往下走</div>
-          <div class="btn-row stagger-4">
-            <button type="button" class="btn-back" data-prev="1">上一步</button>
-            <button type="button" class="btn-primary" id="next-2">下一步</button>
-          </div>
-        </div>
-
-        <!-- 步骤 3 -->
-        <div class="step-pane" id="step-3">
-          <div class="kicker stagger-1">03 / 06</div>
-          <h2 class="step-title stagger-1" id="title-step-3">喜欢哪种感觉的花？</h2>
-          <p class="hint stagger-2">直接点下面的风格，或者自己写花名。拿不准就选最后一个，晚上我去斗南帮你挑。</p>
-
-          <div class="tags-wrap stagger-3" id="flower-tags">
-            <button type="button" class="tag-btn" data-val="白绿清冷（洋甘菊 / 雪柳 / 尤加利）">白绿清冷 · 洋甘菊/雪柳</button>
-            <button type="button" class="tag-btn" data-val="阳光明媚（向日葵系）">阳光明媚 · 向日葵</button>
-            <button type="button" class="tag-btn" data-val="复古质感（碎冰蓝 / 香槟 / 红玫瑰）">复古质感 · 玫瑰系</button>
-            <button type="button" class="tag-btn" data-val="春日限定（郁金香 / 洋牡丹）">春日限定 · 郁金香/洋牡丹</button>
-            <button type="button" class="tag-btn" data-val="温柔低饱和（绣球 / 浅色系）">温柔低饱和 · 浅色绣球</button>
-            <button type="button" class="tag-btn" data-val="盲盒模式（交给古去挑）">盲盒模式 · 交给古去挑</button>
-          </div>
-
-          <div class="input-group stagger-3">
-            <input type="text" id="flower" placeholder="写具体花名、颜色，或者点上面标签" />
-          </div>
-
-          <div class="safety-box stagger-4">
-            <div class="safety-title">有没有什么忌口（没有就不用勾）：</div>
-            <label class="check-pill">
-              <input type="checkbox" name="taboo" value="家里有猫/狗（避开百合、水仙等对宠物有毒花材）" />
-              <span>家里有猫 / 狗（我会避开百合、水仙这些对宠物有毒的）</span>
-            </label>
-            <label class="check-pill">
-              <input type="checkbox" name="taboo" value="对花粉或浓香敏感（选低敏无香品种）" />
-              <span>对花粉或浓香敏感（我帮你挑无香低敏的）</span>
-            </label>
-          </div>
-
-          <div class="error-msg" id="err-3">选一个风格，或者填一下喜欢的花吧</div>
-          <div class="btn-row stagger-5">
-            <button type="button" class="btn-back" data-prev="2">上一步</button>
-            <button type="button" class="btn-primary" id="next-3">下一步</button>
-          </div>
-        </div>
-
-        <!-- 步骤 4 -->
-        <div class="step-pane" id="step-4">
-          <div class="kicker stagger-1">04 / 06</div>
-          <h2 class="step-title stagger-1" id="title-step-4">花送到哪能找到你？</h2>
-          <p class="hint stagger-2">留个电话和收花地址，方便快递小哥联系你。</p>
-
-          <div class="input-group stagger-3">
-            <label class="sub-label" for="phone">联系电话</label>
-            <input type="tel" id="phone" placeholder="11位手机号" />
-          </div>
-
-          <div class="input-group stagger-3">
-            <label class="sub-label" for="address">收花地址</label>
-            <textarea id="address" placeholder="省市区 + 街道小区/公司 + 门牌或驿站"></textarea>
-          </div>
-
-          <div class="error-msg" id="err-4">把电话和地址填完整，不然花找不到你</div>
-          <div class="btn-row stagger-4">
-            <button type="button" class="btn-back" data-prev="3">上一步</button>
-            <button type="button" class="btn-primary" id="next-4">下一步</button>
-          </div>
-        </div>
-
-        <!-- 步骤 5 -->
-        <div class="step-pane" id="step-5">
-          <div class="kicker stagger-1">05 / 06</div>
-          <h2 class="step-title stagger-1">这个链接做的怎么样？</h2>
-          <p class="hint stagger-2">最后一道题，凭良心选一个。</p>
-
-          <div class="choice-list stagger-3" id="link-rating-list">
-            <button type="button" class="choice-item" data-choice="A">
-              <span class="choice-letter">A</span>
-              <span class="choice-label">拉完了</span>
-            </button>
-            <button type="button" class="choice-item" data-choice="B">
-              <span class="choice-letter">B</span>
-              <span class="choice-label">一般</span>
-            </button>
-            <button type="button" class="choice-item" data-choice="C">
-              <span class="choice-letter">C</span>
-              <span class="choice-label">很好</span>
-            </button>
-            <button type="button" class="choice-item" data-choice="D">
-              <span class="choice-letter">D</span>
-              <span class="choice-label">自己答</span>
-            </button>
-          </div>
-
-          <div class="input-group" id="custom-rating-wrap" style="display: none; margin-top: 12px;">
-            <input type="text" id="custom-rating-input" placeholder="行，你来说，洗耳恭听……" autocomplete="off" />
-          </div>
-
-          <div class="feedback-reply-box" id="feedback-reply-box">
-            <div class="reply-tag" id="feedback-reply-tag">GU · RESPONSE</div>
-            <div class="reply-text" id="feedback-reply-text"></div>
-          </div>
-
-          <div class="error-msg" id="err-5"></div>
-          <div class="btn-row stagger-4">
-            <button type="button" class="btn-back" data-prev="4">上一步</button>
-            <button type="button" class="btn-primary" id="submit-btn">搞定，生成凭证</button>
-          </div>
-        </div>
-
-        <!-- 步骤 6：凭证 + 背面“背后我的留言”（我的那句话 + 补充的那一句） -->
-        <div class="step-pane" id="step-6">
-          <div class="kicker stagger-1">06 / 06</div>
-          <h2 class="step-title stagger-1" style="margin-bottom: 6px;">收到，等我挑花寄出</h2>
-          <p class="hint stagger-2" style="margin-bottom: 12px;">点一下卡片能翻面看背后的留言，顺手截个图把编号留好。</p>
-
-          <div class="flip-stage stagger-3">
-            <div class="flip-card" id="receipt-flip-card">
-              <div class="specimen-face">
-                <div class="spec-head">
-                  <span class="spec-origin">
-                    <svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M18 25 C18 16.5 24.5 11.5 33 11.5 C41.5 11.5 47 16.5 47 25" />
-                      <path d="M18 25 L7 27.5 C11 29.2 16 28.8 20 27.5" />
-                      <rect x="21" y="29" width="10" height="7" rx="1.5" />
-                      <rect x="35" y="29" width="10" height="7" rx="1.5" />
-                      <line x1="31" y1="32" x2="35" y2="32" />
-                      <path d="M27 43 Q33 48 39 43" />
-                    </svg>
-                    <span id="rcpt-brand">GU · 15</span>
-                  </span>
-                  <span class="spec-origin" id="rcpt-date">2026</span>
-                </div>
-
-                <div class="spec-code-box">
-                  <div>
-                    <div class="spec-code-label">专属编号（查快递用）</div>
-                    <div class="spec-code-val" id="rcpt-code">GU-1500</div>
-                  </div>
-                  <button type="button" class="mini-copy-btn" id="copy-code-btn">复制</button>
-                </div>
-
-                <div class="spec-line"><span>收花人：</span><strong id="rcpt-name" style="color:var(--ink-primary);">-</strong></div>
-                <div class="spec-line"><span>对应花：</span><strong id="rcpt-birth-flower" style="color:var(--ink-primary);">-</strong></div>
-                <div class="spec-line"><span>花材倾向：</span><strong id="rcpt-flower" style="color:var(--ink-primary);">-</strong></div>
-                <div class="spec-line"><span>收花地址：</span><span id="rcpt-addr">-</span></div>
-
-                <div class="flip-hint">↻ 点卡片翻面看背后我的留言</div>
-              </div>
-
-              <div class="specimen-face specimen-back">
-                <div>
-                  <div class="spec-head">
-                    <span class="spec-origin">背后我的留言</span>
-                    <span class="spec-origin">GU · 15</span>
-                  </div>
-
-                  <div class="duet-note-block">
-                    <div class="duet-line-card">
-                      <div class="duet-line-label">我的那句话</div>
-                      <div class="duet-line-text" id="rcpt-my-line">把想说的话留在这句话里，顺着当下的心情写一句就好。</div>
-                    </div>
-                    <div class="duet-line-card">
-                      <div class="duet-line-label">补充的那一句（古）</div>
-                      <div class="duet-line-text" id="rcpt-supplement-line">这一句我帮你接着：花会按时出发，你只管把这一天过得舒展一点。</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flip-hint">↻ 再点一下翻回正面</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="my-line-editor-wrap stagger-3">
-            <label for="my-custom-line-input">改写“我的那句话”（卡片背面会同步更新，提交时也会一起存下）：</label>
-            <input type="text" id="my-custom-line-input" placeholder="写下你想说的那句话，比如：希望今年别太累，多去吹吹风" autocomplete="off" />
-          </div>
-
-          <div class="btn-row stagger-4" style="margin-top: 14px;">
-            <button type="button" class="btn-back" id="reset-all-btn">再填一份</button>
-            <button type="button" class="btn-primary" id="rcpt-track-btn">去查物流</button>
-          </div>
-        </div>
-
-        <!-- 物流查询 -->
-        <div class="step-pane" id="step-lookup">
-          <div class="kicker stagger-1">TRACKING</div>
-          <h2 class="step-title stagger-1">看看花走到哪了</h2>
-          <p class="hint stagger-2">把你的专属编号（比如 GU-1528）或者手机号输进来查一下。</p>
-
-          <div class="input-group stagger-3">
-            <input type="text" id="lookup-input" placeholder="编号或手机号" />
-          </div>
-          <button type="button" class="btn-primary stagger-3" id="do-lookup-btn">查一下</button>
-          <div class="error-msg" id="lookup-err"></div>
-
-          <div id="lookup-result" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <strong id="lk-name" style="font-size: 15.5px; color: var(--ink-primary);">-</strong>
-              <span class="code-pill" id="lk-code">-</span>
-            </div>
-            <div class="timeline" id="lk-timeline"></div>
-          </div>
-
-          <button type="button" class="btn-secondary-link stagger-4" id="back-home-btn">← 返回首页</button>
-        </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>生辰花信 · 4.2</span>
       </div>
-    </div>
+      <nav class="step-pills" id="stepPills" aria-label="步骤导航"></nav>
+    </header>
 
-    <!-- 后台管理 -->
-    <div id="admin-view">
-      <div class="apple-card" id="admin-login-box">
-        <div class="kicker">ADMIN</div>
-        <h2 class="step-title">输入管理密码</h2>
-        <p class="hint">默认密码为 2026</p>
-        <div class="input-group">
-          <input type="password" id="admin-pwd" placeholder="请输入密码" />
-        </div>
-        <div class="error-msg" id="login-err">密码错误，默认密码为 2026</div>
-        <div class="btn-row">
-          <button type="button" class="btn-back" id="cancel-admin-btn">返回</button>
-          <button type="button" class="btn-primary" id="unlock-btn">进入后台</button>
-        </div>
-      </div>
-
-      <div id="admin-data-box" style="display: none;">
-        <div class="admin-bar">
-          <div id="resp-count" style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent);">同步中...</div>
-          <div class="admin-actions">
-            <button type="button" class="btn-sm" id="refresh-btn">刷新</button>
-            <button type="button" class="btn-sm" id="export-btn">导出 CSV</button>
-            <button type="button" class="btn-sm" id="exit-admin-btn">退出</button>
-          </div>
-        </div>
-        <div id="resp-list"></div>
-      </div>
-    </div>
+    <main id="stage"></main>
   </div>
 
-  <audio id="vip-audio-el" loop preload="none"></audio>
-  <div class="toast" id="toast">已复制</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="localAudioInput" accept="audio/*" style="display:none" />
 
   <script>
-    const SUPABASE_URL = "https://gbgkztqhntbktmslgcbe.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_cqItWRBqinihXtO6yvcOpw_U7IBu4OJ";
-    const ADMIN_PASSWORD = "2026";
+    (function () {
+      "use strict";
 
-    /* =================================================================
-       【日期与花的对应 + 音乐接入配置区（4.0）】
-       1. 常规日期：按月份匹配对应的花（如三月洋牡丹、四月雏菊、八月向日葵等）。
-       2. 专属日期（SPECIAL_DATE_REVEALS）：
-          输入指定生日（如 "2004-03-28" 或其他日期）时，页面不会提前剧透，
-          而是突然浮现对应的花、腊肠犬音感舞台、音符律动与专属两段式留言。
-       3. 音乐怎么弄进去（从零开始）：
-          - 方式一（免准备文件）：audioUrl 留空 "" 时，自动使用内置合成旋律与和弦。
-          - 方式二（放同级或 music/ 文件夹）：在你的网站/本地目录里建一个 music 文件夹，
-            放入比如 eason.mp3、jay.mp3、english.mp3，然后把 audioUrl 写成 "./music/eason.mp3" 即可。
-          - 方式三（现场选歌）：在页面里点“♪ 换本地歌”，直接从手机/电脑选一首 mp3/m4a/wav 就能立刻听。
-       ================================================================= */
-    const FLOWER_MOTIFS = {
-      ranunculus: '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="8"/><circle cx="20" cy="18" r="4"/><path d="M20 26 L20 35"/><path d="M20 31 C14 31 12 27 12 27"/><path d="M20 32 C26 32 28 28 28 28"/></svg>',
-      sunflower:  '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="17" r="5" fill="currentColor" fill-opacity="0.2"/><path d="M20 8 L22 12 L20 14 L18 12 Z"/><path d="M20 26 L22 22 L20 20 L18 22 Z"/><path d="M11 17 L15 15 L17 17 L15 19 Z"/><path d="M29 17 L25 15 L23 17 L25 19 Z"/><path d="M20 26 L20 35"/><path d="M20 31 C15 31 13 28 13 28"/></svg>',
-      tulip:      '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 C12 21 15 24 20 24 C25 24 28 21 28 12 L24 16 L20 10 L16 16 Z"/><path d="M20 24 L20 35"/><path d="M20 30 C25 30 28 26 28 26"/></svg>',
-      lily:       '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="15" r="3"/><path d="M20 12 C17 7 13 9 15 13"/><path d="M23 14 C28 12 29 16 24 17"/><path d="M21 18 C24 23 20 25 19 20"/><path d="M17 17 C12 19 11 15 16 14"/><path d="M20 21 L20 35"/></svg>',
-      daisy:      '<svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="17" r="3.5"/><ellipse cx="20" cy="10.5" rx="2.3" ry="3.2"/><ellipse cx="20" cy="23.5" rx="2.3" ry="3.2"/><ellipse cx="13.5" cy="17" rx="3.2" ry="2.3"/><ellipse cx="26.5" cy="17" rx="3.2" ry="2.3"/><path d="M20 26.5 L20 35"/></svg>'
-    };
-
-    const SPECIAL_DATE_REVEALS = {
-      "2003-10-03": {
-        badge: "10.03 · 金喇叭",
-        flowerName: "洋桔梗 · Eustoma",
-        flowerSub: "对应 10.03 的花：温柔通透，在人间慢慢走稳每一步。",
-        motif: "tulip",
-        artType: "horn",
-        soundMode: "upbeat",
-        lang: "在人潮与风声里保持清亮，自在前行。",
-        wish: "祝你在尘世中幸福修行，每一步都踏实欢喜。",
-        exactText: "祝福你在尘世中幸福修行",
-        captionIdle: "点一下金喇叭，吹响欢快音符",
-        captionTap: "叮咚 ♪ 金喇叭吹出欢快音符",
-        songTitle: "欢快铜管旋律",
-        audioUrl: ""
-      },
-      "2004-10-03": {
-        badge: "10.03 · 金喇叭",
-        flowerName: "洋桔梗 · Eustoma",
-        flowerSub: "对应 10.03 的花：温柔通透，在人间慢慢走稳每一步。",
-        motif: "tulip",
-        artType: "horn",
-        soundMode: "upbeat",
-        lang: "在人潮与风声里保持清亮，自在前行。",
-        wish: "祝你在尘世中幸福修行，每一步都踏实欢喜。",
-        exactText: "祝福你在尘世中幸福修行",
-        captionIdle: "点一下金喇叭，吹响欢快音符",
-        captionTap: "叮咚 ♪ 金喇叭吹出欢快音符",
-        songTitle: "欢快铜管旋律",
-        audioUrl: ""
-      },
-      "2003-12-21": {
-        badge: "12.21 · 压哨时刻",
-        flowerName: "银莲花 · Anemone",
-        flowerSub: "对应 12.21 的花：冬日里静候出手的笃定与锋芒。",
-        motif: "lily",
-        artType: "lillard",
-        soundMode: "hype",
-        lang: "越到关键时刻，越看得到出手时的冷静。",
-        wish: "愿你每次起跳都有稳稳落地的底气。",
-        exactText: "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
-        captionIdle: "点一下利拉德名场面简笔画，触发高燃脉冲",
-        captionTap: "砰 ♪ 压哨弧线拉满，高燃节拍跳动",
-        songTitle: "高燃脉冲节拍",
-        audioUrl: ""
-      },
-      "2004-03-28": {
-        badge: "03.28 · 腊肠犬",
-        flowerName: "洋牡丹 · Ranunculus",
-        flowerSub: "对应 03.28 的花：层层叠叠、不急不躁，自带安静的主场感。",
-        motif: "ranunculus",
-        artType: "dachshund",
-        soundMode: "reflective",
-        lang: "在春风里层层舒展，不喧哗，自带主场感。",
-        wish: "3月28日生日快乐，愿你新的一岁自在生长，有风也有花。",
-        exactText: "对不起",
-        captionIdle: "点一下腊肠犬，看它摇尾巴并弹奏音符",
-        captionTap: "叮 ♪ 腊肠犬弹出一颗音符并快速摇尾巴",
-        songTitle: "安静回响旋律",
-        audioUrl: ""
-      },
-      "2004-08-29": {
-        badge: "08.29 · 守护出警",
-        flowerName: "向日葵 · Helianthus",
-        flowerSub: "对应 08.29 的花：炽热坦荡，危急时刻总能稳住阵脚。",
-        motif: "sunflower",
-        artType: "firefighter",
-        soundMode: "siren",
-        lang: "逆风与热浪里，依然守着清醒与担当。",
-        wish: "愿每一次出发都平安归来，一路顺风。",
-        exactText: "兄弟，别开那么快",
-        captionIdle: "点一下消防员徽标，触发警笛与稳健律动",
-        captionTap: "嘟— ♪ 警笛脉冲响起，稳住车速",
-        songTitle: "消防警笛与稳健律动",
-        audioUrl: ""
-      },
-      "2001-12-14": {
-        badge: "12.14 · 青草水牛",
-        flowerName: "银莲花 · Anemone",
-        flowerSub: "对应 12.14 的花：冬日里留存的一抹温润与念想。",
-        motif: "lily",
-        artType: "buffalo",
-        soundMode: "pastoral",
-        lang: "有些时光走远了，但记忆里的草地依然青绿。",
-        wish: "愿你带着怀念的温度，好好过好眼前每一天。",
-        exactText: "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
-        captionIdle: "点一下水牛吃草简笔画，听见草地清音",
-        captionTap: "轻风 ♪ 水牛低头吃草，草叶轻轻晃动",
-        songTitle: "田园草地清音",
-        audioUrl: ""
-      },
-      "2003-08-22": {
-        badge: "08.22 · 黄毛小狗熊",
-        flowerName: "向日葵 · Helianthus",
-        flowerSub: "对应 08.22 的花：像午后阳光一样暖烘烘的小熊。",
-        motif: "sunflower",
-        artType: "cub",
-        soundMode: "warm",
-        lang: "隔着距离也记得彼此的笑声与约定。",
-        wish: "愿下一次见面来得刚刚好，不必太久。",
-        exactText: "狗熊，我们啥时候能再聚呀？",
-        captionIdle: "点一下黄毛小狗熊，敲响温暖小铃铛",
-        captionTap: "叮铃 ♪ 黄毛小狗熊晃了晃耳朵",
-        songTitle: "温暖小铃铛旋律",
-        audioUrl: ""
-      },
-      "2003-12-28": {
-        badge: "12.28 · 赛道飞驰",
-        flowerName: "郁金香 · Tulipa",
-        flowerSub: "对应 12.28 的花：冬夜里蓄力冲线的利落与热烈。",
-        motif: "tulip",
-        artType: "f1",
-        soundMode: "race",
-        lang: "弯道再急，方向盘始终握在自己手里。",
-        wish: "愿好事准时过弯，一路向前不狼狈。",
-        exactText: "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
-        captionIdle: "点一下 F1 赛车，听引擎轰鸣与换挡声",
-        captionTap: "嗡— ♪ 赛车掠过风线，准备冲线",
-        songTitle: "赛道引擎节拍",
-        audioUrl: ""
-      }
-    };
-
-    const RANDOM_DUET_POOL = [
-      {
-        source: "原句",
-        quote: "静中真味至淡至冷",
-        supplement: "闹声退去之后，留下的往往是最耐品的那一口。不用急着把生活填满，安静下来时，连呼吸都变得清楚，慢慢就会听见自己真正想走的路。"
-      },
-      {
-        source: "原句",
-        quote: "你拥有炼金术般的蜕变，点石成金的奇迹",
-        supplement: "那些曾被当作弯路、磨砺甚至普通石子的日子，只要没把你压垮，总会在某个节点长出新的分量。把旧经验拆开重组，原本平淡的时刻也能发光。"
-      },
-      {
-        source: "原句",
-        quote: "As we make our nirvana, sacred, so pure.",
-        supplement: "在喧嚣与执念之外，给自己留出一块不被打扰的净土。不需要宏大的仪式，哪怕是一束花、一段安静的旋律或一次深呼吸，都能让心重新归位。"
-      },
-      {
-        source: "AI 随机库",
-        quote: "晚风路过花市的时候，顺便带走了半天的疲惫。",
-        supplement: "有些累不是因为走得太远，而是太久没有停下来看看脚边。允许自己慢半拍，晚风吹过之后，明天重新出发会轻快很多。"
-      },
-      {
-        source: "AI 随机库",
-        quote: "不必每一朵花都在同一天盛开，各有各的节气。",
-        supplement: "别人的进度条和你的花期并不冲突。只要根扎得稳、水给得够，属于你的那阵风来时，自然会开出最舒展的样子。"
-      },
-      {
-        source: "AI 随机库",
-        quote: "把零碎的好奇心留着，生活就不会彻底变旧。",
-        supplement: "哪怕只是换一条路回家、听一首没听过的曲子，或者认真挑一束喜欢的花，都是在给平凡的日子添一点新的质地。"
-      },
-      {
-        source: "AI 随机库",
-        quote: "情绪像天气一样来去，不需要替每一阵雨定罪。",
-        supplement: "低落或紧绷只是暂时的气压变化，不必急着责怪自己不够好。等云层散开，阳光落下来时，该做的事依然可以稳稳接着做。"
-      }
-    ];
-
-    const EXCLUSIVE_ART_SVGS = {
-      horn: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44 L86 24 L126 12 L126 66 L86 54 L24 34 Z" fill="#F5C542" fill-opacity="0.32"/><ellipse cx="126" cy="39" rx="7" ry="27" fill="#F5C542" fill-opacity="0.45"/><path d="M62 32 L62 46" stroke-width="2.2"/><path d="M140 25 C147 29 147 49 140 53" stroke-width="2"/><path d="M150 20 C160 27 160 51 150 58" stroke-width="1.8"/><line x1="22" y1="68" x2="156" y2="68" stroke-width="1.5" stroke-opacity="0.28"/></svg>',
-      lillard: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M122 22 C96 8 62 12 42 36" stroke-dasharray="4 3" stroke-width="1.8"/><circle cx="42" cy="37" r="6" fill="currentColor" fill-opacity="0.18"/><circle cx="126" cy="24" r="4.5"/><path d="M124 29 L116 44 L128 50 L134 64"/><path d="M116 44 L104 34 L94 27"/><path d="M128 50 L118 65"/><line x1="20" y1="68" x2="164" y2="68" stroke-width="1.5" stroke-opacity="0.35"/></svg>',
-      dachshund: '<svg class="dachshund-svg" viewBox="0 0 180 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="dachshund-tail" d="M24 36 C16 26, 12 22, 10 16" /><path d="M24 36 C46 35, 96 35, 124 35 C132 35, 138 25, 144 20 C150 15, 164 16, 168 22 C171 27, 166 33, 157 34 L144 36" /><path class="dachshund-ear" d="M138 22 C133 31, 134 44, 139 47 C144 49, 148 39, 147 28" /><circle cx="154" cy="21" r="1.8" fill="currentColor" stroke="none" /><circle cx="168" cy="22" r="2.2" fill="currentColor" stroke="none" /><path d="M36 36 L34 56 L39 56" /><path d="M48 36 L50 56 L55 56" /><path d="M112 35 L110 56 L115 56" /><path d="M123 35 L125 56 L130 56" /><line x1="20" y1="60" x2="148" y2="60" stroke-width="1.5" stroke-opacity="0.28" /></svg>',
-      firefighter: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M58 38 C58 21 73 14 92 14 C111 14 126 21 126 38 Z" fill="currentColor" fill-opacity="0.14"/><path d="M48 38 L136 38 L128 44 L56 44 Z"/><path d="M92 14 L92 38"/><circle cx="92" cy="28" r="4"/><path d="M42 26 C36 31 36 45 42 50"/><path d="M142 26 C148 31 148 45 142 50"/><line x1="24" y1="66" x2="160" y2="66" stroke-width="1.5" stroke-opacity="0.28"/></svg>',
-      buffalo: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 36 C48 25 76 24 98 30 C112 34 122 42 126 48 L46 50 Z"/><path class="dachshund-tail" d="M44 38 C35 42 32 50 30 56"/><path d="M126 46 C135 47 142 52 142 58 C136 60 128 58 124 53"/><path d="M128 45 C122 38 124 31 130 30"/><path d="M133 45 C139 38 138 31 132 30"/><path d="M56 50 L54 64"/><path d="M68 50 L68 64"/><path d="M106 50 L106 64"/><path d="M116 50 L118 64"/><path d="M24 65 L34 57 M44 65 L52 58 M78 65 L86 58 M136 65 L146 58" stroke-width="1.7"/></svg>',
-      cub: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="68" cy="22" r="7" fill="#E6A93C" fill-opacity="0.45"/><circle cx="116" cy="22" r="7" fill="#E6A93C" fill-opacity="0.45"/><ellipse cx="92" cy="42" rx="32" ry="23" fill="#E6A93C" fill-opacity="0.35"/><circle cx="80" cy="39" r="2.2" fill="currentColor" stroke="none"/><circle cx="104" cy="39" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="92" cy="47" rx="8" ry="6" fill="#FFF7E4"/><circle cx="92" cy="45" r="2.2" fill="currentColor" stroke="none"/><path d="M87 50 Q92 54 97 50"/></svg>',
-      f1: '<svg class="dachshund-svg" viewBox="0 0 184 78" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44 L54 38 L86 35 L128 38 L158 43 L156 49 L26 49 Z" fill="currentColor" fill-opacity="0.14"/><path d="M22 32 L38 32 L35 44 L22 44 Z"/><path d="M78 35 L88 26 L104 26 L108 36"/><circle cx="52" cy="52" r="10" fill="var(--bg-card)"/><circle cx="134" cy="52" r="10" fill="var(--bg-card)"/><line x1="14" y1="24" x2="56" y2="24" stroke-width="1.5" stroke-opacity="0.45"/><line x1="28" y1="18" x2="72" y2="18" stroke-width="1.5" stroke-opacity="0.3"/></svg>'
-    };
-
-    let activeSoundMode = "reflective";
-
-    function playModePluck(mode) {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      const scales = {
-        upbeat:     [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50],
-        hype:       [293.66, 440.00, 587.33, 880.00, 587.33, 880.00],
-        reflective: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50],
-        siren:      [587.33, 783.99, 587.33, 880.00],
-        pastoral:   [392.00, 493.88, 587.33, 783.99],
-        warm:       [659.25, 783.99, 987.77, 1174.66],
-        race:       [220.00, 329.63, 440.00, 659.25]
+      const MONTH_FLOWERS = {
+        1:  { name: "冬梅", meaning: "凌寒自绽，静守本心", desc: "寒风里开出的第一枝清香，不喧哗，自有风骨。" },
+        2:  { name: "水仙", meaning: "清雅自持，澄澈温柔", desc: "素净叶片托起清亮花蕊，像清晨落进水面的微光。" },
+        3:  { name: "迎春", meaning: "迎风启程，万物回暖", desc: "嫩黄花朵沿着枝条舒展，把冬日的僵硬轻轻推开。" },
+        4:  { name: "樱花", meaning: "瞬息盛放，温柔热烈", desc: "花期虽短，却把整片春光都认真地亮给世界看。" },
+        5:  { name: "铃兰", meaning: "悄然欢喜，归于纯粹", desc: "垂着小小风铃般的白花，安静又带着一点清甜。" },
+        6:  { name: "栀子", meaning: "素白如初，夏日清风", desc: "浓绿叶丛里一朵洁白，傍晚时分香气格外清晰。" },
+        7:  { name: "荷花", meaning: "出尘不染，自成天地", desc: "水面亭亭立着，风雨过去依旧清爽从容。" },
+        8:  { name: "向日葵", meaning: "向光而行，坦荡明亮", desc: "沉甸甸的花盘朝着亮处，把热意写得很直接。" },
+        9:  { name: "桂花", meaning: "暗香浮动，秋意渐深", desc: "细碎金黄藏在枝叶间，风一吹整条街都温柔了。" },
+        10: { name: "波斯菊", meaning: "自在舒展，旷野风度", desc: "不拘一格地摇曳在秋风里，轻盈而有生命力。" },
+        11: { name: "山茶", meaning: "沉静深情，岁寒不改", desc: "厚实花瓣层层叠叠，越到深秋越显温润沉稳。" },
+        12: { name: "冬青", meaning: "常青守望，冬夜微光", desc: "冷冽季节里的深绿与红果，像一句稳稳的陪伴。" }
       };
-      const arr = scales[mode] || scales.reflective;
-      const freq = arr[tapScaleIndex % arr.length];
-      tapScaleIndex++;
 
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = mode === "hype" || mode === "race" ? "sawtooth" : "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(mode === "hype" || mode === "race" ? 0.042 : 0.06, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    }
-
-    function startModeSynth(mode) {
-      stopSynth();
-      usingSynth = true;
-      activeSoundMode = mode || "reflective";
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-
-      const patterns = {
-        upbeat: {
-          intervalMs: 1400,
-          beatMs: 420,
-          chords: [
-            [523.25, 659.25, 783.99, 1046.50],
-            [587.33, 739.99, 880.00, 1174.66],
-            [659.25, 783.99, 987.77, 1318.51],
-            [523.25, 659.25, 783.99, 1046.50]
-          ],
-          wave: "triangle",
-          vol: 0.036
+      const SPECIAL_DATE_REVEALS = {
+        "2003-10-03": {
+          dateLabel: "2003.10.03",
+          title: "金喇叭 · 尘世欢歌",
+          quote: "祝福你在尘世中幸福修行",
+          strictOriginalOnly: true,
+          flowerName: "金秋波斯菊",
+          flowerMeaning: "在喧闹尘世里修得一份舒展与自在",
+          artKey: "trumpet",
+          soundStyle: "cheerful",
+          soundLabel: "欢快金喇叭旋律",
+          audioUrl: ""
         },
-        hype: {
-          intervalMs: 1100,
-          beatMs: 280,
-          chords: [
-            [293.66, 440.00, 587.33],
-            [329.63, 493.88, 659.25],
-            [392.00, 587.33, 783.99],
-            [440.00, 659.25, 880.00]
-          ],
-          wave: "sawtooth",
-          vol: 0.025
+        "2004-10-03": {
+          dateLabel: "2004.10.03",
+          title: "金喇叭 · 尘世欢歌",
+          quote: "祝福你在尘世中幸福修行",
+          strictOriginalOnly: true,
+          flowerName: "金秋波斯菊",
+          flowerMeaning: "在喧闹尘世里修得一份舒展与自在",
+          artKey: "trumpet",
+          soundStyle: "cheerful",
+          soundLabel: "欢快金喇叭旋律",
+          audioUrl: ""
         },
-        siren: {
-          intervalMs: 1600,
-          beatMs: 400,
-          chords: [
-            [523.25, 783.99],
-            [659.25, 880.00],
-            [523.25, 783.99],
-            [587.33, 880.00]
-          ],
-          wave: "sine",
-          vol: 0.034
+        "2003-12-21": {
+          dateLabel: "2003.12.21",
+          title: "时刻 · 利拉德名场面",
+          quote: "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
+          strictOriginalOnly: true,
+          flowerName: "冬夜孤勇花",
+          flowerMeaning: "冷场与压力之下依然敢拔起出手",
+          artKey: "lillard",
+          soundStyle: "hype",
+          soundLabel: "高燃脉冲节拍",
+          audioUrl: ""
         },
-        pastoral: {
-          intervalMs: 2600,
-          beatMs: 680,
-          chords: [
-            [392.00, 493.88, 587.33],
-            [329.63, 493.88, 659.25],
-            [349.23, 440.00, 587.33],
-            [392.00, 493.88, 587.33]
-          ],
-          wave: "sine",
-          vol: 0.03
+        "2004-03-28": {
+          dateLabel: "2004.03.28",
+          title: "腊肠犬 · 低声回响",
+          quote: "对不起",
+          strictOriginalOnly: true,
+          flowerName: "春夜白梅",
+          flowerMeaning: "把未尽的歉意轻放在夜色里",
+          artKey: "dachshund",
+          soundStyle: "dachshund",
+          soundLabel: "腊肠犬互动音符（点击小狗可弹奏）",
+          audioUrl: ""
         },
-        warm: {
-          intervalMs: 2100,
-          beatMs: 520,
-          chords: [
-            [523.25, 659.25, 783.99, 987.77],
-            [440.00, 523.25, 659.25, 783.99],
-            [349.23, 440.00, 523.25, 698.46],
-            [392.00, 493.88, 587.33, 783.99]
-          ],
-          wave: "sine",
-          vol: 0.032
+        "2004-08-29": {
+          dateLabel: "2004.08.29",
+          title: "逆行守望 · 消防员",
+          quote: "兄弟，别开那么快",
+          strictOriginalOnly: true,
+          flowerName: "铁线莲",
+          flowerMeaning: "稳住车速，平安比什么都重要",
+          artKey: "firefighter",
+          soundStyle: "siren",
+          soundLabel: "消防警示与稳健律动",
+          audioUrl: ""
         },
-        race: {
-          intervalMs: 1200,
-          beatMs: 300,
-          chords: [
-            [220.00, 329.63, 440.00],
-            [246.94, 369.99, 493.88],
-            [293.66, 440.00, 587.33],
-            [329.63, 493.88, 659.25]
-          ],
-          wave: "sawtooth",
-          vol: 0.024
+        "2001-12-14": {
+          dateLabel: "2001.12.14",
+          title: "水牛吃草 · 往昔回望",
+          quote: "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
+          strictOriginalOnly: true,
+          flowerName: "冬野芦苇草",
+          flowerMeaning: "有些旧时光回不去，但回忆依然温热",
+          artKey: "buffalo",
+          soundStyle: "meadow",
+          soundLabel: "草地清风和弦",
+          audioUrl: ""
         },
-        reflective: {
-          intervalMs: 2500,
-          beatMs: 625,
-          chords: [
-            [261.63, 329.63, 392.00, 493.88],
-            [220.00, 261.63, 329.63, 392.00],
-            [174.61, 220.00, 261.63, 349.23],
-            [196.00, 246.94, 293.66, 392.00]
-          ],
-          wave: "sine",
-          vol: 0.032
+        "2003-08-22": {
+          dateLabel: "2003.08.22",
+          title: "黄毛小狗熊 · 重逢期盼",
+          quote: "狗熊，我们啥时候能再聚呀？",
+          strictOriginalOnly: true,
+          flowerName: "晚夏小黄花",
+          flowerMeaning: "期待下一次碰面，把没聊完的话补齐",
+          artKey: "bear",
+          soundStyle: "bearbell",
+          soundLabel: "黄毛小狗熊暖铃旋律",
+          audioUrl: ""
+        },
+        "2003-12-28": {
+          dateLabel: "2003.12.28",
+          title: "F1 赛车 · 驶向旷野",
+          quote: "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
+          strictOriginalOnly: true,
+          flowerName: "冬日银莲花",
+          flowerMeaning: "穿过弯道与颠簸，终会迎向属于自己的赛道",
+          artKey: "f1",
+          soundStyle: "f1engine",
+          soundLabel: "F1 引擎推进律动",
+          audioUrl: ""
         }
       };
 
-      const cfg = patterns[activeSoundMode] || patterns.reflective;
-      let step = 0;
-
-      function tick() {
-        if (!isMusicPlaying || !usingSynth) return;
-        const notes = cfg.chords[step % cfg.chords.length];
-        const now = ctx.currentTime;
-        notes.forEach(function (freq, idx) {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = cfg.wave;
-          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-          gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
-          gain.gain.exponentialRampToValueAtTime(cfg.vol, now + idx * 0.12 + 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + (cfg.intervalMs / 1000) * 0.9);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.12);
-          osc.stop(now + idx * 0.12 + (cfg.intervalMs / 1000) * 0.95);
-        });
-        step++;
-      }
-
-      tick();
-      stopBeatPulse();
-      const stage = document.getElementById("dachshund-stage");
-      if (stage) {
-        beatTimer = setInterval(function () {
-          if (!isMusicPlaying) return;
-          stage.classList.add("beat-step");
-          setTimeout(function () {
-            stage.classList.remove("beat-step");
-          }, 160);
-        }, cfg.beatMs);
-      }
-      synthTimer = setInterval(tick, cfg.intervalMs);
-    }
-    };
-
-    const MONTHLY_FLOWERS = {
-      1:  { flower: "水仙 · Narcissus", motif: "lily",       lang: "清冷自持，岁首的第一缕暗香。", wish: "一月生日快乐，愿你在安静的时光里积蓄属于自己的锋芒。" },
-      2:  { flower: "紫罗兰 · Viola",    motif: "daisy",      lang: "克制的温柔与长久的诚意。", wish: "二月生日快乐，愿春风先一步吹散疲惫。" },
-      3:  { flower: "洋牡丹 · Ranunculus", motif: "ranunculus", lang: "春日里悄然舒展的生命力。", wish: "三月生日快乐，昆明的三月满城都是花，愿你这一年也同样舒展。" },
-      4:  { flower: "雏菊 · Bellis",     motif: "daisy",      lang: "坦率与不费力的快乐。", wish: "四月生日快乐，愿你永远保有不被世故磨平的好奇心。" },
-      5:  { flower: "铃兰 · Convallaria",motif: "lily",       lang: "归来的幸福与不动声色的好运。", wish: "五月生日快乐，愿所有期待的事都在初夏慢慢兑现。" },
-      6:  { flower: "栀子 · Gardenia",   motif: "ranunculus", lang: "盛夏白昼里的一阵清风。", wish: "六月生日快乐，愿你的夏天永远有晚风和好消息。" },
-      7:  { flower: "绣球 · Hydrangea",  motif: "ranunculus", lang: "丰盈、包容与暖意。", wish: "七月生日快乐，愿你被真诚的人和事稳稳接住。" },
-      8:  { flower: "向日葵 · Helianthus", motif: "sunflower",  lang: "永远朝向光亮的坦荡与热忱。", wish: "八月生日快乐，愿你永远有说走就走的底气和生命力。" },
-      9:  { flower: "洋桔梗 · Eustoma", motif: "tulip",      lang: "不变的真诚与柔和的质感。", wish: "九月生日快乐，秋风起时，收获一整个季节的从容。" },
-      10: { flower: "大丽花 · Dahlia",   motif: "ranunculus", lang: "丰盛、优雅与内心的笃定。", wish: "十月生日快乐，走过的每一步都算数，自在且笃定。" },
-      11: { flower: "郁金香 · Tulipa",   motif: "tulip",      lang: "初冬里克制而高级的浪漫。", wish: "十一月生日快乐，微凉天气里依然保有热气腾腾的生活。" },
-      12: { flower: "银莲花 · Anemone",  motif: "lily",       lang: "静候春归的期待与守护。", wish: "十二月生日快乐，把所有遗憾留在过去，轻装迎接新一年。" }
-    };
-
-    /* =================================================================
-       【音感与音频引擎（内置合成旋律 + 外部/本地歌单文件支持）】
-       ================================================================= */
-    const audioEl = document.getElementById("vip-audio-el");
-    let isMusicPlaying = false;
-    let usingSynth = true;
-    let synthTimer = null;
-    let beatTimer = null;
-    let audioCtx = null;
-    let activeSongTitle = "内置轻音乐";
-    let customUploadedSongUrl = "";
-    let tapScaleIndex = 0;
-
-    function ensureAudioCtx() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return null;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      return audioCtx;
-    }
-
-    // 触发特殊日期时敲响的开场琶音（增强“突然被击中”的音感）
-    function playMomentFanfare() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
-      notes.forEach(function (freq, i) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = i === notes.length - 1 ? "triangle" : "sine";
-        const startAt = now + i * 0.085;
-        const dur = i === notes.length - 1 ? 0.72 : 0.34;
-        osc.frequency.setValueAtTime(freq, startAt);
-        gain.gain.setValueAtTime(0.0001, startAt);
-        gain.gain.exponentialRampToValueAtTime(0.055, startAt + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startAt);
-        osc.stop(startAt + dur + 0.04);
-      });
-    }
-
-    // 点击腊肠犬时按五声音阶弹奏一颗音符
-    function playDachshundPluck() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-      const freq = pentatonic[tapScaleIndex % pentatonic.length];
-      tapScaleIndex++;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.065, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    }
-
-    function syncAudioUI(playing, title) {
-      isMusicPlaying = playing;
-      if (title) activeSongTitle = title;
-
-      const topPill = document.getElementById("top-music-pill");
-      const topLabel = document.getElementById("top-music-label");
-      const momentIcon = document.getElementById("moment-sound-icon");
-      const momentLabel = document.getElementById("moment-sound-label");
-      const trackNameEl = document.getElementById("moment-track-name");
-      const waveStrip = document.getElementById("sound-wave-strip");
-
-      if (topLabel) topLabel.textContent = activeSongTitle + (playing ? " · 播放中" : " · 已暂停");
-      if (momentIcon) momentIcon.textContent = playing ? "❚❚" : "▶";
-      if (momentLabel) momentLabel.textContent = playing ? "播放中" : "已暂停";
-      if (trackNameEl) trackNameEl.textContent = activeSongTitle;
-
-      if (playing) {
-        topPill.classList.add("playing");
-        if (waveStrip) waveStrip.classList.add("active");
-      } else {
-        topPill.classList.remove("playing");
-        if (waveStrip) waveStrip.classList.remove("active");
-      }
-    }
-
-    function stopBeatPulse() {
-      if (beatTimer) {
-        clearInterval(beatTimer);
-        beatTimer = null;
-      }
-      const stage = document.getElementById("dachshund-stage");
-      if (stage) stage.classList.remove("beat-step");
-    }
-
-    function startBeatPulse() {
-      stopBeatPulse();
-      const stage = document.getElementById("dachshund-stage");
-      if (!stage) return;
-      beatTimer = setInterval(function () {
-        if (!isMusicPlaying) return;
-        stage.classList.add("beat-step");
-        setTimeout(function () {
-          stage.classList.remove("beat-step");
-        }, 170);
-      }, 625);
-    }
-
-    function stopSynth() {
-      if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-      }
-      stopBeatPulse();
-    }
-
-    function startSynth() {
-      stopSynth();
-      usingSynth = true;
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-
-      const progression = [
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 349.23],
-        [196.00, 246.94, 293.66, 392.00]
+      const RANDOM_QUOTES_WITH_REPLY = [
+        {
+          quote: "静中真味至淡至冷",
+          reply: "热闹退潮之后留下的那一点清凉，往往最耐品；不急着把每一刻都填满，安静本身就是一种力量。"
+        },
+        {
+          quote: "你拥有炼金术般的蜕变，点石成金的奇迹",
+          reply: "那些看似不起眼的经历与打磨，只要肯沉下心去转化，总会在某个节点变成照亮前路的底气。"
+        },
+        {
+          quote: "As we make our nirvana, sacred, so pure.",
+          reply: "在纷杂世界里守住一块干净的精神自留地，哪怕只有片刻澄明，也足够让人重新出发。"
+        },
+        {
+          quote: "不必急着把所有答案都想清楚，先走稳脚下这一步。",
+          reply: "很多路都是走着走着才看清轮廓的，允许自己保留一点留白，反而更容易听见真实的想法。"
+        },
+        {
+          quote: "把日子过得轻一点，重要的事自然会浮出来。",
+          reply: "少一点执念和内耗，把精力留给真正值得的人与热爱，节奏慢下来也能走得很远。"
+        }
       ];
-      let step = 0;
 
-      function tick() {
-        if (!isMusicPlaying || !usingSynth) return;
-        const notes = progression[step % progression.length];
-        const now = ctx.currentTime;
-        notes.forEach(function (freq, idx) {
+      const QUESTIONS = [
+        {
+          id: "moodTone",
+          title: "如果把此刻的心情调成一种光线，你更靠近哪一种？",
+          options: [
+            { label: "傍晚的暖橘余晖", sub: "温柔、松弛，想把节奏慢下来" },
+            { label: "深夜的冷调台灯", sub: "安静、清醒，适合和自己说说话" },
+            { label: "清晨的第一缕风", sub: "清爽、轻快，带着一点新开始" },
+            { label: "雨后的灰白微光", sub: "克制、内敛，情绪藏在细节里" }
+          ]
+        },
+        {
+          id: "wishFocus",
+          title: "最近这段时间，你更想把重心放在哪里？",
+          options: [
+            { label: "好好照顾身体与作息", sub: "吃得干净、睡得踏实、动起来" },
+            { label: "推进手头的小作品或计划", sub: "一点点攒出看得见的进展" },
+            { label: "向外走走，看看不一样的风", sub: "换个环境，重新校准视角" },
+            { label: "理清思绪，不被杂音带着走", sub: "留出空间，做更从容的判断" }
+          ]
+        }
+      ];
+
+      const state = {
+        step: 0,
+        name: "",
+        birthday: "",
+        answers: {},
+        randomIndex: 0,
+        userNote: "愿我们都能在自己的节奏里，走得更稳、更自在。",
+        flipped: false,
+        customAudioUrl: "",
+        customAudioTitle: "",
+        isPlaying: false,
+        artBounceTick: 0
+      };
+
+      const AudioEngine = {
+        ctx: null,
+        audioEl: null,
+        loopTimer: null,
+        stepIdx: 0,
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        stop() {
+          state.isPlaying = false;
+          if (this.loopTimer) {
+            clearInterval(this.loopTimer);
+            this.loopTimer = null;
+          }
+          if (this.audioEl) {
+            try {
+              this.audioEl.pause();
+            } catch (_) {}
+          }
+          updateAudioUI();
+        },
+
+        playTone(freq, duration, type = "triangle", gainPeak = 0.08, delay = 0, slideToFreq = null) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + delay;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-          gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.16 + 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 2.35);
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideToFreq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideToFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + idx * 0.16);
-          osc.stop(now + idx * 0.16 + 2.45);
-        });
-        step++;
-      }
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        },
 
-      tick();
-      startBeatPulse();
-      synthTimer = setInterval(tick, 2500);
-    }
+        playDachshundNote(index = 0) {
+          const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+          const f = scale[index % scale.length];
+          this.playTone(f, 0.36, "sine", 0.11, 0);
+          this.playTone(f * 1.5, 0.28, "triangle", 0.04, 0.05);
+        },
 
-    function playAudioSource(src, labelText) {
-      usingSynth = false;
-      stopSynth();
-      audioEl.src = src;
-      syncAudioUI(true, labelText);
-      startBeatPulse();
-      const p = audioEl.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(function () {
-          // 浏览器限制或文件未找到时平稳退回内置旋律
-          startSynth();
-        });
-      }
-      audioEl.onerror = function () {
-        if (isMusicPlaying) startSynth();
-      };
-    }
+        playRevealFanfare(style) {
+          if (style === "cheerful") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+              this.playTone(n, 0.24, "triangle", 0.08, i * 0.09);
+            });
+          } else if (style === "hype") {
+            [220, 277.18, 329.63, 440, 554.37].forEach((n, i) => {
+              this.playTone(n, 0.16, "sawtooth", 0.045, i * 0.06);
+            });
+          } else if (style === "dachshund") {
+            [392.00, 329.63, 293.66, 261.63].forEach((n, i) => {
+              this.playTone(n, 0.34, "sine", 0.085, i * 0.14);
+            });
+          } else if (style === "siren") {
+            this.playTone(580, 0.22, "sine", 0.06, 0, 740);
+            this.playTone(740, 0.24, "sine", 0.06, 0.22, 560);
+          } else if (style === "f1engine") {
+            this.playTone(130, 0.22, "sawtooth", 0.05, 0, 260);
+            this.playTone(190, 0.24, "sawtooth", 0.05, 0.18, 360);
+          } else {
+            [329.63, 392.00, 493.88, 587.33].forEach((n, i) => {
+              this.playTone(n, 0.32, "sine", 0.07, i * 0.12);
+            });
+          }
+        },
 
-    function startRevealMusic(config) {
-      document.getElementById("top-music-pill").classList.add("visible");
-      if (customUploadedSongUrl) {
-        playAudioSource(customUploadedSongUrl, activeSongTitle);
-      } else if (config && config.audioUrl) {
-        playAudioSource(config.audioUrl, config.songTitle || "专属曲目");
-      } else {
-        syncAudioUI(true, (config && config.songTitle) || "内置轻音乐");
-        startSynth();
-      }
-    }
+        startPattern(style, customUrl) {
+          this.stop();
+          const activeUrl = customUrl || state.customAudioUrl;
+          if (activeUrl) {
+            if (!this.audioEl) {
+              this.audioEl = new Audio();
+            }
+            if (this.audioEl.src !== activeUrl) {
+              this.audioEl.src = activeUrl;
+            }
+            this.audioEl.loop = true;
+            this.audioEl.play().then(() => {
+              state.isPlaying = true;
+              updateAudioUI();
+            }).catch(() => {
+              showToast("请再点一次播放按钮以允许音频播放");
+            });
+            return;
+          }
 
-    function stopRevealMusic() {
-      audioEl.pause();
-      audioEl.currentTime = 0;
-      stopSynth();
-      isMusicPlaying = false;
-      const topPill = document.getElementById("top-music-pill");
-      topPill.classList.remove("visible", "playing");
-    }
+          this.ensureCtx();
+          state.isPlaying = true;
+          this.stepIdx = 0;
+          updateAudioUI();
 
-    function toggleRevealMusic() {
-      if (!currentBirthdayInfo || !currentBirthdayInfo.isSpecial) return;
-      if (isMusicPlaying) {
-        audioEl.pause();
-        stopSynth();
-        syncAudioUI(false, activeSongTitle);
-      } else {
-        syncAudioUI(true, activeSongTitle);
-        if (usingSynth) {
-          startSynth();
-        } else {
-          startBeatPulse();
-          audioEl.play().catch(function () { startSynth(); });
-        }
-      }
-    }
+          const patterns = {
+            cheerful: {
+              interval: 260,
+              notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33],
+              type: "triangle",
+              gain: 0.075
+            },
+            hype: {
+              interval: 190,
+              notes: [146.83, 146.83, 220.00, 293.66, 261.63, 220.00, 196.00, 220.00],
+              type: "sawtooth",
+              gain: 0.045
+            },
+            dachshund: {
+              interval: 460,
+              notes: [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 440.00, 392.00],
+              type: "sine",
+              gain: 0.08
+            },
+            siren: {
+              interval: 420,
+              notes: [523.25, 659.25, 523.25, 440.00, 392.00, 440.00],
+              type: "triangle",
+              gain: 0.065
+            },
+            meadow: {
+              interval: 480,
+              notes: [293.66, 369.99, 440.00, 587.33, 493.88, 440.00],
+              type: "sine",
+              gain: 0.065
+            },
+            bearbell: {
+              interval: 380,
+              notes: [392.00, 523.25, 659.25, 587.33, 523.25, 440.00],
+              type: "sine",
+              gain: 0.075
+            },
+            f1engine: {
+              interval: 210,
+              notes: [110.00, 146.83, 196.00, 246.94, 293.66, 220.00],
+              type: "sawtooth",
+              gain: 0.045
+            }
+          };
 
-    document.getElementById("top-music-pill").addEventListener("click", toggleRevealMusic);
-    document.getElementById("moment-sound-btn").addEventListener("click", toggleRevealMusic);
+          const cfg = patterns[style] || patterns.dachshund;
+          const tick = () => {
+            if (!state.isPlaying) return;
+            const note = cfg.notes[this.stepIdx % cfg.notes.length];
+            this.playTone(note, cfg.interval / 1000 * 1.15, cfg.type, cfg.gain, 0);
+            this.stepIdx += 1;
+          };
+          tick();
+          this.loopTimer = setInterval(tick, cfg.interval);
+        },
 
-    // 导入本地音乐文件（mp3 / m4a / wav 等）
-    document.getElementById("moment-file-btn").addEventListener("click", function () {
-      document.getElementById("local-song-file-input").click();
-    });
-
-    document.getElementById("local-song-file-input").addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (customUploadedSongUrl) {
-        URL.revokeObjectURL(customUploadedSongUrl);
-      }
-      customUploadedSongUrl = URL.createObjectURL(file);
-      const cleanName = file.name.replace(/\.[^/.]+$/, "");
-      document.getElementById("top-music-pill").classList.add("visible");
-      playAudioSource(customUploadedSongUrl, cleanName);
-      showToast("已载入本地歌曲：" + cleanName);
-    });
-
-    let excitedTimer = null;
-    document.getElementById("dachshund-stage").addEventListener("click", function () {
-      const stage = this;
-      const cap = document.getElementById("moment-caption");
-      const cfg = currentBirthdayInfo && currentBirthdayInfo.config ? currentBirthdayInfo.config : null;
-      playModePluck(cfg ? cfg.soundMode : "reflective");
-      stage.classList.add("excited");
-      cap.textContent = cfg && cfg.captionTap ? cfg.captionTap : "叮 ♪ 触发了音感互动";
-      clearTimeout(excitedTimer);
-      excitedTimer = setTimeout(function () {
-        stage.classList.remove("excited");
-        cap.textContent = cfg && cfg.captionIdle ? cfg.captionIdle : "点一下画面触发音感与互动";
-      }, 1600);
-    });
-
-    /* =================================================================
-       【主流程状态与背面留言同步】
-       ================================================================= */
-    let cachedResponses = [];
-    let currentBirthdayInfo = null;
-    let selectedLinkChoice = "";
-    let lastReceiptCode = "";
-    let currentMyLine = "把想说的话留在这句话里，顺着当下的心情写一句就好。";
-    let currentSupplementLine = "古的补充：花会按时出发，你只管把这一天过得舒展一点。";
-
-    function syncBackDuetNote() {
-      document.getElementById("rcpt-my-line").textContent =
-        currentMyLine.trim() || "（还没有写下你的那句话，点下面输入框就能改）";
-      document.getElementById("rcpt-supplement-line").textContent = currentSupplementLine;
-    }
-
-    document.getElementById("my-custom-line-input").addEventListener("input", function () {
-      currentMyLine = this.value;
-      syncBackDuetNote();
-    });
-
-    function getHeaders(extra) {
-      const headers = Object.assign({
-        "apikey": SUPABASE_KEY,
-        "Content-Type": "application/json"
-      }, extra || {});
-      if (SUPABASE_KEY.indexOf("eyJ") === 0) {
-        headers["Authorization"] = "Bearer " + SUPABASE_KEY;
-      }
-      return headers;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(function () { t.classList.remove("show"); }, 2200);
-    }
-
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { showToast(successMsg || "已复制"); });
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(successMsg || "已复制");
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function generateSpecimenCode() {
-      return "GU-15" + Math.floor(10 + Math.random() * 90);
-    }
-
-    function goStep(stepId) {
-      document.querySelectorAll(".step-pane").forEach(function (el) { el.classList.remove("active"); });
-      const target = document.getElementById("step-" + stepId);
-      if (target) {
-        void target.offsetWidth;
-        target.classList.add("active");
-      }
-
-      const meta = document.getElementById("step-meta");
-      const idxText = document.getElementById("step-index");
-
-      if (typeof stepId === "number" && stepId >= 1 && stepId <= 6) {
-        meta.style.display = "block";
-        idxText.textContent = "0" + stepId + " / 06";
-        for (let i = 1; i <= 6; i++) {
-          const bar = document.getElementById("gb-" + i);
-          if (bar) {
-            if (i <= stepId) bar.classList.add("active");
-            else bar.classList.remove("active");
+        toggle(style, customUrl) {
+          if (state.isPlaying) {
+            this.stop();
+          } else {
+            this.startPattern(style, customUrl);
           }
         }
-      } else {
-        meta.style.display = "none";
-      }
-    }
-
-    document.getElementById("start-btn").addEventListener("click", function () { goStep(1); });
-
-    document.querySelectorAll(".btn-back[data-prev]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const prev = btn.getAttribute("data-prev");
-        goStep(prev === "0" ? 0 : parseInt(prev, 10));
-      });
-    });
-
-    document.getElementById("next-1").addEventListener("click", function () {
-      const nick = document.getElementById("nickname").value.trim();
-      const err = document.getElementById("err-1");
-      if (!nick) { err.style.display = "block"; return; }
-      err.style.display = "none";
-      document.getElementById("recipient-badge").textContent = "TO: " + nick;
-      document.getElementById("title-step-2").textContent = nick + "，生日是哪天？";
-      document.getElementById("title-step-3").textContent = nick + "，喜欢哪种感觉的花？";
-      document.getElementById("title-step-4").textContent = "花送到哪能找到" + nick + "？";
-      goStep(2);
-    });
-
-    document.getElementById("birthday").addEventListener("change", function () {
-      const val = this.value;
-      const birthCard = document.getElementById("birth-card");
-      const momentPanel = document.getElementById("date-moment-panel");
-
-      if (!val) {
-        birthCard.style.display = "none";
-        momentPanel.classList.remove("reveal", "pulse-ring");
-        currentBirthdayInfo = null;
-        stopRevealMusic();
-        return;
-      }
-
-      document.getElementById("err-2").style.display = "none";
-      const parts = val.split("-");
-      const month = parseInt(parts[1], 10);
-      const day = parts[2];
-
-      if (SPECIAL_DATE_REVEALS[val]) {
-        const cfg = SPECIAL_DATE_REVEALS[val];
-        currentBirthdayInfo = {
-          date: val,
-          isSpecial: true,
-          config: cfg,
-          flower: cfg.flowerName,
-          lang: cfg.lang,
-          wish: cfg.wish
-        };
-
-        // 专属日期：只保留用户原句，不追加任何额外补充段落
-        currentMyLine = cfg.exactText;
-        currentSupplementLine = "（此日期为专属原句，未添加额外补充。）";
-        document.getElementById("my-custom-line-input").value = cfg.exactText;
-        syncBackDuetNote();
-
-        birthCard.style.display = "none";
-        document.getElementById("moment-badge").textContent = cfg.badge;
-        document.getElementById("paired-flower-visual").innerHTML = FLOWER_MOTIFS[cfg.motif] || FLOWER_MOTIFS.ranunculus;
-        document.getElementById("paired-flower-title").textContent = cfg.flowerName;
-        document.getElementById("paired-flower-sub").textContent = cfg.flowerSub;
-        document.getElementById("exclusive-art-host").innerHTML = EXCLUSIVE_ART_SVGS[cfg.artType] || EXCLUSIVE_ART_SVGS.dachshund;
-        document.getElementById("moment-caption").textContent = cfg.captionIdle;
-        document.getElementById("moment-note-box").textContent = cfg.exactText;
-
-        const card = document.getElementById("main-apple-card");
-        card.classList.remove("moment-triggered");
-        void card.offsetWidth;
-        card.classList.add("moment-triggered");
-
-        momentPanel.classList.remove("reveal", "pulse-ring");
-        void momentPanel.offsetWidth;
-        momentPanel.classList.add("reveal", "pulse-ring");
-
-        playMomentFanfare();
-        activeSoundMode = cfg.soundMode || "reflective";
-        document.getElementById("top-music-pill").classList.add("visible");
-        if (customUploadedSongUrl) {
-          playAudioSource(customUploadedSongUrl, activeSongTitle);
-        } else if (cfg.audioUrl) {
-          playAudioSource(cfg.audioUrl, cfg.songTitle || "专属曲目");
-        } else {
-          syncAudioUI(true, cfg.songTitle || "专属音感");
-          startModeSynth(activeSoundMode);
-        }
-      } else {
-        const mInfo = MONTHLY_FLOWERS[month] || MONTHLY_FLOWERS[3];
-        const mmdd = (month < 10 ? "0" + month : month) + "." + day;
-        const seedIdx = (month * 7 + parseInt(day, 10)) % RANDOM_DUET_POOL.length;
-        const pickedDuet = RANDOM_DUET_POOL[seedIdx];
-
-        currentBirthdayInfo = {
-          date: val,
-          isSpecial: false,
-          config: null,
-          flower: mInfo.flower,
-          lang: mInfo.lang,
-          wish: mInfo.wish
-        };
-
-        currentMyLine = pickedDuet.quote;
-        currentSupplementLine = pickedDuet.supplement;
-        document.getElementById("my-custom-line-input").value = pickedDuet.quote;
-        syncBackDuetNote();
-
-        momentPanel.classList.remove("reveal", "pulse-ring");
-        document.getElementById("birth-tag").textContent = mmdd + " · 对应生辰花";
-        document.getElementById("birth-flower-name").textContent = mInfo.flower;
-        document.getElementById("birth-flower-icon").innerHTML = FLOWER_MOTIFS[mInfo.motif] || FLOWER_MOTIFS.ranunculus;
-        document.getElementById("birth-lang").textContent = mInfo.lang;
-        document.getElementById("birth-wish").textContent = mInfo.wish;
-        document.getElementById("birth-quote-label").textContent = pickedDuet.source;
-        document.getElementById("birth-quote-text").textContent = pickedDuet.quote;
-        document.getElementById("birth-supplement-text").textContent = pickedDuet.supplement;
-        birthCard.style.display = "block";
-        stopRevealMusic();
-      }
-    });
-
-    document.getElementById("next-2").addEventListener("click", function () {
-      const val = document.getElementById("birthday").value;
-      const err = document.getElementById("err-2");
-      if (!val) { err.style.display = "block"; return; }
-      err.style.display = "none";
-      goStep(3);
-    });
-
-    document.querySelectorAll("#flower-tags .tag-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const input = document.getElementById("flower");
-        const val = btn.getAttribute("data-val");
-        btn.classList.toggle("active");
-
-        const activeVals = Array.from(document.querySelectorAll("#flower-tags .tag-btn.active"))
-          .map(function (b) { return b.getAttribute("data-val"); });
-
-        if (activeVals.length > 0) input.value = activeVals.join("、");
-        else if (input.value === val) input.value = "";
-      });
-    });
-
-    document.getElementById("next-3").addEventListener("click", function () {
-      const flower = document.getElementById("flower").value.trim();
-      const err = document.getElementById("err-3");
-      if (!flower) { err.style.display = "block"; return; }
-      err.style.display = "none";
-      goStep(4);
-    });
-
-    document.getElementById("next-4").addEventListener("click", function () {
-      const phone = document.getElementById("phone").value.trim();
-      const address = document.getElementById("address").value.trim();
-      const err = document.getElementById("err-4");
-      if (!phone || !address) { err.style.display = "block"; return; }
-      err.style.display = "none";
-      goStep(5);
-    });
-
-    const FIXED_REPLIES = {
-      A: { tag: "A · 驳回差评", text: "这可不是问卷星做的低端货，怎么能说拉完了" },
-      B: { tag: "B · 读心成功", text: "一般不就是拉完了，别以为你客气两句我听不出来" },
-      C: { tag: "C · 识货", text: "有品味，这是古严肃使用ai制作的第一个产品" }
-    };
-
-    function getSmartCustomReply(rawText) {
-      const t = rawText.trim();
-      if (!t) return "行，你先写两句，写完我当场接招。";
-      if (/垃圾|丑|难看|不行|差|敷衍|难用|卡|bug|一般|拉/i.test(t)) return "收到你的锐评了。好在审美可以再练，但晚上去斗南给你挑的花绝对不拉。";
-      if (/帅|牛|酷|强|厉害|高级|好看|喜欢|棒|赞|绝|666|爱/i.test(t)) return "会说话就多说点，今晚去斗南挑花的时候自动给你加两支大头玫瑰。";
-      if (/ai|gpt|代码|写的|做/i.test(t)) return "确实借了点 AI 的力，但熬夜改细节、想这些有的没的，全是古亲自操刀的。";
-      return "「" + t + "」—— 记下了，能让你专门打字评价几句，这个链接就算没白做。";
-    }
-
-    function renderChoiceFeedback(choice) {
-      const replyBox = document.getElementById("feedback-reply-box");
-      const replyTag = document.getElementById("feedback-reply-tag");
-      const replyText = document.getElementById("feedback-reply-text");
-      const customWrap = document.getElementById("custom-rating-wrap");
-
-      if (choice === "D") {
-        customWrap.style.display = "block";
-        replyTag.textContent = "D · 现场接招";
-        replyText.textContent = getSmartCustomReply(document.getElementById("custom-rating-input").value);
-        replyBox.style.display = "block";
-      } else if (FIXED_REPLIES[choice]) {
-        customWrap.style.display = "none";
-        replyTag.textContent = FIXED_REPLIES[choice].tag;
-        replyText.textContent = FIXED_REPLIES[choice].text;
-        replyBox.style.display = "block";
-      }
-    }
-
-    document.querySelectorAll("#link-rating-list .choice-item").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll("#link-rating-list .choice-item").forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        selectedLinkChoice = btn.getAttribute("data-choice");
-        document.getElementById("err-5").style.display = "none";
-        renderChoiceFeedback(selectedLinkChoice);
-        if (selectedLinkChoice === "D") document.getElementById("custom-rating-input").focus();
-      });
-    });
-
-    document.getElementById("custom-rating-input").addEventListener("input", function () {
-      if (selectedLinkChoice === "D") {
-        document.getElementById("err-5").style.display = "none";
-        renderChoiceFeedback("D");
-      }
-    });
-
-    document.getElementById("submit-btn").addEventListener("click", async function () {
-      const btn = this;
-      const err = document.getElementById("err-5");
-      err.style.display = "none";
-
-      if (!selectedLinkChoice) {
-        err.textContent = "先选一个再走呀，ABCD 挑一个";
-        err.style.display = "block";
-        return;
-      }
-
-      let ratingSummary = "";
-      if (selectedLinkChoice === "A") ratingSummary = "A · 拉完了";
-      else if (selectedLinkChoice === "B") ratingSummary = "B · 一般";
-      else if (selectedLinkChoice === "C") ratingSummary = "C · 很好";
-      else if (selectedLinkChoice === "D") {
-        const customVal = document.getElementById("custom-rating-input").value.trim();
-        if (!customVal) {
-          err.textContent = "既然选了 D 自己答，总得写两句吧";
-          err.style.display = "block";
-          return;
-        }
-        ratingSummary = "D · 自己答：" + customVal;
-      }
-
-      const nickname = document.getElementById("nickname").value.trim();
-      const birthday = document.getElementById("birthday").value;
-      const flower = document.getElementById("flower").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const address = document.getElementById("address").value.trim();
-      const taboos = Array.from(document.querySelectorAll('input[name="taboo"]:checked'))
-        .map(function (el) { return el.value; });
-
-      btn.disabled = true;
-      btn.textContent = "正在生成...";
-
-      const specimenCode = generateSpecimenCode();
-      const birthFlowerName = currentBirthdayInfo ? currentBirthdayInfo.flower : "";
-      const isSpecial = currentBirthdayInfo ? currentBirthdayInfo.isSpecial : false;
-
-      syncBackDuetNote();
-
-      const payload = {
-        answers: {
-          code: specimenCode,
-          nickname: nickname,
-          birthday: birthday,
-          birth_flower: birthFlowerName,
-          has_egg: isSpecial,
-          my_line: currentMyLine,
-          supplement_line: currentSupplementLine,
-          song_title: activeSongTitle,
-          phone: phone,
-          address: address,
-          flower: flower,
-          taboos: taboos,
-          link_rating: ratingSummary,
-          status: "recorded",
-          courier: "",
-          tracking_no: ""
-        }
       };
 
-      try {
-        const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses", {
-          method: "POST",
-          headers: getHeaders({ "Prefer": "return=minimal" }),
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error("提交失败 (" + res.status + "): " + errText);
+      function getSpecialReveal(dateStr) {
+        if (!dateStr) return null;
+        return SPECIAL_DATE_REVEALS[dateStr.trim()] || null;
+      }
+
+      function getFlowerInfo(dateStr) {
+        const special = getSpecialReveal(dateStr);
+        if (special) {
+          return {
+            name: special.flowerName,
+            meaning: special.flowerMeaning,
+            desc: "这一天带着独特的印记，花语也随之变得具体。",
+            isSpecial: true
+          };
+        }
+        if (!dateStr) return null;
+        const parts = dateStr.split("-");
+        const month = parseInt(parts[1], 10);
+        const info = MONTH_FLOWERS[month] || MONTH_FLOWERS[1];
+        return {
+          name: info.name,
+          meaning: info.meaning,
+          desc: info.desc,
+          isSpecial: false
+        };
+      }
+
+      function renderArtSVG(artKey, monthFallback = 3) {
+        const key = artKey || ({
+          1: "flower", 2: "flower", 3: "flower", 4: "flower",
+          5: "flower", 6: "flower", 7: "flower", 8: "flower",
+          9: "flower", 10: "flower", 11: "flower", 12: "flower"
+        }[monthFallback] || "flower");
+
+        if (key === "dachshund") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 88 Q90 94 154 88" stroke="#8a5a44" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+              <path d="M40 72 Q22 64 26 50" stroke="#7a4938" stroke-width="3" stroke-linecap="round"/>
+              <rect x="44" y="54" width="76" height="24" rx="12" fill="#c98a5b" stroke="#2c241e" stroke-width="2.4"/>
+              <path d="M114 56 Q134 46 144 56 Q150 62 142 70 L120 70 Z" fill="#c98a5b" stroke="#2c241e" stroke-width="2.4"/>
+              <path d="M122 57 Q116 70 124 76" fill="#9c6239" stroke="#2c241e" stroke-width="2.2"/>
+              <circle cx="137" cy="60" r="2.2" fill="#2c241e"/>
+              <circle cx="148" cy="61" r="2.5" fill="#2c241e"/>
+              <path d="M54 78 L54 92 M66 78 L66 92 M104 78 L104 92 M115 78 L115 92" stroke="#2c241e" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="144" y="34" fill="#7a4938" font-size="15" font-weight="bold">♪</text>
+              <text x="158" y="24" fill="#a67c37" font-size="12">♫</text>
+            </svg>
+          `;
         }
 
-        lastReceiptCode = specimenCode;
-        document.getElementById("rcpt-date").textContent = new Date().toISOString().slice(0, 10);
-        document.getElementById("rcpt-code").textContent = specimenCode;
-        document.getElementById("rcpt-name").textContent = nickname;
-        document.getElementById("rcpt-birth-flower").textContent = birthFlowerName || "春日限定";
-        document.getElementById("rcpt-flower").textContent = flower;
-        document.getElementById("rcpt-addr").textContent = address;
-        document.getElementById("rcpt-brand").textContent = isSpecial && currentBirthdayInfo.config
-          ? currentBirthdayInfo.config.badge
-          : "GU · 15";
-
-        document.getElementById("receipt-flip-card").classList.remove("flipped");
-        goStep(6);
-      } catch (e) {
-        err.textContent = "网络有点波动，再点一次试试。（" + e.message + "）";
-        err.style.display = "block";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "搞定，生成凭证";
-      }
-    });
-
-    document.getElementById("receipt-flip-card").addEventListener("click", function (e) {
-      if (e.target && e.target.id === "copy-code-btn") return;
-      this.classList.toggle("flipped");
-    });
-
-    document.getElementById("copy-code-btn").addEventListener("click", function (e) {
-      e.stopPropagation();
-      copyText(lastReceiptCode, "编号 " + lastReceiptCode + " 已复制");
-    });
-
-    document.getElementById("rcpt-track-btn").addEventListener("click", function () {
-      document.getElementById("lookup-input").value = lastReceiptCode;
-      goStep("lookup");
-      runLookup();
-    });
-
-    document.getElementById("reset-all-btn").addEventListener("click", function () {
-      document.getElementById("nickname").value = "";
-      document.getElementById("birthday").value = "";
-      document.getElementById("birth-card").style.display = "none";
-      document.getElementById("date-moment-panel").classList.remove("reveal", "pulse-ring");
-      document.getElementById("flower").value = "";
-      document.getElementById("phone").value = "";
-      document.getElementById("address").value = "";
-      document.querySelectorAll("#flower-tags .tag-btn").forEach(function (b) { b.classList.remove("active"); });
-      document.querySelectorAll('input[name="taboo"]').forEach(function (c) { c.checked = false; });
-      selectedLinkChoice = "";
-      document.querySelectorAll("#link-rating-list .choice-item").forEach(function (b) { b.classList.remove("active"); });
-      document.getElementById("custom-rating-wrap").style.display = "none";
-      document.getElementById("custom-rating-input").value = "";
-      document.getElementById("feedback-reply-box").style.display = "none";
-      currentBirthdayInfo = null;
-      stopRevealMusic();
-      goStep(0);
-    });
-
-    document.getElementById("goto-lookup-btn").addEventListener("click", function () {
-      document.getElementById("lookup-result").style.display = "none";
-      document.getElementById("lookup-err").style.display = "none";
-      goStep("lookup");
-    });
-
-    document.getElementById("back-home-btn").addEventListener("click", function () { goStep(0); });
-    document.getElementById("do-lookup-btn").addEventListener("click", runLookup);
-
-    async function runLookup() {
-      const q = document.getElementById("lookup-input").value.trim().toUpperCase();
-      const err = document.getElementById("lookup-err");
-      const resBox = document.getElementById("lookup-result");
-      err.style.display = "none";
-      resBox.style.display = "none";
-
-      if (!q) {
-        err.textContent = "把你的专属编号（比如 GU-1528）或者手机号输进来呀";
-        err.style.display = "block";
-        return;
-      }
-
-      const btn = document.getElementById("do-lookup-btn");
-      btn.disabled = true;
-      btn.textContent = "正在查...";
-
-      try {
-        const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses?select=*&order=created_at.desc", {
-          method: "GET",
-          headers: getHeaders()
-        });
-        if (!res.ok) throw new Error("查询失败 (" + res.status + ")");
-        const rows = await res.json();
-
-        const matched = rows.find(function (r) {
-          const a = r.answers || {};
-          const code = String(a.code || "").toUpperCase();
-          const phone = String(a.phone || "").trim();
-          return (code && code === q) || (phone && phone === q);
-        });
-
-        if (!matched) {
-          err.textContent = "没查到记录，核对一下编号或手机号有没有输错。";
-          err.style.display = "block";
-          return;
+        if (key === "trumpet") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M38 54 L94 46 L138 24 L138 96 L94 74 L38 66 Z" fill="#e6b84c" stroke="#2c241e" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="138" cy="60" rx="8" ry="36" fill="#f5d27a" stroke="#2c241e" stroke-width="2.4"/>
+              <rect x="58" y="66" width="8" height="14" rx="2" fill="#d4a038" stroke="#2c241e" stroke-width="2"/>
+              <rect x="74" y="65" width="8" height="15" rx="2" fill="#d4a038" stroke="#2c241e" stroke-width="2"/>
+              <path d="M152 42 Q162 60 152 78" stroke="#a67c37" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="156" y="34" fill="#7a4938" font-size="14">♪</text>
+            </svg>
+          `;
         }
 
-        const a = matched.answers || {};
-        const status = a.status || "recorded";
-        const createdTime = new Date(matched.created_at).toLocaleString("zh-CN", {
-          month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
-        });
-
-        document.getElementById("lk-name").textContent = (a.nickname || "朋友") + " 的花";
-        document.getElementById("lk-code").textContent = a.code || "已登记";
-
-        const isPreparing = status === "preparing" || status === "shipped";
-        const isShipped = status === "shipped";
-
-        let trackingHtml = "";
-        if (isShipped && a.tracking_no) {
-          trackingHtml =
-            '<div class="tracking-box">' +
-              '<div>' +
-                '<div style="font-size:11px;color:var(--ink-muted);">' + escapeHtml(a.courier || "鲜花配送") + '</div>' +
-                '<div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--ink-primary);">' + escapeHtml(a.tracking_no) + '</div>' +
-              '</div>' +
-              '<button type="button" class="mini-copy-btn" id="lk-copy-tn">复制单号</button>' +
-            '</div>';
+        if (key === "lillard") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="126" y1="22" x2="126" y2="98" stroke="#2c241e" stroke-width="2.5"/>
+              <rect x="126" y="26" width="24" height="18" rx="2" fill="#fffefa" stroke="#2c241e" stroke-width="2.2"/>
+              <path d="M126 44 L144 44 L141 62 L129 62 Z" stroke="#2c241e" stroke-width="2"/>
+              <circle cx="72" cy="34" r="7" stroke="#2c241e" stroke-width="2.4"/>
+              <path d="M72 41 L66 64 L84 52 L96 36" stroke="#2c241e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M66 64 L52 84 L40 94 M66 64 L80 82 L88 96" stroke="#2c241e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="102" cy="32" r="6" fill="#7a4938" stroke="#2c241e" stroke-width="2"/>
+              <path d="M84 26 Q104 14 126 36" stroke="#7a4938" stroke-width="1.8" stroke-dasharray="4 3"/>
+            </svg>
+          `;
         }
 
-        document.getElementById("lk-timeline").innerHTML =
-          '<div class="tl-item done"><div class="tl-dot"></div><div class="tl-title">01. 古已收到地址</div><div class="tl-desc">' + createdTime + ' · 想要：' + escapeHtml(a.flower || "-") + '</div></div>' +
-          '<div class="tl-item ' + (isShipped ? "done" : (isPreparing ? "current" : "")) + '"><div class="tl-dot"></div><div class="tl-title">02. 斗南花市挑花打包</div><div class="tl-desc">' + (isPreparing ? "正在按你的偏好挑新鲜花材并做保水" : "等晚上去斗南花市统一挑花") + '</div></div>' +
-          '<div class="tl-item ' + (isShipped ? "current" : "") + '"><div class="tl-dot"></div><div class="tl-title">03. 花束已寄出</div><div class="tl-desc">' + (isShipped ? "已经在路上了，留意快递员电话" : "寄出后会在这里更新单号") + '</div>' + trackingHtml + '</div>';
-
-        resBox.style.display = "block";
-        const copyTnBtn = document.getElementById("lk-copy-tn");
-        if (copyTnBtn) copyTnBtn.addEventListener("click", function () { copyText(a.tracking_no, "单号已复制"); });
-      } catch (e) {
-        err.textContent = "查询异常：" + e.message;
-        err.style.display = "block";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "查一下";
-      }
-    }
-
-    let emblemTapCount = 0;
-    let emblemTapTimer = null;
-    document.getElementById("secret-emblem").addEventListener("click", function () {
-      emblemTapCount++;
-      clearTimeout(emblemTapTimer);
-      emblemTapTimer = setTimeout(function () { emblemTapCount = 0; }, 2500);
-      if (emblemTapCount >= 5) {
-        emblemTapCount = 0;
-        openAdminPanel();
-      }
-    });
-
-    function openAdminPanel() {
-      document.getElementById("main-flow-view").style.display = "none";
-      document.getElementById("admin-view").style.display = "block";
-      if (sessionStorage.getItem("flower_admin_ok") === "1") {
-        document.getElementById("admin-login-box").style.display = "none";
-        document.getElementById("admin-data-box").style.display = "block";
-        fetchResponses();
-      }
-    }
-
-    function closeAdminPanel() {
-      document.getElementById("admin-view").style.display = "none";
-      document.getElementById("main-flow-view").style.display = "block";
-      if (window.location.hash === "#admin") {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
-    }
-
-    function unlockAdmin() {
-      const pwd = document.getElementById("admin-pwd").value;
-      const err = document.getElementById("login-err");
-      if (pwd === ADMIN_PASSWORD) {
-        err.style.display = "none";
-        sessionStorage.setItem("flower_admin_ok", "1");
-        document.getElementById("admin-login-box").style.display = "none";
-        document.getElementById("admin-data-box").style.display = "block";
-        fetchResponses();
-      } else {
-        err.style.display = "block";
-      }
-    }
-
-    document.getElementById("cancel-admin-btn").addEventListener("click", closeAdminPanel);
-    document.getElementById("exit-admin-btn").addEventListener("click", closeAdminPanel);
-    document.getElementById("unlock-btn").addEventListener("click", unlockAdmin);
-    document.getElementById("refresh-btn").addEventListener("click", fetchResponses);
-    document.getElementById("export-btn").addEventListener("click", exportCSV);
-    document.getElementById("admin-pwd").addEventListener("keydown", function (e) { if (e.key === "Enter") unlockAdmin(); });
-
-    async function fetchResponses() {
-      const listEl = document.getElementById("resp-list");
-      const countEl = document.getElementById("resp-count");
-      countEl.textContent = "同步中...";
-
-      try {
-        const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses?select=*&order=created_at.desc", {
-          method: "GET",
-          headers: getHeaders()
-        });
-        if (!res.ok) throw new Error("读取失败 (" + res.status + ")");
-        const data = await res.json();
-        cachedResponses = data;
-        countEl.textContent = "TOTAL: " + data.length;
-
-        if (data.length === 0) {
-          listEl.innerHTML = '<div class="apple-card" style="text-align:center;color:var(--ink-muted);font-size:13.5px;">暂无填写记录</div>';
-          return;
+        if (key === "firefighter") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 50 Q90 22 122 50 L132 54 L48 54 Z" fill="#b84336" stroke="#2c241e" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M90 26 L90 48" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="90" cy="68" r="16" fill="#fce8d5" stroke="#2c241e" stroke-width="2.4"/>
+              <circle cx="84" cy="67" r="2" fill="#2c241e"/>
+              <circle cx="96" cy="67" r="2" fill="#2c241e"/>
+              <path d="M85 75 Q90 79 95 75" stroke="#2c241e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M64 98 Q68 82 90 82 Q112 82 116 98" fill="#3a4352" stroke="#2c241e" stroke-width="2.4"/>
+            </svg>
+          `;
         }
 
-        listEl.innerHTML = data.map(function (item, idx) {
-          const a = item.answers || {};
-          const timeStr = new Date(item.created_at).toLocaleString("zh-CN", {
-            month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
-          });
-          const taboos = Array.isArray(a.taboos) ? a.taboos : [];
-          const specialBadge = a.has_egg
-            ? '<div class="vip-pill">专属 (' + escapeHtml(a.birthday) + ')</div>'
-            : "";
-          const tabooHtml = taboos.length > 0
-            ? '<div class="alert-badge">忌口：' + escapeHtml(taboos.join("；")) + '</div>'
-            : "";
-          const curStatus = a.status || "recorded";
+        if (key === "buffalo") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 92 Q90 84 158 92" stroke="#557352" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36 90 L32 78 M44 90 L46 76 M136 90 L134 77 M144 90 L148 79" stroke="#557352" stroke-width="2" stroke-linecap="round"/>
+              <rect x="52" y="54" width="66" height="28" rx="12" fill="#6d6862" stroke="#2c241e" stroke-width="2.4"/>
+              <path d="M114 58 Q134 58 136 74 Q136 84 122 84 L112 80 Z" fill="#6d6862" stroke="#2c241e" stroke-width="2.4"/>
+              <path d="M118 58 Q112 44 124 42" stroke="#2c241e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M62 82 L62 92 M104 82 L104 92" stroke="#2c241e" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
 
-          return (
-            '<div class="resp-card">' +
-              '<div class="resp-top"><div><span class="resp-name">' + escapeHtml(a.nickname || "未命名") + '</span>' +
-              (a.code ? '<span class="code-pill">' + escapeHtml(a.code) + '</span>' : '') + '</div>' +
-              '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">' + timeStr + '</span></div>' +
-              specialBadge + tabooHtml +
-              '<div class="resp-row"><span class="resp-label">生日 / 对应花：</span>' + escapeHtml(a.birthday || "-") + (a.birth_flower ? "（" + escapeHtml(a.birth_flower) + "）" : "") + '</div>' +
-              (a.my_line ? '<div class="resp-row"><span class="resp-label">我的那句话：</span>' + escapeHtml(a.my_line) + '</div>' : '') +
-              (a.song_title ? '<div class="resp-row"><span class="resp-label">当时曲目：</span>' + escapeHtml(a.song_title) + '</div>' : '') +
-              '<div class="resp-row"><span class="resp-label">花材倾向：</span><strong style="color:var(--ink-primary);">' + escapeHtml(a.flower || "-") + '</strong></div>' +
-              '<div class="resp-row"><span class="resp-label">联系电话：</span>' + escapeHtml(a.phone || "-") + '</div>' +
-              '<div class="resp-row"><span class="resp-label">收花地址：</span>' + escapeHtml(a.address || "-") + '</div>' +
-              (a.link_rating ? '<div class="resp-row"><span class="resp-label">链接评价：</span>' + escapeHtml(a.link_rating) + '</div>' : '') +
-              '<div class="logistics-edit"><div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px;">物流进度更新：</div>' +
-              '<div class="logistics-grid"><select id="st-' + item.id + '"><option value="recorded"' + (curStatus === "recorded" ? " selected" : "") + '>01. 已收地址</option>' +
-              '<option value="preparing"' + (curStatus === "preparing" ? " selected" : "") + '>02. 斗南挑花中</option>' +
-              '<option value="shipped"' + (curStatus === "shipped" ? " selected" : "") + '>03. 已寄出</option></select>' +
-              '<input type="text" id="cr-' + item.id + '" value="' + escapeHtml(a.courier || "") + '" placeholder="快递公司(如顺丰)" /></div>' +
-              '<div style="display:flex;gap:8px;"><input type="text" id="tn-' + item.id + '" value="' + escapeHtml(a.tracking_no || "") + '" placeholder="输入快递单号" style="flex:1;" />' +
-              '<button type="button" class="btn-sm save-log-btn" data-id="' + item.id + '" data-idx="' + idx + '" style="background:var(--btn-bg);color:var(--btn-ink);font-weight:600;border:none;">保存物流</button></div></div>' +
-              '<div class="card-btn-row"><button type="button" class="copy-btn" data-idx="' + idx + '">复制下单信息</button>' +
-              '<button type="button" class="del-btn" data-id="' + item.id + '">删除</button></div></div>'
-          );
+        if (key === "bear") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="66" cy="36" r="10" fill="#e5b34c" stroke="#2c241e" stroke-width="2.4"/>
+              <circle cx="114" cy="36" r="10" fill="#e5b34c" stroke="#2c241e" stroke-width="2.4"/>
+              <circle cx="90" cy="60" r="24" fill="#f0c45e" stroke="#2c241e" stroke-width="2.4"/>
+              <ellipse cx="90" cy="66" rx="10" ry="7" fill="#fff4d6"/>
+              <circle cx="81" cy="57" r="2.4" fill="#2c241e"/>
+              <circle cx="99" cy="57" r="2.4" fill="#2c241e"/>
+              <circle cx="90" cy="64" r="3" fill="#2c241e"/>
+              <path d="M84 71 Q90 76 96 71" stroke="#2c241e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M66 96 Q68 82 90 82 Q112 82 114 96" fill="#e5b34c" stroke="#2c241e" stroke-width="2.4"/>
+            </svg>
+          `;
+        }
+
+        if (key === "f1") {
+          return `
+            <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 70 L54 64 L82 54 L126 56 L154 64 L152 74 L28 74 Z" fill="#c83e37" stroke="#2c241e" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M86 54 L104 46 L116 56 Z" fill="#2b2d33" stroke="#2c241e" stroke-width="2"/>
+              <rect x="22" y="54" width="10" height="18" rx="2" fill="#2b2d33" stroke="#2c241e" stroke-width="2"/>
+              <circle cx="52" cy="76" r="11" fill="#2b2d33" stroke="#2c241e" stroke-width="2.4"/>
+              <circle cx="52" cy="76" r="4" fill="#d8d4cc"/>
+              <circle cx="132" cy="76" r="11" fill="#2b2d33" stroke="#2c241e" stroke-width="2.4"/>
+              <circle cx="132" cy="76" r="4" fill="#d8d4cc"/>
+              <path d="M18 44 L44 44 M26 36 L58 36" stroke="#8f897e" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 102 Q90 68 90 48" stroke="#5b7553" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M90 78 Q68 68 62 78 Q72 88 90 78 Z" fill="#8aa67e" stroke="#2c241e" stroke-width="2"/>
+            <path d="M90 70 Q112 60 118 70 Q108 80 90 70 Z" fill="#8aa67e" stroke="#2c241e" stroke-width="2"/>
+            <circle cx="90" cy="32" r="9" fill="#e8c39e" stroke="#2c241e" stroke-width="2"/>
+            <circle cx="90" cy="46" r="9" fill="#e8c39e" stroke="#2c241e" stroke-width="2"/>
+            <circle cx="76" cy="39" r="9" fill="#e8c39e" stroke="#2c241e" stroke-width="2"/>
+            <circle cx="104" cy="39" r="9" fill="#e8c39e" stroke="#2c241e" stroke-width="2"/>
+            <circle cx="90" cy="39" r="6" fill="#d49b4b" stroke="#2c241e" stroke-width="2"/>
+          </svg>
+        `;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function updateAudioUI() {
+        const eq = document.getElementById("eqBars");
+        const status = document.getElementById("audioStatus");
+        const btn = document.getElementById("toggleAudioBtn");
+        if (eq) {
+          eq.classList.toggle("playing", state.isPlaying);
+        }
+        if (btn) {
+          btn.textContent = state.isPlaying ? "❚❚ 暂停声音" : "▶ 播放声音";
+        }
+        if (status) {
+          const special = getSpecialReveal(state.birthday);
+          const baseName = state.customAudioTitle
+            ? `已载入本地音频：${state.customAudioTitle}`
+            : (special ? special.soundLabel : "轻柔背景律动");
+          status.textContent = state.isPlaying ? `${baseName} · 播放中` : `${baseName} · 已暂停`;
+        }
+      }
+
+      function renderStepPills() {
+        const nav = document.getElementById("stepPills");
+        if (!nav) return;
+        const labels = ["起笔", "生日与花", "心境一", "心境二", "片语回响", "花信凭证"];
+        nav.innerHTML = labels.map((label, idx) => {
+          const cls = ["step-pill"];
+          if (idx === state.step) cls.push("active");
+          else if (idx < state.step) cls.push("done");
+          return `<button type="button" class="${cls.join(" ")}" data-goto="${idx}">${idx + 1}. ${label}</button>`;
         }).join("");
-
-        listEl.querySelectorAll(".copy-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const item = cachedResponses[parseInt(btn.getAttribute("data-idx"), 10)];
-            if (!item) return;
-            const a = item.answers || {};
-            const taboos = Array.isArray(a.taboos) && a.taboos.length > 0 ? "\n忌口：" + a.taboos.join("；") : "";
-            copyText("【古 · 昆明花礼订花单】\n编号：" + (a.code || "-") + "\n收花人：" + (a.nickname || "") + "\n电话：" + (a.phone || "") + "\n地址：" + (a.address || "") + "\n花材：" + (a.flower || "") + taboos, "已复制下单信息");
-          });
-        });
-
-        listEl.querySelectorAll(".save-log-btn").forEach(function (btn) {
-          btn.addEventListener("click", async function () {
-            const id = btn.getAttribute("data-id");
-            const idx = parseInt(btn.getAttribute("data-idx"), 10);
-            const item = cachedResponses[idx];
-            if (!item) return;
-            const updatedAnswers = Object.assign({}, item.answers || {}, {
-              status: document.getElementById("st-" + id).value,
-              courier: document.getElementById("cr-" + id).value.trim(),
-              tracking_no: document.getElementById("tn-" + id).value.trim()
-            });
-            btn.disabled = true;
-            btn.textContent = "保存中...";
-            try {
-              const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses?id=eq." + encodeURIComponent(id), {
-                method: "PATCH",
-                headers: getHeaders({ "Prefer": "return=minimal" }),
-                body: JSON.stringify({ answers: updatedAnswers })
-              });
-              if (!res.ok) throw new Error("更新失败 (" + res.status + ")");
-              cachedResponses[idx].answers = updatedAnswers;
-              showToast("物流已更新");
-            } catch (e) {
-              showToast("保存失败：" + e.message);
-            } finally {
-              btn.disabled = false;
-              btn.textContent = "保存物流";
-            }
-          });
-        });
-
-        listEl.querySelectorAll(".del-btn").forEach(function (btn) {
-          btn.addEventListener("click", async function () {
-            if (!btn.classList.contains("confirming")) {
-              btn.classList.add("confirming");
-              btn.textContent = "确认删除?";
-              setTimeout(function () {
-                if (btn) {
-                  btn.classList.remove("confirming");
-                  btn.textContent = "删除";
-                }
-              }, 3500);
-              return;
-            }
-            const id = btn.getAttribute("data-id");
-            btn.disabled = true;
-            btn.textContent = "删除中...";
-            try {
-              const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses?id=eq." + encodeURIComponent(id), {
-                method: "DELETE",
-                headers: getHeaders({ "Prefer": "return=minimal" })
-              });
-              if (!res.ok) throw new Error("删除失败 (" + res.status + ")");
-              showToast("已删除");
-              fetchResponses();
-            } catch (e) {
-              showToast("删除失败：" + e.message);
-              btn.disabled = false;
-              btn.classList.remove("confirming");
-              btn.textContent = "删除";
-            }
-          });
-        });
-      } catch (err) {
-        countEl.textContent = "LOAD ERROR";
-        listEl.innerHTML = '<div class="apple-card" style="color:var(--danger);font-size:13px;">读取失败：' + escapeHtml(err.message) + '</div>';
       }
-    }
 
-    function exportCSV() {
-      if (!cachedResponses.length) {
-        showToast("暂无数据可导出");
-        return;
+      function renderStep0() {
+        return `
+          <section class="card">
+            <div class="eyebrow">生辰花信 · 4.2</div>
+            <h1>顺着日子找一朵花，也留下一句想说的话</h1>
+            <p class="lead">
+              填一个日期、走两道轻松的心境选择，再翻看一张能写下自己那句话的花信卡片。没有繁琐步骤，按自己的节奏往后翻就好。
+            </p>
+            <div class="hint-box">
+              先从名字和日期开始吧——每一天都有它对应的花与花语，也有可能恰好遇见一段意想不到的回响。
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="startBtn">开始填写 →</button>
+            </div>
+          </section>
+        `;
       }
-      const rows = [["编号", "提交时间", "昵称", "生日", "对应花", "我的那句话", "曲目", "电话", "地址", "花材", "忌口", "链接评价", "物流状态", "快递单号"]];
-      cachedResponses.forEach(function (item) {
-        const a = item.answers || {};
-        const t = new Date(item.created_at).toLocaleString("zh-CN");
-        const tb = Array.isArray(a.taboos) ? a.taboos.join(" / ") : "";
-        rows.push([
-          a.code || "", t, a.nickname || "", a.birthday || "", a.birth_flower || "",
-          a.my_line || "", a.song_title || "", a.phone || "", a.address || "",
-          a.flower || "", tb, a.link_rating || "", a.status || "", a.tracking_no || ""
-        ]);
-      });
-      const csvContent = "\uFEFF" + rows.map(function (r) {
-        return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
-      }).join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "古_昆明花礼档案_" + new Date().toISOString().slice(0, 10) + ".csv";
-      link.click();
-      URL.revokeObjectURL(url);
-    }
 
-    function checkHashOnLoad() { if (window.location.hash === "#admin") openAdminPanel(); }
-    window.addEventListener("hashchange", checkHashOnLoad);
-    checkHashOnLoad();
+      function renderStep1() {
+        const special = getSpecialReveal(state.birthday);
+        const flower = getFlowerInfo(state.birthday);
+        const monthNum = state.birthday ? parseInt(state.birthday.split("-")[1], 10) : 3;
+
+        let flowerSection = "";
+        if (flower && !special) {
+          flowerSection = `
+            <div class="flower-panel">
+              <div>
+                <span class="flower-meta-tag">对应生辰花 · ${flower.name}</span>
+                <h3>${flower.name}</h3>
+                <p class="flower-meaning">花语：${flower.meaning}</p>
+                <p class="flower-desc">${flower.desc}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        let secretSection = "";
+        if (special) {
+          const bounceCls = state.artBounceTick > 0 ? "wiggle-note" : "";
+          secretSection = `
+            <div class="secret-stage" id="secretStage">
+              <div class="secret-pulse"></div>
+              <div class="secret-header">
+                <span class="secret-badge">专属时刻 · ${special.dateLabel}</span>
+                <span style="font-size:12.5px;color:var(--muted)">对应花：${special.flowerName}（${special.flowerMeaning}）</span>
+              </div>
+              <div class="secret-body">
+                <div class="art-box interactive-art ${bounceCls}" id="interactiveArt" title="点击互动">
+                  ${renderArtSVG(special.artKey, monthNum)}
+                </div>
+                <div>
+                  <p class="secret-quote">${special.quote}</p>
+                  <div class="audio-bar">
+                    <button type="button" class="btn-secondary" id="toggleAudioBtn">${state.isPlaying ? "❚❚ 暂停声音" : "▶ 播放声音"}</button>
+                    <button type="button" class="btn-secondary" id="pickLocalAudioBtn">♪ 换本地歌</button>
+                    <div class="eq-bars ${state.isPlaying ? "playing" : ""}" id="eqBars" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="audio-status" id="audioStatus" style="margin-top:6px;">
+                    ${state.customAudioTitle ? `已载入本地音频：${state.customAudioTitle}` : `${special.soundLabel} · ${state.isPlaying ? "播放中" : "已就绪"}`}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <section class="card">
+            <div class="eyebrow">第二步 · 生日与花</div>
+            <h2>顺手选个日子，看看那天对应的花与花语</h2>
+            <p class="lead">可以填自己的生日，也可以随手挑一个对你来说有意义的日子。</p>
+
+            <div class="field-group two-col">
+              <div>
+                <label class="field-label" for="nameInput">怎么称呼你（可选）</label>
+                <input type="text" id="nameInput" placeholder="比如：阿明 / 任意昵称" value="${escapeAttr(state.name)}" />
+              </div>
+              <div>
+                <label class="field-label" for="birthdayInput">选择日期</label>
+                <input type="date" id="birthdayInput" value="${escapeAttr(state.birthday)}" />
+              </div>
+            </div>
+
+            ${!state.birthday ? `
+              <div class="hint-box">
+                挑一个日期后，这里会显示那天对应的花与花语。
+              </div>
+            ` : ""}
+
+            ${flowerSection}
+            ${secretSection}
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="prevBtn">← 上一步</button>
+              <button type="button" class="btn-primary" id="nextBtn">继续 →</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderQuestionStep(qIndex) {
+        const q = QUESTIONS[qIndex];
+        const picked = state.answers[q.id] || "";
+        return `
+          <section class="card">
+            <div class="eyebrow">第 ${qIndex + 3} 步 · 轻感知</div>
+            <h2>${q.title}</h2>
+            <p class="lead">没有标准答案，凭第一直觉点一个就好。</p>
+            <div class="choice-grid cols-2">
+              ${q.options.map((opt) => {
+                const isSel = picked === opt.label;
+                return `
+                  <button type="button" class="choice-btn ${isSel ? "selected" : ""}" data-qkey="${q.id}" data-qval="${escapeAttr(opt.label)}">
+                    <span class="choice-title">${opt.label}</span>
+                    <span class="choice-sub">${opt.sub}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="prevBtn">← 上一步</button>
+              <button type="button" class="btn-primary" id="nextBtn">下一步 →</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderStep4() {
+        const item = RANDOM_QUOTES_WITH_REPLY[state.randomIndex % RANDOM_QUOTES_WITH_REPLY.length];
+        return `
+          <section class="card">
+            <div class="eyebrow">第五步 · 片语回响</div>
+            <h2>翻开一段随机片语</h2>
+            <p class="lead">这里是随机抽取的一句短句，以及紧随其后的一段补充回应。</p>
+
+            <div class="random-card">
+              <p class="random-line-main">“${item.quote}”</p>
+              <p class="random-line-sub">${item.reply}</p>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="rerollBtn">↻ 换一句片语</button>
+              <button type="button" class="btn-primary" id="nextBtn">生成花信凭证 →</button>
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn-ghost" id="prevBtn">← 返回上一步</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function getBackSupplementText() {
+        const special = getSpecialReveal(state.birthday);
+        if (special) {
+          return `这一天（${special.dateLabel}）留下的不只是“${special.quote}”这几个字，还有你把它认真记下的心意。愿你在往后的日子里，既有看透世事的清醒，也有不被现实磨平的温柔。`;
+        }
+        const item = RANDOM_QUOTES_WITH_REPLY[state.randomIndex % RANDOM_QUOTES_WITH_REPLY.length];
+        return item.reply;
+      }
+
+      function renderStep5() {
+        const flower = getFlowerInfo(state.birthday);
+        const displayName = state.name.trim() || "同行者";
+        const displayDate = state.birthday || "未选定日期";
+        const displayFlower = flower ? flower.name : "冬梅";
+        const supplement = getBackSupplementText();
+
+        return `
+          <section class="card">
+            <div class="eyebrow">第六步 · 花信凭证</div>
+            <h2>你的花信卡片</h2>
+            <p class="lead">点击“翻转卡片”查看背面留言；背面第一段是你的那句话，第二段是补充回应。</p>
+
+            <div class="flip-wrap">
+              <div class="flip-card ${state.flipped ? "flipped" : ""}" id="flipCard">
+                <div class="card-face card-front">
+                  <div class="eyebrow">FRONT · 花信签</div>
+                  <h3>致 ${escapeHtml(displayName)}</h3>
+                  <p class="flower-desc" style="margin-top:4px;">
+                    ${flower ? `花语：${flower.meaning}` : "愿每一段经历都化作稳稳前行的底气。"}
+                  </p>
+                  <div class="cert-meta">
+                    <div class="cert-item">
+                      <span class="cert-k">选定日期</span>
+                      <span class="cert-v">${escapeHtml(displayDate)}</span>
+                    </div>
+                    <div class="cert-item">
+                      <span class="cert-k">对应花</span>
+                      <span class="cert-v">${escapeHtml(displayFlower)}</span>
+                    </div>
+                    <div class="cert-item">
+                      <span class="cert-k">此刻心境</span>
+                      <span class="cert-v">${escapeHtml(state.answers.moodTone || "随缘自在")}</span>
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn-primary" id="flipBtn">翻转查看背面留言 ↻</button>
+                  </div>
+                </div>
+
+                <div class="card-face card-back">
+                  <div class="eyebrow">BACK · 背后留言</div>
+                  <div class="back-block">
+                    <div class="back-label">我的那句话</div>
+                    <p class="back-text" id="backUserQuote">${escapeHtml(state.userNote.trim() || "（还没有写下你的那句话）")}</p>
+                  </div>
+                  <div class="back-block">
+                    <div class="back-label">补充的那一句</div>
+                    <p class="back-text">${escapeHtml(supplement)}</p>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn-secondary" id="flipBackBtn">← 翻回正面</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <label class="field-label" for="userNoteInput">编辑“我的那句话”（实时同步到卡片背面）</label>
+              <textarea id="userNoteInput" placeholder="写下你想留给未来或自己的那句话……">${escapeHtml(state.userNote)}</textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="prevBtn">← 上一步</button>
+              <button type="button" class="btn-ghost" id="restartBtn">重新开始</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function render() {
+        renderStepPills();
+        const stage = document.getElementById("stage");
+        if (!stage) return;
+
+        let html = "";
+        if (state.step === 0) html = renderStep0();
+        else if (state.step === 1) html = renderStep1();
+        else if (state.step === 2) html = renderQuestionStep(0);
+        else if (state.step === 3) html = renderQuestionStep(1);
+        else if (state.step === 4) html = renderStep4();
+        else html = renderStep5();
+
+        stage.innerHTML = html;
+        bindEvents();
+        updateAudioUI();
+      }
+
+      function triggerSpecialIfNeeded(prevDate, nextDate) {
+        if (!nextDate || prevDate === nextDate) return;
+        const special = getSpecialReveal(nextDate);
+        if (special) {
+          AudioEngine.playRevealFanfare(special.soundStyle);
+          AudioEngine.startPattern(special.soundStyle, special.audioUrl);
+        }
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".step-pill").forEach((el) => {
+          el.addEventListener("click", () => {
+            const target = parseInt(el.getAttribute("data-goto"), 10);
+            if (!Number.isNaN(target)) {
+              AudioEngine.stop();
+              state.step = target;
+              state.flipped = false;
+              render();
+            }
+          });
+        });
+
+        const startBtn = document.getElementById("startBtn");
+        if (startBtn) {
+          startBtn.addEventListener("click", () => {
+            AudioEngine.ensureCtx();
+            state.step = 1;
+            render();
+          });
+        }
+
+        const prevBtn = document.getElementById("prevBtn");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            AudioEngine.stop();
+            state.step = Math.max(0, state.step - 1);
+            state.flipped = false;
+            render();
+          });
+        }
+
+        const nextBtn = document.getElementById("nextBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            AudioEngine.stop();
+            state.step = Math.min(5, state.step + 1);
+            state.flipped = false;
+            if (state.step === 4) {
+              state.randomIndex = Math.floor(Math.random() * RANDOM_QUOTES_WITH_REPLY.length);
+            }
+            render();
+          });
+        }
+
+        const nameInput = document.getElementById("nameInput");
+        if (nameInput) {
+          nameInput.addEventListener("input", (e) => {
+            state.name = e.target.value;
+          });
+        }
+
+        const birthdayInput = document.getElementById("birthdayInput");
+        if (birthdayInput) {
+          birthdayInput.addEventListener("change", (e) => {
+            const prev = state.birthday;
+            const next = e.target.value;
+            state.birthday = next;
+            state.customAudioUrl = "";
+            state.customAudioTitle = "";
+            render();
+            triggerSpecialIfNeeded(prev, next);
+          });
+        }
+
+        const toggleAudioBtn = document.getElementById("toggleAudioBtn");
+        if (toggleAudioBtn) {
+          toggleAudioBtn.addEventListener("click", () => {
+            const special = getSpecialReveal(state.birthday);
+            const style = special ? special.soundStyle : "dachshund";
+            const url = special ? special.audioUrl : "";
+            AudioEngine.toggle(style, url);
+          });
+        }
+
+        const pickLocalAudioBtn = document.getElementById("pickLocalAudioBtn");
+        if (pickLocalAudioBtn) {
+          pickLocalAudioBtn.addEventListener("click", () => {
+            const fileInput = document.getElementById("localAudioInput");
+            if (fileInput) fileInput.click();
+          });
+        }
+
+        const interactiveArt = document.getElementById("interactiveArt");
+        if (interactiveArt) {
+          interactiveArt.addEventListener("click", () => {
+            const special = getSpecialReveal(state.birthday);
+            state.artBounceTick += 1;
+            interactiveArt.classList.remove("wiggle-note");
+            void interactiveArt.offsetWidth;
+            interactiveArt.classList.add("wiggle-note");
+            if (special && special.artKey === "dachshund") {
+              AudioEngine.playDachshundNote(state.artBounceTick);
+              showToast("腊肠犬弹奏了一个音符 ♪");
+            } else if (special) {
+              AudioEngine.playRevealFanfare(special.soundStyle);
+            }
+          });
+        }
+
+        document.querySelectorAll(".choice-btn[data-qkey]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.getAttribute("data-qkey");
+            const v = btn.getAttribute("data-qval");
+            state.answers[k] = v;
+            render();
+          });
+        });
+
+        const rerollBtn = document.getElementById("rerollBtn");
+        if (rerollBtn) {
+          rerollBtn.addEventListener("click", () => {
+            state.randomIndex = (state.randomIndex + 1 + Math.floor(Math.random() * (RANDOM_QUOTES_WITH_REPLY.length - 1))) % RANDOM_QUOTES_WITH_REPLY.length;
+            render();
+          });
+        }
+
+        const flipBtn = document.getElementById("flipBtn");
+        if (flipBtn) {
+          flipBtn.addEventListener("click", () => {
+            state.flipped = true;
+            const fc = document.getElementById("flipCard");
+            if (fc) fc.classList.add("flipped");
+          });
+        }
+
+        const flipBackBtn = document.getElementById("flipBackBtn");
+        if (flipBackBtn) {
+          flipBackBtn.addEventListener("click", () => {
+            state.flipped = false;
+            const fc = document.getElementById("flipCard");
+            if (fc) fc.classList.remove("flipped");
+          });
+        }
+
+        const userNoteInput = document.getElementById("userNoteInput");
+        if (userNoteInput) {
+          userNoteInput.addEventListener("input", (e) => {
+            state.userNote = e.target.value;
+            const backQuote = document.getElementById("backUserQuote");
+            if (backQuote) {
+              backQuote.textContent = state.userNote.trim() || "（还没有写下你的那句话）";
+            }
+          });
+        }
+
+        const restartBtn = document.getElementById("restartBtn");
+        if (restartBtn) {
+          restartBtn.addEventListener("click", () => {
+            AudioEngine.stop();
+            state.step = 0;
+            state.flipped = false;
+            render();
+          });
+        }
+      }
+
+      const localAudioInput = document.getElementById("localAudioInput");
+      if (localAudioInput) {
+        localAudioInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (state.customAudioUrl && state.customAudioUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(state.customAudioUrl);
+          }
+          const objectUrl = URL.createObjectURL(file);
+          state.customAudioUrl = objectUrl;
+          state.customAudioTitle = file.name;
+          const special = getSpecialReveal(state.birthday);
+          AudioEngine.startPattern(special ? special.soundStyle : "dachshund", objectUrl);
+          showToast(`已载入：${file.name}`);
+          e.target.value = "";
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      render();
+    })();
   </script>
 </body>
 </html>
