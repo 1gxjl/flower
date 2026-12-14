@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>一份关于鲜花的小调查</title>
+  <style>
+    :root {
+      --bg: #F8F6F1;
+      --card: #FFFFFF;
+      --text: #1F2421;
+      --muted: #6E736F;
+      --border: #E5E0D5;
+      --primary: #2F4538;
+      --primary-hover: #23352A;
+      --accent-bg: #F1EFE9;
+      --tag-active-bg: #2F4538;
+      --tag-active-text: #FFFFFF;
+      --warn-bg: #FDF3F0;
+      --warn-border: #E8C5BA;
+      --warn-text: #9E3E26;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 0 8px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: 0 8px 28px rgba(31, 36, 33, 0.04);
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 26px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .req {
+      color: #B24C34;
+      margin-left: 3px;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s, background-color 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-btn {
+      background: var(--accent-bg);
+      border: 1px solid transparent;
+      color: var(--text);
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .tag-btn.active {
+      background: var(--tag-active-bg);
+      color: var(--tag-active-text);
+    }
+
+    .safety-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .safety-title {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13px;
+      display: none;
+    }
+
+    .success-view {
+      text-align: center;
+      padding: 28px 12px;
+      display: none;
+    }
+
+    .success-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #EBF2EE;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .success-title {
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .success-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: #9A9E9B;
+    }
+
+    .admin-trigger {
+      color: #9A9E9B;
+      text-decoration: none;
+      cursor: pointer;
+      border-bottom: 1px dotted #C5C8C6;
+      padding-bottom: 1px;
+    }
+
+    /* Admin View */
+    #admin-view {
+      display: none;
+    }
+
+    .admin-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-stats {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .resp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .resp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #F1EFE9;
+    }
+
+    .resp-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .resp-time {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .alert-badge {
+      display: inline-block;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .resp-row {
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .resp-label {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-btn:active {
+      background: #E4E0D5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2421;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 问卷填写视图 -->
+    <div id="survey-view">
+      <div class="header">
+        <div class="eyebrow">BOTANICAL NOTE</div>
+        <h1>鲜花偏好小调查</h1>
+        <p class="subtitle">填一下收件信息和喜好，大概只需要 20 秒</p>
+      </div>
+
+      <div class="card">
+        <form id="flower-form">
+          <div class="field">
+            <label class="field-label" for="nickname">1. 你的昵称<span class="req">*</span></label>
+            <div class="hint">填微信名或平时我叫你的称呼就行</div>
+            <input type="text" id="nickname" required placeholder="例如：小陈" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">2. 联系电话<span class="req">*</span></label>
+            <div class="hint">方便同城配送员联系你收花</div>
+            <input type="tel" id="phone" required placeholder="11位手机号" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="address">3. 收花地址<span class="req">*</span></label>
+            <div class="hint">公司或家里都可以，尽量写清门牌号或驿站</div>
+            <textarea id="address" required placeholder="省市区 + 街道小区/写字楼 + 详细门牌"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="flower">4. 喜欢什么花<span class="req">*</span></label>
+            <div class="hint">可直接点选下面的灵感标签，也可以自己写</div>
+            <div class="tags-wrap" id="flower-tags">
+              <button type="button" class="tag-btn" data-val="玫瑰（香槟/碎冰蓝/复古红）">玫瑰系</button>
+              <button type="button" class="tag-btn" data-val="郁金香 / 洋牡丹">郁金香 / 洋牡丹</button>
+              <button type="button" class="tag-btn" data-val="向日葵 / 阳光明媚色系">向日葵 / 明媚感</button>
+              <button type="button" class="tag-btn" data-val="洋甘菊 / 白绿清冷森系">白绿清冷森系</button>
+              <button type="button" class="tag-btn" data-val="绣球 / 温柔浅色系">绣球 / 温柔色系</button>
+              <button type="button" class="tag-btn" data-val="没有特别指定，交给你自由发挥">交给你自由发挥</button>
+            </div>
+            <input type="text" id="flower" required placeholder="写具体花名、喜欢的颜色，或直接点上方标签" />
+
+            <div class="safety-box">
+              <div class="safety-title">顺便确认一下避坑项（无则不选）：</div>
+              <div class="check-row">
+                <label class="check-pill">
+                  <input type="checkbox" name="taboo" value="家里养猫/狗（需避开百合等有毒花材）" />
+                  <span>家里养猫 / 养狗</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="taboo" value="对花粉或浓烈花香敏感" />
+                  <span>花粉 / 浓香敏感</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">提交信息</button>
+          <div class="error-msg" id="error-msg"></div>
+        </form>
+
+        <div class="success-view" id="success-view">
+          <div class="success-icon">✓</div>
+          <div class="success-title">已经收到啦</div>
+          <p class="success-desc">信息已保存，接下来就等花束送达吧。</p>
+          <button type="button" class="btn-ghost" onclick="resetForm()">再帮别人填一份</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 后台管理视图 -->
+    <div id="admin-view">
+      <div class="header">
+        <div class="eyebrow">ADMIN DASHBOARD</div>
+        <h1>朋友花礼档案后台</h1>
+        <p class="subtitle">数据实时同步自云端，可直接复制发给花店</p>
+      </div>
+
+      <!-- 密码验证框 -->
+      <div class="card" id="admin-login-box">
+        <div class="field" style="margin-bottom: 16px;">
+          <label class="field-label" for="admin-pwd">输入后台密码</label>
+          <div class="hint">默认初始密码为 2026</div>
+          <input type="password" id="admin-pwd" placeholder="请输入密码" />
+        </div>
+        <button type="button" class="btn-primary" onclick="unlockAdmin()">进入后台</button>
+        <div class="error-msg" id="login-err">密码不对，默认密码是 2026</div>
+      </div>
+
+      <!-- 数据列表框 -->
+      <div id="admin-data-box" style="display: none;">
+        <div class="admin-bar">
+          <div class="admin-stats" id="resp-count">加载中...</div>
+          <div class="admin-actions">
+            <button type="button" class="btn-sm" onclick="fetchResponses()">刷新</button>
+            <button type="button" class="btn-sm" onclick="exportCSV()">导出表格</button>
+            <button type="button" class="btn-sm" onclick="showSurvey()">返回问卷</button>
+          </div>
+        </div>
+        <div id="resp-list"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="admin-trigger" onclick="toggleAdmin()">后台管理</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    // 已绑定你的 Supabase 配置
+    const SUPABASE_URL = "https://gbgkztqhntbktmslgcbe.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_cqItWRBqinihXtO6yvcOpw_U7IBu4OJ";
+    const ADMIN_PASSWORD = "2026";
+
+    let cachedResponses = [];
+
+    function getHeaders(extra = {}) {
+      const headers = {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json",
+        ...extra
+      };
+      if (SUPABASE_KEY.startsWith("eyJ")) {
+        headers["Authorization"] = "Bearer " + SUPABASE_KEY;
+      }
+      return headers;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // 快捷花材标签点选联动
+    document.querySelectorAll("#flower-tags .tag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById("flower");
+        const val = btn.getAttribute("data-val");
+        btn.classList.toggle("active");
+
+        const activeVals = Array.from(document.querySelectorAll("#flower-tags .tag-btn.active"))
+          .map(b => b.getAttribute("data-val"));
+
+        if (activeVals.length > 0) {
+          input.value = activeVals.join("、");
+        } else if (input.value === val) {
+          input.value = "";
+        }
+      });
+    });
+
+    // 提交表单到 Supabase
+    document.getElementById("flower-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      const errBox = document.getElementById("error-msg");
+      errBox.style.display = "none";
+
+      const nickname = document.getElementById("nickname").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const flower = document.getElementById("flower").value.trim();
+      const taboos = Array.from(document.querySelectorAll('input[name="taboo"]:checked'))
+        .map(el => el.value);
+
+      if (!nickname || !phone || !address || !flower) {
+        errBox.textContent = "请把带星号的 4 项信息填写完整哦。";
+        errBox.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "正在提交...";
+
+      const payload = {
+        answers: {
+          nickname,
+          phone,
+          address,
+          flower,
+          taboos
+        }
+      };
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/survey_responses`, {
+          method: "POST",
+          headers: getHeaders({ "Prefer": "return=minimal" }),
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`提交失败 (${res.status}): ${errText}`);
+        }
+
+        document.getElementById("flower-form").style.display = "none";
+        document.getElementById("success-view").style.display = "block";
+      } catch (err) {
+        errBox.textContent = "网络开小差了，请稍后再试一次。（" + err.message + "）";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "提交信息";
+      }
+    });
+
+    function resetForm() {
+      document.getElementById("flower-form").reset();
+      document.querySelectorAll("#flower-tags .tag-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("flower-form").style.display = "block";
+      document.getElementById("success-view").style.display = "none";
+    }
+
+    // 视图切换与后台逻辑
+    function toggleAdmin() {
+      const adminView = document.getElementById("admin-view");
+      if (adminView.style.display === "block") {
+        showSurvey();
+      } else {
+        document.getElementById("survey-view").style.display = "none";
+        adminView.style.display = "block";
+        if (sessionStorage.getItem("flower_admin_ok") === "1") {
+          document.getElementById("admin-login-box").style.display = "none";
+          document.getElementById("admin-data-box").style.display = "block";
+          fetchResponses();
+        }
+      }
+    }
+
+    function showSurvey() {
+      document.getElementById("admin-view").style.display = "none";
+      document.getElementById("survey-view").style.display = "block";
+      if (window.location.hash === "#admin") {
+        history.replaceState(null, "", window.location.pathname);
+      }
+    }
+
+    function unlockAdmin() {
+      const pwd = document.getElementById("admin-pwd").value;
+      const err = document.getElementById("login-err");
+      if (pwd === ADMIN_PASSWORD) {
+        err.style.display = "none";
+        sessionStorage.setItem("flower_admin_ok", "1");
+        document.getElementById("admin-login-box").style.display = "none";
+        document.getElementById("admin-data-box").style.display = "block";
+        fetchResponses();
+      } else {
+        err.style.display = "block";
+      }
+    }
+
+    document.getElementById("admin-pwd").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockAdmin();
+    });
+
+    async function fetchResponses() {
+      const listEl = document.getElementById("resp-list");
+      const countEl = document.getElementById("resp-count");
+      countEl.textContent = "正在同步数据...";
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/survey_responses?select=*&order=created_at.desc`,
+          { method: "GET", headers: getHeaders() }
+        );
+
+        if (!res.ok) {
+          throw new Error("读取失败 (" + res.status + ")");
+        }
+
+        const data = await res.json();
+        cachedResponses = data;
+        countEl.textContent = `共收到 ${data.length} 份填写`;
+
+        if (data.length === 0) {
+          listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:14px;">暂时还没有人填写，把链接发给朋友试试吧。</div>`;
+          return;
+        }
+
+        listEl.innerHTML = data.map((item, idx) => {
+          const a = item.answers || {};
+          const timeStr = new Date(item.created_at).toLocaleString("zh-CN", {
+            month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+          });
+          const taboos = Array.isArray(a.taboos) ? a.taboos : [];
+          const tabooHtml = taboos.length > 0
+            ? `<div class="alert-badge">⚠️ 避坑提醒：${escapeHtml(taboos.join("；"))}</div>`
+            : "";
+
+          return `
+            <div class="resp-card">
+              <div class="resp-top">
+                <span class="resp-name">${escapeHtml(a.nickname || "未命名")}</span>
+                <span class="resp-time">${timeStr}</span>
+              </div>
+              ${tabooHtml}
+              <div class="resp-row"><span class="resp-label">喜欢花材：</span><strong>${escapeHtml(a.flower || "-")}</strong></div>
+              <div class="resp-row"><span class="resp-label">联系电话：</span>${escapeHtml(a.phone || "-")}</div>
+              <div class="resp-row"><span class="resp-label">收花地址：</span>${escapeHtml(a.address || "-")}</div>
+              <button type="button" class="copy-btn" onclick="copyOrder(${idx})">一键复制花店下单信息</button>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        countEl.textContent = "加载异常";
+        listEl.innerHTML = `<div class="card" style="color:var(--warn-text);font-size:13.5px;">读取云端数据失败：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyOrder(idx) {
+      const item = cachedResponses[idx];
+      if (!item) return;
+      const a = item.answers || {};
+      const taboos = Array.isArray(a.taboos) && a.taboos.length > 0
+        ? `
+注意事项：${a.taboos.join("；")}`
+        : "";
+      const text = `【订花信息】
+收花人：${a.nickname || ""}
+电话：${a.phone || ""}
+地址：${a.address || ""}
+花材偏好：${a.flower || ""}${taboos}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制，可直接发给花店"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已复制，可直接发给花店");
+      }
+    }
+
+    function exportCSV() {
+      if (!cachedResponses.length) {
+        showToast("暂无数据可导出");
+        return;
+      }
+      const rows = [["提交时间", "昵称", "电话", "地址", "喜欢什么花", "避坑提醒"]];
+      cachedResponses.forEach(item => {
+        const a = item.answers || {};
+        const t = new Date(item.created_at).toLocaleString("zh-CN");
+        const tb = Array.isArray(a.taboos) ? a.taboos.join(" / ") : "";
+        rows.push([t, a.nickname || "", a.phone || "", a.address || "", a.flower || "", tb]);
+      });
+
+      const csvContent = "﻿" + rows.map(r =>
+        r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
+      ).join("
+");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `送花问卷汇总_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    if (window.location.hash === "#admin") {
+      toggleAdmin();
+    }
+  </script>
+</body>
+</html>
