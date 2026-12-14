@@ -19,6 +19,7 @@
       --text-sub: #6E6E73;
       --text-muted: #9A9A9E;
       --accent: #1A1A1A;
+      --gold: #C69214;
       --ok-green: #15803D;
       --warn-amber: #B45309;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -451,14 +452,43 @@
       cursor: pointer;
     }
 
-    .dachshund-svg.wagging .dog-tail {
+    .egg-art-svg.wagging .dog-tail {
       transform-origin: 29px 44px;
       animation: tailWag 0.22s ease-in-out 5;
+    }
+
+    .egg-art-svg.wagging .horn-bell {
+      transform-origin: 96px 40px;
+      animation: hornPulse 0.28s ease-in-out 4;
+    }
+
+    .egg-art-svg.wagging .lillard-arm {
+      transform-origin: 86px 28px;
+      animation: armTap 0.24s ease-in-out 4;
+    }
+
+    .egg-art-svg.wagging .f1-car-group {
+      animation: f1Rev 0.45s ease-in-out 2;
     }
 
     @keyframes tailWag {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(-22deg); }
+    }
+
+    @keyframes hornPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes armTap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes f1Rev {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
     }
 
     .dachshund-tip {
@@ -872,16 +902,12 @@
       <div class="cover-hero">
         <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜微笑的人物图标">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- 反戴帽子：帽冠在上，帽檐朝右后方伸出 -->
             <path d="M10 14a8 8 0 0 1 16 0" />
             <path d="M25 14h6.5c0 2-2.2 3.2-5.5 3.2" />
-            <!-- 脸部轮廓 -->
             <path d="M11 14v5.5a7 7 0 0 0 14 0V14" />
-            <!-- 眼镜 -->
             <rect x="12.5" y="16.5" width="4.5" height="3.2" rx="1" />
             <rect x="19" y="16.5" width="4.5" height="3.2" rx="1" />
             <path d="M17 18h2" />
-            <!-- 微笑 -->
             <path d="M15.5 23.2c1 1.4 3.8 1.4 5 0" />
           </svg>
         </div>
@@ -917,9 +943,9 @@
         </div>
 
         <!-- 专属生日简笔画互动区（仅匹配到配置表中的特定生日时显示） -->
-        <div class="dachshund-stage" id="bdayCustomStage" style="display:none;" onclick="triggerDachshundPlay()">
+        <div class="dachshund-stage" id="bdayCustomStage" style="display:none;" onclick="triggerCustomEggPlay()">
           <div id="bdayCustomSvgWrap"></div>
-          <div class="dachshund-tip" id="bdayCustomHint">点一下小腊肠，听一段专属八音盒 ♫</div>
+          <div class="dachshund-tip" id="bdayCustomHint">点一下小简笔画，听一段专属旋律 ♫</div>
         </div>
 
         <div class="flower-sign-title" id="flowerSignTitle">一月 · 腊梅与水仙</div>
@@ -1076,7 +1102,7 @@
       <h2 class="step-title">你的信息已严肃录入</h2>
       <p class="step-desc">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>
 
-      <!-- 3D 反转卡片（特定生日展示专属图案与暗号；普通朋友展示生辰花签） -->
+      <!-- 3D 反转卡片 -->
       <div class="flip-egg-scene" onclick="toggleEggFlip()">
         <div class="flip-egg-card" id="flipEggCard">
           <!-- 正面 -->
@@ -1106,7 +1132,7 @@
         </div>
       </div>
 
-      <!-- 录入状态与专属编号（点击编号可直接复制，回首页查快递用） -->
+      <!-- 录入状态与专属编号 -->
       <div class="status-strip">
         <span class="status-strip-left">✅ 信息已严肃录入</span>
         <span class="code-copy-chip" id="finalOrderCodeChip" onclick="copyOrderCode()" title="点击复制专属编号">编号 GU-0000</span>
@@ -1144,7 +1170,7 @@
     </div>
   </div>
 
-  <!-- ==================== 隐藏后台管理弹窗（连点左上角 GU·15 五次或 URL 加 ?admin=1 打开） ==================== -->
+  <!-- ==================== 隐藏后台管理弹窗 ==================== -->
   <div class="modal-mask" id="adminModalMask" onclick="closeAdminModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-top">
@@ -1154,7 +1180,6 @@
       <h3 class="step-title" style="font-size:19px;">收花名单与单号录入</h3>
       <p class="step-desc" style="margin-bottom:12px;">一键复制收件信息去下单，寄出后填入单号保存即可。</p>
 
-      <!-- 管理暗号验证条 -->
       <div id="adminAuthBar" style="display:flex;gap:8px;margin-bottom:12px;">
         <input type="password" class="input-box" style="padding:9px 11px;font-size:13px;" id="adminPasscodeInput" placeholder="输入管理暗号（默认 gu2026）" onkeydown="if(event.key==='Enter') unlockAdmin()" />
         <button class="btn-mini dark" style="white-space:nowrap;padding:0 14px;" onclick="unlockAdmin()">解锁名单</button>
@@ -1178,9 +1203,9 @@
       NOTIFY_WEBHOOK_URL: ''
     };
 
-    // 纯黑线条腊肠犬 SVG（仅用于 2004-03-28 专属彩蛋）
+    // 纯黑线条腊肠犬 SVG（2004-03-28）
     const DACHSHUND_SVG = `
-      <svg class="dachshund-svg" width="144" height="72" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="egg-art-svg dachshund-svg" width="144" height="72" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M36 44 C52 42, 92 42, 114 42 C122 42, 127 36, 130 28 C132 22, 138 20, 144 22 C149 24, 152 27, 154 28 C155 29, 153 33, 148 34 C143 35, 138 35, 135 40 C132 46, 128 52, 118 53 L40 53 C32 53, 28 49, 28 45" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M133 26 C129 29, 127 36, 130 40 C132 42, 135 39, 136 34" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="143" cy="26" r="1.6" fill="#1A1A1A"/>
@@ -1190,9 +1215,129 @@
       </svg>
     `;
 
-    // 极简线条花束 SVG（用于普通朋友第 5 页卡片正面，避免特定彩蛋串味）
+    // 金喇叭简笔画 SVG（2003-10-03 & 2004-10-03）
+    const GOLDEN_HORN_SVG = `
+      <svg class="egg-art-svg" width="136" height="72" viewBox="0 0 150 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="horn-bell">
+          <path d="M36 33 H52 L98 17 V63 L52 47 H36 Z" fill="#FDE68A" stroke="#C69214" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M52 30 V50" stroke="#9A6B0A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M98 17 C106 25, 106 55, 98 63" stroke="#C69214" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M42 47 L46 65 H55 L51 47" fill="#FCD34D" stroke="#C69214" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <path d="M113 28 C118 33, 118 47, 113 52" stroke="#C69214" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M121 21 C129 31, 129 49, 121 59" stroke="#C69214" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M132 16 V24 M128 20 H136" stroke="#C69214" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // 利拉德名场面（Dame Time 看表指手腕）简笔画 SVG（2003-12-21）
+    const LILLARD_TIME_SVG = `
+      <svg class="egg-art-svg" width="136" height="76" viewBox="0 0 150 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 头部与发带 -->
+        <circle cx="72" cy="18" r="9.5" stroke="#1A1A1A" stroke-width="2.2"/>
+        <path d="M62.5 16.5 H81.5" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="69" cy="19.5" r="1.2" fill="#1A1A1A"/>
+        <circle cx="75.5" cy="19.5" r="1.2" fill="#1A1A1A"/>
+        <path d="M69.5 23.5 C71 25, 73.5 25, 75 23.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 球衣与双腿站姿 -->
+        <path d="M58 31 H86 L82 54 H62 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M65 54 L59 75 M79 54 L85 75" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M55 75 H62 M82 75 H89" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 左手抬腕看表 + 右手食指指表 -->
+        <path d="M60 35 L48 44 L64 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="65" cy="46" r="3.5" stroke="#1A1A1A" stroke-width="2"/>
+        <g class="lillard-arm">
+          <path d="M84 35 L95 45 L72 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M72 46 L68.5 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    `;
+
+    // 消防员简笔画 SVG（2004-08-29）
+    const FIREFIGHTER_SVG = `
+      <svg class="egg-art-svg" width="136" height="76" viewBox="0 0 150 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 消防头盔 -->
+        <path d="M46 24 C46 13, 74 13, 74 24 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M39 24 H81" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M57 14.5 L60 19 L63 14.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- 面部与救援服 -->
+        <path d="M49 24 V33 C49 38, 71 38, 71 33 V24" stroke="#1A1A1A" stroke-width="2.1"/>
+        <path d="M45 41 H75 L78 60 H42 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M44 52 H76" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M52 60 L50 75 M68 60 L70 75" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- 水枪与喷水弧线 -->
+        <path d="M75 45 L98 43 L103 40 V48 L98 45 L75 47" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M107 41 C116 36, 125 35, 134 38" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+        <path d="M107 46 C116 50, 125 51, 134 49" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+      </svg>
+    `;
+
+    // 水牛吃草简笔画 SVG（2001-12-14）
+    const BUFFALO_GRAZING_SVG = `
+      <svg class="egg-art-svg" width="144" height="74" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 水牛身躯、牛角与低头吃草姿势 -->
+        <path d="M36 42 C38 28, 76 26, 98 35 C108 39, 114 48, 118 56 L128 58 C129 62, 124 65, 116 64 L104 61 L96 55 L42 55 C35 55, 34 48, 36 42 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- 弯角与耳朵 -->
+        <path d="M104 42 C98 33, 104 25, 112 29" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M111 45 L117 41" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="116" cy="51" r="1.4" fill="#1A1A1A"/>
+        <!-- 四肢与尾巴 -->
+        <path d="M44 55 L42 68 M54 55 L55 68 M88 55 L87 68 M97 55 L99 68" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M36 45 C27 46, 23 53, 24 60" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+        <!-- 草丛 -->
+        <path d="M112 68 L109 59 M118 68 L118 57 M124 68 L127 58 M132 68 L130 60 M138 68 L141 61" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 68 H144" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // 黄毛小狗熊简笔画 SVG（2003-08-22）
+    const YELLOW_BEAR_SVG = `
+      <svg class="egg-art-svg" width="128" height="76" viewBox="0 0 140 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 圆耳朵 -->
+        <circle cx="51" cy="21" r="7.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
+        <circle cx="89" cy="21" r="7.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
+        <!-- 脑袋与黄毛短线 -->
+        <circle cx="70" cy="34" r="17.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
+        <path d="M66 17 L68 21 M71 17 L71 21 M75 18 L73 21" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="63.5" cy="32" r="1.6" fill="#1A1A1A"/>
+        <circle cx="76.5" cy="32" r="1.6" fill="#1A1A1A"/>
+        <ellipse cx="70" cy="37.5" rx="4.5" ry="3.2" fill="#FEF9C3" stroke="#1A1A1A" stroke-width="1.6"/>
+        <circle cx="70" cy="36.5" r="1.5" fill="#1A1A1A"/>
+        <path d="M67 39.5 C68.5 41.5, 71.5 41.5, 73 39.5" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- 身体与四肢 -->
+        <ellipse cx="70" cy="60" rx="15" ry="14.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
+        <path d="M55 53 L45 61 M85 53 L95 61" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="59" cy="74" rx="5.5" ry="3.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2"/>
+        <ellipse cx="81" cy="74" rx="5.5" ry="3.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2"/>
+      </svg>
+    `;
+
+    // F1 赛车简笔画 SVG（2003-12-28）
+    const F1_CAR_SVG = `
+      <svg class="egg-art-svg" width="148" height="72" viewBox="0 0 164 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="f1-car-group">
+          <!-- 尾翼与进气口 -->
+          <path d="M24 27 H38 L42 42 H28 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 27 H40" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- 流线型车身与座舱 -->
+          <path d="M36 42 L68 38 L94 37 L138 44 L138 49 L92 51 L40 50 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M74 38 C79 31, 91 31, 96 37" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- 前翼 -->
+          <path d="M132 48 H146 L142 53 H130" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+          <!-- 车轮 -->
+          <circle cx="52" cy="52" r="10.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.4"/>
+          <circle cx="52" cy="52" r="4" stroke="#1A1A1A" stroke-width="1.8"/>
+          <circle cx="122" cy="52" r="10.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.4"/>
+          <circle cx="122" cy="52" r="4" stroke="#1A1A1A" stroke-width="1.8"/>
+        </g>
+        <!-- 尾流速度线 -->
+        <path d="M10 35 H20 M8 43 H22 M12 51 H24" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // 极简线条花束 SVG（普通朋友第 5 页卡片正面）
     const DEFAULT_FLOWER_SVG = `
-      <svg width="88" height="72" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="egg-art-svg" width="88" height="72" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 66 V34" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M48 52 C40 50, 35 44, 36 39 C41 39, 46 44, 48 52 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
         <path d="M48 46 C56 44, 61 38, 60 33 C55 33, 50 38, 48 46 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
@@ -1204,20 +1349,35 @@
       </svg>
     `;
 
-    // 专属生日彩蛋配置表（仅匹配到对应年月日时才触发）
+    // 专属生日彩蛋配置表（musicStyle: 'musicbox' | 'upbeat' | 'hype' | 'siren'）
     const BIRTHDAY_EASTER_EGGS = {
       '2003-10-03': {
         toTag: 'TO · 专属彩蛋',
+        frontSvg: GOLDEN_HORN_SVG,
+        musicStyle: 'upbeat',
+        musicLabel: '欢快曲',
+        step1Hint: '点一下金喇叭，听一段欢快的旋律 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '祝福你在尘世中幸福修行',
         isLongMessage: true
       },
       '2004-10-03': {
         toTag: 'TO · 专属彩蛋',
+        frontSvg: GOLDEN_HORN_SVG,
+        musicStyle: 'upbeat',
+        musicLabel: '欢快曲',
+        step1Hint: '点一下金喇叭，听一段欢快的旋律 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '祝福你在尘世中幸福修行',
         isLongMessage: true
       },
       '2003-12-21': {
         toTag: 'TO · 专属彩蛋',
+        frontSvg: LILLARD_TIME_SVG,
+        musicStyle: 'hype',
+        musicLabel: '高燃曲',
+        step1Hint: '点一下利拉德看表，来一段高燃节奏 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么',
         isLongMessage: true
       },
@@ -1225,43 +1385,74 @@
         toTag: 'TO · c',
         codeHint: 'GU-0328',
         frontSvg: DACHSHUND_SVG,
+        musicStyle: 'musicbox',
+        musicLabel: '八音盒',
         step1Hint: '点一下小腊肠，听一段专属八音盒 ♫',
-        flipFrontHint: '点击卡片翻开 · 看看背后写了什么 ↻',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '你美',
         isLongMessage: false
       },
       '2004-08-29': {
         toTag: 'TO · 专属彩蛋',
+        frontSvg: FIREFIGHTER_SVG,
+        musicStyle: 'siren',
+        musicLabel: '消防旋律',
+        step1Hint: '点一下消防员，听一段消防警报与出动旋律 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '兄弟，别开那么快',
         isLongMessage: false
       },
       '2001-12-14': {
         toTag: 'TO · 水牛',
+        frontSvg: BUFFALO_GRAZING_SVG,
+        musicStyle: 'upbeat',
+        musicLabel: '欢快曲',
+        step1Hint: '点一下吃草的水牛，听一段欢快旋律 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念',
         isLongMessage: true
       },
       '2003-08-22': {
         toTag: 'TO · 狗熊',
+        frontSvg: YELLOW_BEAR_SVG,
+        musicStyle: 'upbeat',
+        musicLabel: '欢快曲',
+        step1Hint: '点一下黄毛小狗熊，听一段欢快旋律 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '狗熊，我们啥时候能再聚呀？',
         isLongMessage: true
       },
       '2003-12-28': {
         toTag: 'TO · 锟',
+        frontSvg: F1_CAR_SVG,
+        musicStyle: 'hype',
+        musicLabel: '高燃曲',
+        step1Hint: '点一下 F1 赛车，听一段高燃引擎节奏 ♫',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。',
         isLongMessage: true
       },
       '2002-08-27': {
         toTag: 'TO · 专属彩蛋',
+        musicStyle: 'musicbox',
+        musicLabel: '八音盒',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: 'As we make our nirvana, sacred, so pure.',
         isLongMessage: true
       },
       '2004-05-19': {
         toTag: 'TO · 阿争',
+        musicStyle: 'musicbox',
+        musicLabel: '八音盒',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '阿争，你应该收不了花，但是如果你填了，我希望你看见这些，希望等你回来的时候，我们可以亲自去接你给你花。',
         isLongMessage: true
       },
       '2004-02-10': {
         toTag: 'TO · 弟弟',
+        musicStyle: 'musicbox',
+        musicLabel: '八音盒',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '弟弟，以后我们都要发财，一定',
         isLongMessage: true
       }
@@ -1285,7 +1476,7 @@
 
     /**
      * =========================================================================
-     * 2. 状态管理、草稿自动暂存与日期联动
+     * 2. 状态管理与日期联动（每次刷新/重新进入保持干净默认状态，不残留彩蛋）
      * =========================================================================
      */
     const state = {
@@ -1296,7 +1487,9 @@
       rateChoice: '有点意思，不愧是古的风格',
       lastOrderCode: '',
       isPlayingMusic: false,
-      cardPhase: 0 // 0: 正面植物标本; 1: 生辰花签; 2: 专属彩蛋祝福语（仅匹配特定生日时启用）
+      activeMusicStyle: 'musicbox',
+      activeMusicLabel: '八音盒',
+      cardPhase: 0
     };
 
     function getCloudConfig() {
@@ -1340,7 +1533,10 @@
         mSel.add(opt);
       }
       rebuildDaySelect(2000, 1, 1);
-      restoreDraft();
+
+      // 每次刷新或重新打开均从干净的封面页开始，且清除上次残留草稿与音乐状态
+      try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
+      stopMusic();
       onBirthdayChange(false);
     }
 
@@ -1352,7 +1548,7 @@
       onBirthdayChange(true);
     }
 
-    function onBirthdayChange(autoPlay = true) {
+    function onBirthdayChange(shouldPlayEggMusic = true) {
       const y = document.getElementById('birthYear').value;
       const m = document.getElementById('birthMonth').value;
       const d = document.getElementById('birthDay').value;
@@ -1371,19 +1567,26 @@
       const badge = document.getElementById('bdayCardBadge');
       const toText = document.getElementById('progressToText');
 
-      if (egg) {
+      if (egg && egg.frontSvg) {
         badge.textContent = 'EASTER EGG · 专属生日彩蛋';
         toText.textContent = egg.toTag || 'TO · 专属彩蛋';
         stage.style.display = 'flex';
-        document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg || DEFAULT_FLOWER_SVG;
-        document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '专属彩蛋已解锁，翻到最后页可连续翻转查看 ♫';
-        if (autoPlay && state.currentStep === 1 && egg.frontSvg) {
-          triggerDachshundPlay();
+        document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg;
+        document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '点一下简笔画，听一段专属旋律 ♫';
+        state.activeMusicStyle = egg.musicStyle || 'musicbox';
+        state.activeMusicLabel = egg.musicLabel || '八音盒';
+        updateMusicUI();
+
+        if (shouldPlayEggMusic && state.currentStep === 1) {
+          triggerCustomEggPlay();
         }
       } else {
-        badge.textContent = '生辰花签';
-        toText.textContent = 'TO · 朋友';
+        badge.textContent = egg ? 'EASTER EGG · 专属生日彩蛋' : '生辰花签';
+        toText.textContent = egg ? (egg.toTag || 'TO · 专属彩蛋') : 'TO · 朋友';
         stage.style.display = 'none';
+        state.activeMusicStyle = egg?.musicStyle || 'musicbox';
+        state.activeMusicLabel = egg?.musicLabel || '八音盒';
+        updateMusicUI();
       }
     }
 
@@ -1404,90 +1607,84 @@
       } catch (e) {}
     }
 
-    function restoreDraft() {
-      try {
-        const raw = sessionStorage.getItem('gu_flower_draft');
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.birthday && /^\d{4}-\d{2}-\d{2}$/.test(d.birthday)) {
-          const [yy, mm, dd] = d.birthday.split('-');
-          document.getElementById('birthYear').value = yy;
-          document.getElementById('birthMonth').value = mm;
-          rebuildDaySelect(yy, mm, dd);
-          state.birthday = d.birthday;
-        }
-        if (d.flowerStyle) {
-          state.flowerStyle = d.flowerStyle;
-          syncOptionSelection('flowerStyleList', d.flowerStyle);
-        }
-        if (d.deliveryReady) {
-          state.deliveryReady = d.deliveryReady;
-          syncPillSelection('deliveryReadyGroup', d.deliveryReady);
-        }
-        if (d.rateChoice) {
-          state.rateChoice = d.rateChoice;
-          syncOptionSelection('rateList', d.rateChoice);
-        }
-        if (d.flowerNote) document.getElementById('flowerNote').value = d.flowerNote;
-        if (d.name) document.getElementById('receiverName').value = d.name;
-        if (d.phone) document.getElementById('receiverPhone').value = d.phone;
-        if (d.address) document.getElementById('receiverAddress').value = d.address;
-        if (d.message) document.getElementById('userMessage').value = d.message;
-      } catch (e) {}
-    }
-
-    function syncOptionSelection(listId, val) {
-      const list = document.getElementById(listId);
-      if (!list) return;
-      list.querySelectorAll('.option-item').forEach(el => {
-        el.classList.toggle('selected', el.getAttribute('data-val') === val);
-      });
-    }
-
-    function syncPillSelection(groupId, val) {
-      const group = document.getElementById(groupId);
-      if (!group) return;
-      group.querySelectorAll('.choice-pill').forEach(el => {
-        el.classList.toggle('selected', el.getAttribute('data-val') === val);
-      });
-    }
-
     /**
      * =========================================================================
-     * 3. 八音盒轻音乐合成器（温暖泛音 + 完整《祝你生日快乐》旋律）
+     * 3. 多风格旋律合成器（八音盒 / 欢快曲 / 高燃曲 / 消防警报与出动旋律）
      * =========================================================================
      */
     let audioCtx = null;
     let musicTimer = null;
-    const BIRTHDAY_MELODY = [
-      [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
-      [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
-      [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 2.0],
-      [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.4]
-    ];
 
-    function playMusicBoxNote(freq, durationSec) {
+    const MELODY_TRACKS = {
+      musicbox: {
+        beatMs: 430,
+        wave: 'triangle',
+        notes: [
+          [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
+          [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
+          [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 2.0],
+          [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.4]
+        ]
+      },
+      upbeat: {
+        beatMs: 260,
+        wave: 'triangle',
+        notes: [
+          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [659.25, 0.5],
+          [880.00, 0.75], [783.99, 0.25], [659.25, 1.0],
+          [587.33, 0.5], [698.46, 0.5], [880.00, 0.5], [783.99, 0.5],
+          [659.25, 0.75], [587.33, 0.25], [523.25, 1.0],
+          [523.25, 0.5], [783.99, 0.5], [1046.50, 0.75], [880.00, 0.25],
+          [783.99, 1.0], [659.25, 0.5], [783.99, 0.5], [523.25, 1.5]
+        ]
+      },
+      hype: {
+        beatMs: 185,
+        wave: 'sawtooth',
+        notes: [
+          [440.00, 0.5], [440.00, 0.5], [659.25, 0.5], [587.33, 0.5],
+          [523.25, 0.5], [587.33, 0.5], [659.25, 1.0],
+          [880.00, 0.5], [880.00, 0.5], [783.99, 0.5], [659.25, 0.5],
+          [587.33, 0.75], [659.25, 0.25], [880.00, 1.0],
+          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [880.00, 0.5],
+          [1046.50, 1.0], [880.00, 1.0]
+        ]
+      },
+      siren: {
+        beatMs: 220,
+        wave: 'triangle',
+        notes: [
+          [659.25, 0.7], [880.00, 0.7], [659.25, 0.7], [880.00, 0.7],
+          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [1046.50, 1.0],
+          [880.00, 0.5], [783.99, 0.5], [659.25, 1.0]
+        ]
+      }
+    };
+
+    function playMelodyNote(freq, durationSec, styleName = 'musicbox') {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        const track = MELODY_TRACKS[styleName] || MELODY_TRACKS.musicbox;
         const now = audioCtx.currentTime;
 
         const osc1 = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
+        const subGain = audioCtx.createGain();
 
-        osc1.type = 'triangle';
+        osc1.type = track.wave;
         osc1.frequency.setValueAtTime(freq, now);
 
         osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 2, now);
+        osc2.frequency.setValueAtTime(styleName === 'siren' ? freq * 1.5 : freq * 2, now);
 
-        const subGain = audioCtx.createGain();
-        subGain.gain.setValueAtTime(0.18, now);
+        const peakGain = styleName === 'hype' ? 0.048 : 0.072;
+        subGain.gain.setValueAtTime(0.16, now);
 
         gain.gain.setValueAtTime(0.0008, now);
-        gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0006, now + Math.max(durationSec * 1.15, 0.45));
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + Math.max(durationSec * 1.15, 0.35));
 
         osc1.connect(gain);
         osc2.connect(subGain);
@@ -1501,26 +1698,32 @@
       } catch (e) {}
     }
 
-    function startMusic() {
-      if (state.isPlayingMusic) return;
+    function startMusic(styleName = state.activeMusicStyle, labelText = state.activeMusicLabel) {
+      state.activeMusicStyle = styleName || 'musicbox';
+      state.activeMusicLabel = labelText || '八音盒';
+      if (musicTimer) clearTimeout(musicTimer);
       state.isPlayingMusic = true;
       updateMusicUI();
+
+      const track = MELODY_TRACKS[state.activeMusicStyle] || MELODY_TRACKS.musicbox;
       let idx = 0;
-      const beatMs = 430;
 
       const scheduleNext = () => {
         if (!state.isPlayingMusic) return;
-        const [freq, beats] = BIRTHDAY_MELODY[idx % BIRTHDAY_MELODY.length];
+        const [freq, beats] = track.notes[idx % track.notes.length];
         idx++;
-        playMusicBoxNote(freq, (beats * beatMs) / 1000);
-        musicTimer = setTimeout(scheduleNext, beats * beatMs);
+        playMelodyNote(freq, (beats * track.beatMs) / 1000, state.activeMusicStyle);
+        musicTimer = setTimeout(scheduleNext, beats * track.beatMs);
       };
       scheduleNext();
     }
 
     function stopMusic() {
       state.isPlayingMusic = false;
-      if (musicTimer) clearTimeout(musicTimer);
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
       updateMusicUI();
     }
 
@@ -1532,23 +1735,25 @@
     function updateMusicUI() {
       const btn = document.getElementById('musicToggleBtn');
       const label = document.getElementById('musicBtnLabel');
+      const prefix = state.activeMusicLabel || '八音盒';
       if (state.isPlayingMusic) {
         btn.classList.add('playing');
-        label.textContent = '八音盒 · 播放中';
+        label.textContent = `${prefix} · 播放中`;
       } else {
         btn.classList.remove('playing');
-        label.textContent = '八音盒 · 静音';
+        label.textContent = `${prefix} · 静音`;
       }
     }
 
-    function triggerDachshundPlay() {
-      const svg = document.querySelector('#bdayCustomSvgWrap .dachshund-svg');
+    function triggerCustomEggPlay() {
+      const svg = document.querySelector('#bdayCustomSvgWrap .egg-art-svg');
       if (svg) {
         svg.classList.remove('wagging');
         void svg.offsetWidth;
         svg.classList.add('wagging');
       }
-      startMusic();
+      const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
+      startMusic(egg?.musicStyle || 'musicbox', egg?.musicLabel || '八音盒');
     }
 
     /**
@@ -1578,7 +1783,7 @@
       }
 
       if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]?.frontSvg) {
-        triggerDachshundPlay();
+        triggerCustomEggPlay();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1783,7 +1988,6 @@
       tagBack.textContent = displayTo;
 
       if (!egg) {
-        // 无专属彩蛋：正反两面切换（0: 正面植物标本, 1: 背面生辰花签）
         hFront.textContent = 'FLOWER CARD · 生辰花签';
         hBack.textContent = 'FLOWER CARD · 生辰花签';
         frontHint.textContent = '点击卡片翻开 · 查看你的生辰花签 ↻';
@@ -1793,7 +1997,6 @@
         return;
       }
 
-      // 有专属彩蛋：多面循环切换（0: 正面植物标本 -> 1: 生辰花签 -> 2: 专属彩蛋祝福语 -> 0...）
       if (phase === 0) {
         hFront.textContent = 'FLOWER CARD · 正面植物';
         frontHint.textContent = egg.flipFrontHint || '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻';
@@ -1833,7 +2036,6 @@
         return;
       }
 
-      // 有专属彩蛋时，按 0 -> 1 -> 2 -> 0 连续翻转
       const nextPhase = (state.cardPhase + 1) % 3;
       const toBack = nextPhase === 1;
 
@@ -1855,11 +2057,16 @@
 
     function resetAndRestart() {
       try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
+      stopMusic();
       document.getElementById('receiverName').value = '';
       document.getElementById('receiverPhone').value = '';
       document.getElementById('receiverAddress').value = '';
       document.getElementById('flowerNote').value = '';
       document.getElementById('userMessage').value = '';
+      document.getElementById('birthYear').value = '2000';
+      document.getElementById('birthMonth').value = '01';
+      rebuildDaySelect(2000, 1, 1);
+      onBirthdayChange(false);
       goStep(0);
     }
 
@@ -1960,18 +2167,18 @@
 
       if (trackingNo) {
         box.innerHTML = `
-          <div>收件人：<b>${found.name || '朋友'}</b>（${found.phone || ''}）</div>
-          <div>专属编号：<b>${found.order_code || '-'}</b></div>
-          <div>花束方向：<b>${found.flower_style || '-'}</b></div>
+          <div>收件人：<b>${escapeHtml(found.name || '朋友')}</b>（${escapeHtml(found.phone || '')}）</div>
+          <div>专属编号：<b>${escapeHtml(found.order_code || '-')}</b></div>
+          <div>花束方向：<b>${escapeHtml(found.flower_style || '-')}</b></div>
           <div>当前状态：<span style="color:var(--ok-green);font-weight:600;">已从云南寄出</span></div>
-          <div>快递单号：<b>${company} · ${trackingNo}</b></div>
-          <button class="copy-full-btn" onclick="copyText('${trackingNo}', '快递单号已复制：${trackingNo}')">一键复制快递单号</button>
+          <div>快递单号：<b>${escapeHtml(company)} · ${escapeHtml(trackingNo)}</b></div>
+          <button class="copy-full-btn" onclick="copyText('${escapeHtml(trackingNo)}', '快递单号已复制：${escapeHtml(trackingNo)}')">一键复制快递单号</button>
         `;
       } else {
         box.innerHTML = `
-          <div>收件人：<b>${found.name || '朋友'}</b>（${found.phone || ''}）</div>
-          <div>专属编号：<b>${found.order_code || '-'}</b></div>
-          <div>花束方向：<b>${found.flower_style || '-'}</b></div>
+          <div>收件人：<b>${escapeHtml(found.name || '朋友')}</b>（${escapeHtml(found.phone || '')}）</div>
+          <div>专属编号：<b>${escapeHtml(found.order_code || '-')}</b></div>
+          <div>花束方向：<b>${escapeHtml(found.flower_style || '-')}</b></div>
           <div>当前状态：<span style="color:var(--warn-amber);font-weight:600;">已严肃录入 · 待斗南花市挑花寄出</span></div>
           <div style="font-size:12px;color:#6E6E73;margin-top:4px;">挑好花寄出后单号会直接同步在这里，过阵子再来查就行。</div>
         `;
@@ -2085,7 +2292,7 @@
             <div style="display:flex;gap:6px;margin-top:8px;">
               <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${escapeHtml(o.express_company || '顺丰鲜花')}" placeholder="快递公司" />
               <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_no_${idx}" value="${escapeHtml(o.tracking_no || '')}" placeholder="输入快递单号" />
-              <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${o.id}', ${idx})">保存</button>
+              <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${escapeHtml(String(o.id))}', ${idx})">保存</button>
             </div>
           </div>
         `;
