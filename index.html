@@ -3,27 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GU · SOLO TRIP // 昆明寄花</title>
+  <title>GU · 15 — 从云南寄来的一束花</title>
   <style>
     :root {
-      --bg-deep: #0A0C0F;
-      --bg-mid: #12161D;
-      --card-bg: rgba(20, 24, 31, 0.84);
-      --card-inner: rgba(255, 255, 255, 0.03);
-      --input-bg: rgba(11, 13, 17, 0.72);
-      --ink: #F4F0E8;
-      --ink-body: #D0CBC1;
-      --muted: #888E99;
-      --line: rgba(218, 186, 138, 0.16);
-      --line-strong: rgba(218, 186, 138, 0.36);
-      --gold: #DABA8A;
-      --gold-bright: #EBD1A7;
-      --copper: #C87D4B;
-      --gold-soft: rgba(218, 186, 138, 0.10);
-      --danger: #E06C58;
-      --danger-soft: rgba(224, 108, 88, 0.12);
-      --radius: 4px;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      /* ============================================================
+         默认状态：Apple 极简纯白视觉体系 (Pure White & Crisp Graphite)
+         干净、无噪音、零杂质，像刚拆封的硬件说明书或系统原生卡片
+         ============================================================ */
+      --bg-canvas: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F5F5F7;
+      --bg-input: #F5F5F7;
+
+      --ink-primary: #1D1D1F;
+      --ink-body: #333336;
+      --ink-muted: #86868B;
+      --ink-faint: #AEAEB2;
+
+      --accent: #1D1D1F;
+      --accent-hover: #000000;
+      --accent-tint: rgba(0, 0, 0, 0.045);
+      --accent-border: rgba(0, 0, 0, 0.14);
+
+      --line: rgba(0, 0, 0, 0.07);
+      --line-strong: rgba(0, 0, 0, 0.12);
+
+      --btn-bg: #1D1D1F;
+      --btn-ink: #FFFFFF;
+
+      --card-radius: 24px;
+      --input-radius: 13px;
+      --btn-radius: 980px;
+      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
+
+      --danger: #D70015;
+      --danger-soft: rgba(215, 0, 21, 0.06);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       生日触发后的独特彩蛋主题（填写生日后动态切换）
+       ============================================================ */
+    /* 1. 专属彩蛋：腊肠犬焦糖暖棕主题 (03.28) */
+    body.theme-dachshund {
+      --bg-canvas: #EDE2D2;
+      --bg-card: #FAF4EA;
+      --bg-elevated: #F1E5D3;
+      --bg-input: #F4EAE0;
+
+      --ink-primary: #24160E;
+      --ink-body: #442E20;
+      --ink-muted: #846854;
+      --ink-faint: #AE9582;
+
+      --accent: #8B431E;
+      --accent-hover: #6D3214;
+      --accent-tint: rgba(139, 67, 30, 0.08);
+      --accent-border: rgba(139, 67, 30, 0.26);
+
+      --line: rgba(36, 22, 14, 0.09);
+      --line-strong: rgba(36, 22, 14, 0.16);
+
+      --btn-bg: #2A1910;
+      --btn-ink: #FAF4EA;
+      --card-shadow: 0 20px 50px rgba(68, 46, 32, 0.12);
+    }
+
+    /* 2. 春日生辰主题（3-5月：鼠尾草清绿） */
+    body.theme-spring {
+      --bg-canvas: #EBF1EC;
+      --bg-card: #FAFCFA;
+      --bg-elevated: #EFF5F0;
+      --bg-input: #F2F7F3;
+
+      --ink-primary: #16261C;
+      --ink-body: #2C4034;
+      --ink-muted: #6C8074;
+      --ink-faint: #9EB0A5;
+
+      --accent: #24593C;
+      --accent-hover: #19402B;
+      --accent-tint: rgba(36, 89, 60, 0.07);
+      --accent-border: rgba(36, 89, 60, 0.22);
+
+      --line: rgba(22, 38, 28, 0.08);
+      --line-strong: rgba(22, 38, 28, 0.15);
+
+      --btn-bg: #1E4730;
+      --btn-ink: #FFFFFF;
+    }
+
+    /* 3. 盛夏生辰主题（6-8月：晴空海岸蓝） */
+    body.theme-summer {
+      --bg-canvas: #EBF0F7;
+      --bg-card: #FAFBFD;
+      --bg-elevated: #EFF4FA;
+      --bg-input: #F2F6FC;
+
+      --ink-primary: #142133;
+      --ink-body: #2A3A52;
+      --ink-muted: #6A7B94;
+      --ink-faint: #9CAABD;
+
+      --accent: #1D5596;
+      --accent-hover: #143F73;
+      --accent-tint: rgba(29, 85, 150, 0.07);
+      --accent-border: rgba(29, 85, 150, 0.22);
+
+      --line: rgba(20, 33, 51, 0.08);
+      --line-strong: rgba(20, 33, 51, 0.15);
+
+      --btn-bg: #18467D;
+      --btn-ink: #FFFFFF;
+    }
+
+    /* 4. 金秋生辰主题（9-11月：日落琥珀陶土） */
+    body.theme-autumn {
+      --bg-canvas: #F4ECE6;
+      --bg-card: #FCF9F7;
+      --bg-elevated: #F7EFE9;
+      --bg-input: #F8F2ED;
+
+      --ink-primary: #2B1C14;
+      --ink-body: #473226;
+      --ink-muted: #876E60;
+      --ink-faint: #B39D91;
+
+      --accent: #9E4B28;
+      --accent-hover: #7D391C;
+      --accent-tint: rgba(158, 75, 40, 0.07);
+      --accent-border: rgba(158, 75, 40, 0.22);
+
+      --line: rgba(43, 28, 20, 0.08);
+      --line-strong: rgba(43, 28, 20, 0.15);
+
+      --btn-bg: #853E20;
+      --btn-ink: #FFFFFF;
+    }
+
+    /* 5. 凛冬生辰主题（12-2月：冷杉深紫灰） */
+    body.theme-winter {
+      --bg-canvas: #ECECF2;
+      --bg-card: #FAFAFC;
+      --bg-elevated: #F1F1F7;
+      --bg-input: #F4F4F9;
+
+      --ink-primary: #1C1C28;
+      --ink-body: #343447;
+      --ink-muted: #72728A;
+      --ink-faint: #A1A1B5;
+
+      --accent: #46427A;
+      --accent-hover: #33305C;
+      --accent-tint: rgba(70, 66, 122, 0.07);
+      --accent-border: rgba(70, 66, 122, 0.22);
+
+      --line: rgba(28, 28, 40, 0.08);
+      --line-strong: rgba(28, 28, 40, 0.15);
+
+      --btn-bg: #3A3666;
+      --btn-ink: #FFFFFF;
     }
 
     * {
@@ -34,176 +177,152 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(ellipse 75% 55% at 88% 8%, rgba(200, 125, 75, 0.22) 0%, rgba(200, 125, 75, 0.04) 48%, transparent 75%),
-        radial-gradient(ellipse 80% 60% at 12% 92%, rgba(44, 68, 98, 0.26) 0%, rgba(24, 36, 54, 0.08) 52%, transparent 80%),
-        linear-gradient(145deg, #090B0E 0%, #11151C 48%, #0D1015 100%);
-      color: var(--ink);
-      line-height: 1.75;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.7;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 52px;
+      justify-content: center;
+      padding: 20px 16px 44px;
       position: relative;
       overflow-x: hidden;
-    }
-
-    /* 建筑感个人元素背景线稿（机车仪表盘+杠铃刻度 / 篮球半场弧线 / SoloTrip轨迹） */
-    .ambient-blueprint {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.9;
-    }
-
-    /* 细腻胶片颗粒质感 */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 998;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.75s var(--ease-apple), color 0.55s var(--ease-apple);
     }
 
     .container {
       width: 100%;
-      max-width: 490px;
+      max-width: 440px;
       position: relative;
       z-index: 2;
     }
 
-    /* 顶部个人徽章与时间码栏（连点5次呼出隐藏后台） */
+    /* ============================================================
+       Apple 极简纯白主卡片（大圆角、轻柔漫反射阴影、极致克制留白）
+       ============================================================ */
+    .apple-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--line);
+      padding: 22px 26px 30px;
+      box-shadow: var(--card-shadow);
+      transition:
+        background-color 0.75s var(--ease-apple),
+        border-color 0.75s var(--ease-apple),
+        box-shadow 0.75s var(--ease-apple);
+    }
+
+    /* 极简顶栏（连点左侧 5 次进入隐藏后台） */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 2px 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 24px;
     }
 
     .brand-emblem {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.14em;
-      color: var(--ink);
+      color: var(--ink-muted);
       user-select: none;
       cursor: default;
     }
 
     .brand-emblem svg {
-      color: var(--gold);
+      color: var(--accent);
       flex-shrink: 0;
+      transition: color 0.5s var(--ease-apple);
     }
 
-    .live-telemetry {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      opacity: 0.9;
-    }
-
-    /* 烟熏磨砂玻璃 + 拉丝钛金主卡片 */
-    .luxury-card {
-      background: linear-gradient(165deg, rgba(25, 30, 39, 0.86) 0%, rgba(15, 18, 24, 0.94) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 24px 20px 28px;
-      box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      position: relative;
-    }
-
-    /* 徕卡取景框式四角金属校准线 */
-    .corner-mark {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-color: var(--gold);
-      border-style: solid;
-      opacity: 0.65;
-      pointer-events: none;
-    }
-    .corner-tl { top: 7px; left: 7px; border-width: 1px 0 0 1px; }
-    .corner-tr { top: 7px; right: 7px; border-width: 1px 1px 0 0; }
-    .corner-bl { bottom: 7px; left: 7px; border-width: 0 0 1px 1px; }
-    .corner-br { bottom: 7px; right: 7px; border-width: 0 1px 1px 0; }
-
-    /* 卡片顶部航线栏（帽檐车线虚线分隔） */
-    .card-subbar {
-      display: flex;
-      justify-content: space-between;
+    /* 顶部灵动岛式音频胶囊（仅生日彩蛋触发后滑入） */
+    .music-pill {
+      display: none;
       align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 11px;
-      border-bottom: 1px dashed var(--line);
-      position: relative;
-      z-index: 2;
-    }
-
-    .route-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-    }
-
-    .route-pill span {
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .note-trigger {
-      background: var(--gold-soft);
-      border: 1px solid var(--line-strong);
-      color: var(--gold-bright);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 2px;
+      gap: 7px;
+      background: var(--ink-primary);
+      color: var(--bg-card);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s var(--ease-out);
+      user-select: none;
+      border: none;
+      transition: transform 0.2s var(--ease-apple), opacity 0.3s;
     }
 
-    .note-trigger:active {
-      background: var(--gold);
-      color: var(--bg-deep);
+    .music-pill:active {
+      transform: scale(0.96);
     }
 
-    /* 01 — 05 仪表盘式步骤刻度 */
+    .music-pill.visible {
+      display: inline-flex;
+      animation: fadeSlideUp 0.45s var(--ease-apple) forwards;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .eq-bars span {
+      width: 2px;
+      height: 3px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.3s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 10px; }
+    }
+
+    /* ============================================================
+       封面专属：纯净人物线稿头像（反戴鸭舌帽 + 眼镜 + 微笑）
+       ============================================================ */
+    .portrait-stage {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 22px;
+    }
+
+    .portrait-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.6s var(--ease-apple);
+    }
+
+    /* 01 — 05 极细进度条（封面隐藏，进入填写后出现） */
     .gauge-header {
       margin-bottom: 22px;
-      position: relative;
-      z-index: 2;
     }
 
     .gauge-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--gold);
+      color: var(--ink-muted);
       letter-spacing: 0.12em;
       margin-bottom: 8px;
     }
@@ -215,33 +334,19 @@
     }
 
     .gauge-bar {
-      height: 2px;
-      background: rgba(255, 255, 255, 0.1);
-      position: relative;
-      transition: background-color 0.35s var(--ease-out);
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      transition: background-color 0.4s var(--ease-apple);
     }
 
     .gauge-bar.active {
-      background: linear-gradient(90deg, var(--copper), var(--gold-bright));
-      box-shadow: 0 0 8px rgba(218, 186, 138, 0.45);
+      background: var(--accent);
     }
 
-    .gauge-bar.fav-num::after {
-      content: attr(data-num);
-      position: absolute;
-      right: 0;
-      top: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 9px;
-      color: var(--gold);
-      opacity: 0.7;
-    }
-
-    /* 步骤切换动画 */
+    /* 步骤切换与顺滑浮现 */
     .step-pane {
       display: none;
-      position: relative;
-      z-index: 2;
     }
 
     .step-pane.active {
@@ -250,148 +355,113 @@
 
     .step-pane.active .stagger-1 {
       opacity: 0;
-      animation: fadeSlideUp 0.55s var(--ease-out) 0.02s forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) 0.02s forwards;
     }
 
     .step-pane.active .stagger-2 {
       opacity: 0;
-      animation: fadeSlideUp 0.55s var(--ease-out) 0.1s forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) 0.08s forwards;
     }
 
     .step-pane.active .stagger-3 {
       opacity: 0;
-      animation: fadeSlideUp 0.55s var(--ease-out) 0.18s forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) 0.14s forwards;
     }
 
     .step-pane.active .stagger-4 {
       opacity: 0;
-      animation: fadeSlideUp 0.55s var(--ease-out) 0.26s forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) 0.20s forwards;
     }
 
     .step-pane.active .stagger-5 {
       opacity: 0;
-      animation: fadeSlideUp 0.55s var(--ease-out) 0.34s forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) 0.26s forwards;
     }
 
     @keyframes fadeSlideUp {
-      0% {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* 排版系统 */
+    /* 排版体系：Apple 干净黑体字重对比 */
     .kicker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
     }
 
     h1 {
       font-size: 24px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.35;
-      letter-spacing: 0.02em;
-      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin-bottom: 20px;
     }
 
     h2.step-title {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.38;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
       margin-bottom: 8px;
     }
 
-    .letter-salutation {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--gold-bright);
-      margin-bottom: 12px;
+    .letter-body {
+      padding: 0 2px;
     }
 
     .letter-body p {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--ink-body);
-      line-height: 1.85;
+      line-height: 1.88;
       margin-bottom: 14px;
+      letter-spacing: -0.005em;
     }
 
-    .letter-body strong {
-      color: var(--ink);
+    .letter-closing-line {
+      color: var(--ink-primary);
       font-weight: 600;
-      border-bottom: 1px solid rgba(218, 186, 138, 0.45);
-      padding-bottom: 1px;
+      margin-bottom: 4px;
     }
 
-    /* 个人落款与 GU·15 定制金属章 */
-    .signoff-row {
+    .minimal-signoff {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      margin-top: 18px;
-      margin-bottom: 22px;
-      border-top: 1px dashed var(--line);
+      justify-content: flex-end;
+      margin-top: 8px;
+      margin-bottom: 26px;
     }
 
     .signoff-name {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-muted);
       letter-spacing: 0.08em;
-    }
-
-    .signoff-sub {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      margin-top: 2px;
-    }
-
-    .gu-stamp {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border: 1px solid var(--line-strong);
-      background: rgba(218, 186, 138, 0.07);
-      border-radius: 2px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.14em;
     }
 
     .hint {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      line-height: 1.65;
     }
 
-    /* 表单输入控件 */
+    /* Apple 风格无边框微灰填充输入框 */
     .input-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sub-label {
       display: block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 7px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
     }
 
     input[type="text"],
@@ -401,85 +471,120 @@
     select,
     textarea {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      font-size: 15px;
-      color: var(--ink);
+      background: var(--bg-input);
+      border: 1.5px solid transparent;
+      border-radius: var(--input-radius);
+      padding: 14px 16px;
+      font-size: 15.5px;
+      color: var(--ink-primary);
       font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      transition: all 0.22s var(--ease-apple);
       outline: none;
       -webkit-appearance: none;
-      color-scheme: dark;
+      color-scheme: light;
     }
 
     input::placeholder,
     textarea::placeholder {
-      color: #5C626E;
+      color: var(--ink-faint);
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      background: rgba(15, 18, 24, 0.92);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(218, 186, 138, 0.12);
+      background: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-tint);
     }
 
     textarea {
       resize: vertical;
-      min-height: 82px;
+      min-height: 84px;
     }
 
-    /* 生辰植物卡片 & 特别生日彩蛋 */
+    /* 生日彩蛋结果卡片（填完生日后整页变色并滑出） */
     .birth-card {
       margin-top: 16px;
-      padding: 16px;
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-strong);
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
       display: none;
-      animation: fadeSlideUp 0.45s var(--ease-out) forwards;
+      animation: fadeSlideUp 0.5s var(--ease-apple) forwards;
     }
 
     .birth-card.vip-egg {
-      background: linear-gradient(145deg, rgba(218, 186, 138, 0.14) 0%, rgba(200, 125, 75, 0.08) 100%);
-      border: 1px solid var(--gold-bright);
-      box-shadow: 0 10px 28px rgba(200, 125, 75, 0.16);
+      border: 1.5px solid var(--accent);
+    }
+
+    .vip-mascot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dachshund-svg {
+      color: var(--accent);
+    }
+
+    .dachshund-tail {
+      transform-origin: 18px 22px;
+      animation: tailWag 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes tailWag {
+      0% { transform: rotate(-14deg); }
+      100% { transform: rotate(16deg); }
+    }
+
+    .vip-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
     .birth-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
       letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 6px;
+      color: var(--accent);
+      margin-bottom: 5px;
     }
 
     .birth-flower-name {
-      font-size: 17.5px;
-      font-weight: 600;
-      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
       margin-bottom: 4px;
     }
 
     .birth-lang {
       font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
     }
 
     .birth-wish {
-      font-size: 13.5px;
+      font-size: 13.8px;
       color: var(--ink-body);
       line-height: 1.72;
-      padding-top: 9px;
-      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
     }
 
-    /* 花材标签 */
+    /* 花材胶囊标签 */
     .tags-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -488,101 +593,101 @@
     }
 
     .tag-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: var(--bg-elevated);
+      border: 1px solid transparent;
+      border-radius: 999px;
       color: var(--ink-body);
       font-size: 12.5px;
-      padding: 7px 12px;
-      border-radius: 2px;
+      font-weight: 500;
+      padding: 8px 13px;
       cursor: pointer;
-      transition: all 0.2s var(--ease-out);
+      transition: all 0.2s var(--ease-apple);
       font-family: inherit;
     }
 
     .tag-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold-bright);
-      font-weight: 500;
+      background: var(--accent);
+      color: var(--btn-ink);
     }
 
     .safety-box {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px dashed var(--line);
+      border-top: 1px solid var(--line);
     }
 
     .safety-title {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
     }
 
     .check-pill {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-size: 13px;
       color: var(--ink-body);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 9px 12px;
-      border-radius: 2px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 13px;
       cursor: pointer;
       margin-bottom: 8px;
       user-select: none;
     }
 
     .check-pill input {
-      accent-color: var(--gold);
-      width: 15px;
-      height: 15px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    /* 按钮组 */
+    /* Apple 胶囊主按钮 */
     .btn-row {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .btn-primary {
       width: 100%;
       flex: 1;
-      background: linear-gradient(135deg, #E2C596 0%, #C69858 100%);
-      color: #0D0F13;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
       border: none;
-      border-radius: var(--radius);
-      padding: 13px 18px;
-      font-size: 14.5px;
+      border-radius: var(--btn-radius);
+      padding: 15px 20px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      transition: transform 0.16s, filter 0.2s;
+      transition: background-color 0.25s, transform 0.16s var(--ease-apple);
       font-family: inherit;
-      box-shadow: 0 8px 20px rgba(198, 152, 88, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
     }
 
     .btn-primary:active {
       transform: scale(0.985);
-      filter: brightness(0.95);
     }
 
     .btn-primary:disabled {
-      opacity: 0.55;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .btn-back {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--ink-body);
-      border-radius: var(--radius);
-      padding: 13px 15px;
-      font-size: 13.5px;
+      background: var(--bg-elevated);
+      border: none;
+      border-radius: var(--btn-radius);
+      color: var(--ink-primary);
+      padding: 15px 18px;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       font-family: inherit;
     }
@@ -591,35 +696,34 @@
       display: block;
       width: 100%;
       text-align: center;
-      margin-top: 12px;
+      margin-top: 14px;
       background: transparent;
-      border: 1px dashed var(--line);
-      color: var(--muted);
-      padding: 10px;
-      border-radius: var(--radius);
-      font-size: 12.5px;
+      border: none;
+      color: var(--ink-muted);
+      padding: 6px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
       font-family: inherit;
-      transition: color 0.2s, border-color 0.2s;
+      transition: color 0.2s;
     }
 
     .btn-secondary-link:hover {
-      color: var(--gold);
-      border-color: var(--line-strong);
+      color: var(--ink-primary);
     }
 
     .error-msg {
       margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius);
+      padding: 10px 14px;
+      border-radius: 12px;
       background: var(--danger-soft);
-      border: 1px solid rgba(224, 108, 88, 0.45);
-      color: #F29B8D;
+      color: var(--danger);
       font-size: 12.5px;
+      font-weight: 500;
       display: none;
     }
 
-    /* 3D 金属行李牌质感电子凭证 */
+    /* 3D 翻面花礼凭证（Apple Wallet 票卡质感） */
     .flip-stage {
       perspective: 1100px;
       margin: 12px 0 18px;
@@ -629,7 +733,7 @@
       width: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.75s var(--ease-out);
+      transition: transform 0.75s var(--ease-apple);
       cursor: pointer;
     }
 
@@ -640,11 +744,11 @@
     .specimen-face {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: linear-gradient(155deg, rgba(32, 38, 49, 0.95) 0%, rgba(16, 19, 25, 0.98) 100%);
+      background: var(--bg-elevated);
+      border-radius: 18px;
       border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 20px 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      padding: 18px 18px;
+      position: relative;
     }
 
     .specimen-back {
@@ -654,8 +758,8 @@
       width: 100%;
       height: 100%;
       transform: rotateY(180deg);
-      background: linear-gradient(155deg, #1E1913 0%, #121419 100%);
-      border: 1px solid var(--gold);
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -666,22 +770,25 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 9px;
+      padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .spec-origin {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--gold);
+      font-weight: 600;
+      color: var(--accent);
       letter-spacing: 0.12em;
     }
 
     .spec-code-box {
-      background: rgba(218, 186, 138, 0.08);
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      padding: 11px 13px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -690,23 +797,23 @@
 
     .spec-code-label {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
     .spec-code-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 20px;
       font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      letter-spacing: 0.06em;
     }
 
     .mini-copy-btn {
-      background: var(--gold);
-      color: #0D0F13;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
       border: none;
-      border-radius: 2px;
-      padding: 6px 10px;
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
@@ -719,25 +826,24 @@
     }
 
     .spec-line span {
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
     .flip-hint {
       text-align: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      opacity: 0.85;
+      border-top: 1px solid var(--line);
     }
 
     /* 物流时间线 */
     .timeline {
       margin-top: 18px;
       padding-left: 16px;
-      border-left: 1px solid var(--line-strong);
+      border-left: 1.5px solid var(--line-strong);
     }
 
     .tl-item {
@@ -757,95 +863,42 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--bg-deep);
-      border: 1.5px solid var(--muted);
+      background: var(--bg-card);
+      border: 2px solid var(--ink-faint);
     }
 
     .tl-item.done .tl-dot {
-      background: var(--gold);
-      border-color: var(--gold);
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .tl-item.current .tl-dot {
-      background: var(--copper);
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(218, 186, 138, 0.22);
+      background: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-tint);
     }
 
     .tl-title {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-primary);
     }
 
     .tl-desc {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-muted);
       margin-top: 2px;
     }
 
     .tracking-box {
       margin-top: 10px;
-      background: var(--gold-soft);
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-    }
-
-    .footer {
-      margin-top: 22px;
-      text-align: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.16em;
-      opacity: 0.75;
-    }
-
-    /* 弹窗 */
-    .modal-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 10, 0.75);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 999;
-    }
-
-    .modal-mask.show {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: #141820;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .trivia-item {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 13.5px;
-      color: var(--ink-body);
-    }
-
-    .trivia-item:last-of-type {
-      border-bottom: none;
-    }
-
-    .trivia-item strong {
-      color: var(--gold-bright);
     }
 
     /* 隐藏后台管理视图 */
@@ -869,21 +922,23 @@
     }
 
     .btn-sm {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--bg-card);
       border: 1px solid var(--line-strong);
-      color: var(--ink);
-      padding: 5px 10px;
-      border-radius: 2px;
+      border-radius: 999px;
+      color: var(--ink-primary);
+      padding: 6px 12px;
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .resp-card {
-      background: rgba(20, 24, 31, 0.92);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 16px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
     }
 
     .resp-top {
@@ -897,28 +952,29 @@
 
     .resp-name {
       font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
+      font-weight: 700;
+      color: var(--ink-primary);
     }
 
     .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 11px;
-      background: var(--gold-soft);
-      border: 1px solid var(--line-strong);
-      color: var(--gold-bright);
-      padding: 1px 7px;
+      font-weight: 600;
+      background: var(--accent-tint);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 2px 9px;
       margin-left: 6px;
     }
 
     .vip-pill {
       display: inline-block;
-      background: rgba(218, 186, 138, 0.15);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
+      background: var(--accent);
+      color: var(--btn-ink);
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 10px;
       margin-bottom: 8px;
       margin-right: 6px;
     }
@@ -926,10 +982,11 @@
     .alert-badge {
       display: inline-block;
       background: var(--danger-soft);
-      border: 1px solid rgba(224, 108, 88, 0.45);
-      color: #F29B8D;
+      border-radius: 999px;
+      color: var(--danger);
       font-size: 11.5px;
-      padding: 2px 8px;
+      font-weight: 500;
+      padding: 2px 10px;
       margin-bottom: 8px;
     }
 
@@ -941,14 +998,14 @@
     }
 
     .resp-label {
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
     .logistics-edit {
       margin-top: 12px;
-      padding: 11px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
     }
 
     .logistics-grid {
@@ -960,7 +1017,9 @@
 
     .logistics-edit select,
     .logistics-edit input {
-      padding: 7px 9px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 8px 10px;
       font-size: 12.5px;
     }
 
@@ -972,21 +1031,24 @@
 
     .copy-btn {
       flex: 1;
-      background: var(--gold);
+      background: var(--btn-bg);
       border: none;
-      color: #0D0F13;
+      border-radius: 999px;
+      color: var(--btn-ink);
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 9px 14px;
       font-size: 12.5px;
       cursor: pointer;
     }
 
     .del-btn {
       background: transparent;
-      border: 1px solid rgba(224, 108, 88, 0.5);
-      color: #F29B8D;
-      padding: 8px 12px;
+      border: 1px solid rgba(215, 0, 21, 0.3);
+      border-radius: 999px;
+      color: var(--danger);
+      padding: 9px 14px;
       font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
     }
 
@@ -997,22 +1059,23 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--gold-bright);
-      color: #0D0F13;
-      font-weight: 600;
-      padding: 9px 16px;
-      font-size: 12.5px;
-      letter-spacing: 0.04em;
-      border-radius: 2px;
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s;
       z-index: 1000;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     }
 
     .toast.show {
@@ -1021,260 +1084,282 @@
   </style>
 </head>
 <body>
-  <!-- 建筑感个人元素背景蓝图（机车仪表盘 / 杠铃片同心刻度 / 篮球半场弧线 / Solo Trip 航线） -->
-  <svg class="ambient-blueprint" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="goldWire" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#DABA8A" stop-opacity="0.16" />
-        <stop offset="50%" stop-color="#C87D4B" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#DABA8A" stop-opacity="0.02" />
-      </linearGradient>
-    </defs>
-
-    <!-- 右上：机车转速表 & 杠铃配重片同心校准环（数字 01 & 05 刻度） -->
-    <g transform="translate(680, 140)" stroke="url(#goldWire)" fill="none">
-      <circle r="210" stroke-width="0.8" stroke-dasharray="3 6" />
-      <circle r="175" stroke-width="0.6" />
-      <circle r="132" stroke-width="0.5" stroke-dasharray="18 8" />
-      <line x1="-225" y1="0" x2="225" y2="0" stroke-width="0.5" />
-      <line x1="0" y1="-225" x2="0" y2="225" stroke-width="0.5" />
-      <text x="-165" y="-12" fill="#DABA8A" fill-opacity="0.22" font-family="monospace" font-size="11" letter-spacing="2">01</text>
-      <text x="-120" y="138" fill="#DABA8A" fill-opacity="0.22" font-family="monospace" font-size="11" letter-spacing="2">05</text>
-    </g>
-
-    <!-- 左下：篮球半场三秒区与三分弧线几何线稿 -->
-    <g transform="translate(-40, 690)" stroke="url(#goldWire)" fill="none">
-      <path d="M 0 0 L 210 0 L 210 190 L 0 190" stroke-width="0.7" />
-      <circle cx="210" cy="95" r="68" stroke-width="0.7" />
-      <circle cx="210" cy="95" r="68" stroke-width="0.7" stroke-dasharray="4 6" />
-      <path d="M 0 -135 C 260 -135, 360 -20, 360 95 C 360 210, 260 325, 0 325" stroke-width="0.8" />
-    </g>
-
-    <!-- 贯穿斜线：SOLO TRIP 路线轨迹（西藏 -> 云南） -->
-    <path d="M 60 260 Q 380 420 740 780" stroke="url(#goldWire)" stroke-width="0.7" stroke-dasharray="2 8" fill="none" />
-  </svg>
-
-  <div class="film-grain"></div>
-
   <div class="container">
-    <!-- 顶部个人徽章（定制帽檐+轮弧徽标 + GU·15，连点5次呼出隐藏后台） -->
-    <div class="top-bar">
-      <div class="brand-emblem" id="secret-emblem">
-        <svg width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- 极简鸭舌帽轮廓与公路地平线 -->
-          <path d="M4 13C4 7.5 8 4 13 4C17.5 4 20 7.5 20 13" />
-          <path d="M2 13.5C7 12.5 16 12.5 22.5 14.5" />
-          <path d="M13 4V12.5" stroke-dasharray="2 2" />
-        </svg>
-        <span>GU · NO.15</span>
-      </div>
-      <div class="live-telemetry" id="kmg-clock">SOLO TRIP · KMG</div>
-    </div>
-
-    <!-- 前台主交互视图 -->
+    <!-- 前台主交互视图：Apple 极简纯白卡片（填写生日后动态解锁专属配色与彩蛋） -->
     <div id="main-flow-view">
-      <div class="luxury-card">
-        <div class="corner-mark corner-tl"></div>
-        <div class="corner-mark corner-tr"></div>
-        <div class="corner-mark corner-bl"></div>
-        <div class="corner-mark corner-br"></div>
+      <div class="apple-card">
+        <!-- 极简顶栏（连点左侧 5 次进入隐藏后台） -->
+        <div class="top-bar">
+          <div class="brand-emblem" id="secret-emblem">
+            <!-- 默认个人专属图腾：反戴鸭舌帽 + 眼镜 + 微笑 -->
+            <svg id="emblem-default-svg" width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="32" r="29" stroke-width="1.6" stroke-opacity="0.3" />
+              <path d="M18 25 C18 16.5 24.5 11.5 33 11.5 C41.5 11.5 47 16.5 47 25" />
+              <path d="M18 25 L7 27.5 C11 29.2 16 28.8 20 27.5" />
+              <rect x="21" y="29" width="10" height="7" rx="1.5" />
+              <rect x="35" y="29" width="10" height="7" rx="1.5" />
+              <line x1="31" y1="32" x2="35" y2="32" />
+              <path d="M27 43 Q33 48 39 43" />
+            </svg>
 
-        <div class="card-subbar">
-          <div class="route-pill">TIBET ➔ <span>YUNNAN</span> // 25.04°N</div>
-          <button type="button" class="note-trigger" id="open-trivia-btn">花市速记</button>
+            <!-- 腊肠犬彩蛋徽标 -->
+            <svg id="emblem-dachshund-svg" style="display:none;" width="28" height="16" viewBox="0 0 110 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22 L16 14" />
+              <path d="M16 22 C36 22, 62 22, 78 22 C83 22, 87 15, 91 12 C94 9, 102 9, 105 12 C108 15, 105 19, 100 20 L92 21" />
+              <path d="M88 13 C86 19, 86 26, 89 28 C92 29, 94 23, 93 17" />
+              <path d="M22 22 L20 33 M30 22 L31 33 M71 22 L70 33 M79 22 L81 33" />
+            </svg>
+
+            <span id="emblem-text">GU · 15</span>
+          </div>
+
+          <button type="button" class="music-pill" id="top-music-pill">
+            <span class="eq-bars"><span></span><span></span><span></span></span>
+            <span id="top-music-label">陈奕迅 · BGM</span>
+          </button>
         </div>
 
-        <!-- 01 — 05 仪表盘刻度进度 -->
+        <!-- 01 — 05 极细刻度进度（封面隐藏） -->
         <div class="gauge-header" id="step-meta" style="display: none;">
           <div class="gauge-top">
-            <span id="step-index">STEP 01 / 05</span>
+            <span id="step-index">01 / 05</span>
             <span id="recipient-badge">TO: FRIEND</span>
           </div>
           <div class="gauge-nodes">
-            <div class="gauge-bar fav-num active" data-num="01" id="gb-1"></div>
+            <div class="gauge-bar active" id="gb-1"></div>
             <div class="gauge-bar" id="gb-2"></div>
             <div class="gauge-bar" id="gb-3"></div>
             <div class="gauge-bar" id="gb-4"></div>
-            <div class="gauge-bar fav-num" data-num="05" id="gb-5"></div>
+            <div class="gauge-bar" id="gb-5"></div>
           </div>
         </div>
 
-        <!-- 封面：古的简短来信 -->
+        <!-- 封面：纯净人物线稿头像 + 有勾子且真诚的文字 -->
         <div class="step-pane active" id="step-0">
-          <div class="kicker stagger-1">SOLO TRIP DISPATCH // 昆明</div>
-          <h1 class="stagger-2">从云南寄来的一束花</h1>
-
-          <div class="letter-body stagger-3">
-            <div class="letter-salutation">见字如面：</div>
-            <p>
-              最近一个人待在云南，白天吹风，晚上逛斗南花市。
-            </p>
-            <p>
-              上次在西藏出了点车祸，原本想给大家寄的信没能全送出去，一直记着。这次在昆明看到满场刚剪下来的鲜花，干脆直接<strong>寄花补上</strong>——希望大家都开心一点。
-            </p>
-            <p>
-              不用回礼，也不用客气，纯属顺手分享。花 20 秒留个地址和忌口，剩下的交给我。
-            </p>
-          </div>
-
-          <div class="signoff-row stagger-4">
-            <div>
-              <div class="signoff-name">古</div>
-              <div class="signoff-sub">SOLO TRIP · 昆明</div>
+          <div class="portrait-stage stagger-1" aria-hidden="true">
+            <div class="portrait-avatar">
+              <svg width="54" height="54" viewBox="0 0 100 100" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 反戴鸭舌帽 -->
+                <path d="M29 41 C29 27.5 39 20 52 20 C65 20 73 27.5 73 41" stroke-width="2.3" />
+                <path d="M29 41 L12 44.5 C18 47.2 26 46.8 32 44.5" stroke-width="2.3" />
+                <path d="M51 17.5 L53 17.5" stroke-width="2.6" />
+                <path d="M52 20 C49 27 49 34 50 40" stroke-width="1.1" stroke-opacity="0.35" />
+                <path d="M67 36 A5 5 0 0 1 72 41" stroke-width="1.5" />
+                <!-- 脸部轮廓 -->
+                <path d="M32 43 C32 58 39 74 52 76 C65 74 71 58 71 43" stroke-width="2.1" />
+                <!-- 方框眼镜 -->
+                <rect x="35" y="45" width="14" height="10" rx="2.2" stroke-width="2.2" fill="var(--bg-elevated)" />
+                <rect x="55" y="45" width="14" height="10" rx="2.2" stroke-width="2.2" fill="var(--bg-elevated)" />
+                <path d="M49 49 Q52 47.5 55 49" stroke-width="2.2" />
+                <line x1="31.5" y1="48" x2="35" y2="49" stroke-width="2" />
+                <line x1="69" y1="49" x2="72" y2="47.5" stroke-width="2" />
+                <line x1="38" y1="52" x2="41" y2="48" stroke-width="1.1" stroke-opacity="0.35" />
+                <line x1="58" y1="52" x2="61" y2="48" stroke-width="1.1" stroke-opacity="0.35" />
+                <!-- 鼻梁暗示与克制微笑 -->
+                <path d="M52 53 L50.5 59.5 L53 60.5" stroke-width="1.5" />
+                <path d="M44 65 Q52 71.5 61 64.5" stroke-width="2.2" />
+                <path d="M43 64.5 L44.5 65.5" stroke-width="1.5" />
+                <path d="M60.5 65 L62 63.8" stroke-width="1.5" />
+              </svg>
             </div>
-            <div class="gu-stamp">GU · 15</div>
           </div>
 
-          <div class="stagger-5">
-            <button type="button" class="btn-primary" id="start-btn">留个收花地址  →</button>
-            <button type="button" class="btn-secondary-link" id="goto-lookup-btn">已填过？凭编号或手机号查快递 ↗</button>
+          <h1 class="stagger-1">从云南寄来的一束花</h1>
+
+          <div class="letter-body stagger-2">
+            <p>
+              最近一个人在云南，晚上常逛斗南花市。
+            </p>
+            <p>
+              一个人走在路上时总在想，大家各自都有不少烦恼，总想做点什么让你们开心一下。上次在西藏本来想给大家送信，结果出了点小车祸，实在没招了——这次干脆直接寄一束刚剪下来的花。
+            </p>
+            <p>
+              里面按生日藏了不同的页面彩蛋，算是我的一点小设计。
+            </p>
+            <p class="letter-closing-line">
+              都填吧，别想有的没的，这就是古的风格，我觉得老有趣了。
+            </p>
+          </div>
+
+          <div class="minimal-signoff stagger-3">
+            <span class="signoff-name">—— 古</span>
+          </div>
+
+          <div class="stagger-4">
+            <button type="button" class="btn-primary" id="start-btn">进来填地址，顺便拆个彩蛋</button>
+            <button type="button" class="btn-secondary-link" id="goto-lookup-btn">已经填过了？查一下花到哪了</button>
           </div>
         </div>
 
         <!-- 步骤 1：称呼 -->
         <div class="step-pane" id="step-1">
-          <div class="kicker stagger-1">01 / 05 // 档案抬头</div>
+          <div class="kicker stagger-1">01 / 05</div>
           <h2 class="step-title stagger-1">怎么称呼你？</h2>
-          <p class="hint stagger-2">微信名、小名或平时叫你的外号都行，系统会自动生成专属编号。</p>
+          <p class="hint stagger-2">微信名、小名或者平时我叫你的外号都行，填完会给你生成一个专属编号。</p>
           <div class="input-group stagger-3">
-            <input type="text" id="nickname" placeholder="例如：老陈 / 阿泽" autocomplete="off" />
+            <input type="text" id="nickname" placeholder="比如：老陈 / 阿泽" autocomplete="off" />
           </div>
-          <div class="error-msg" id="err-1">先填一下怎么称呼你</div>
+          <div class="error-msg" id="err-1">先告诉我怎么称呼你呀</div>
           <div class="btn-row stagger-4">
             <button type="button" class="btn-back" data-prev="0">返回</button>
-            <button type="button" class="btn-primary" id="next-1">下一步  →</button>
+            <button type="button" class="btn-primary" id="next-1">下一步</button>
           </div>
         </div>
 
-        <!-- 步骤 2：生日与生辰植物彩蛋 -->
+        <!-- 步骤 2：生日 -> 触发整页主题变色与专属彩蛋 -->
         <div class="step-pane" id="step-2">
-          <div class="kicker stagger-1">02 / 05 // 生辰植物</div>
+          <div class="kicker stagger-1">02 / 05</div>
           <h2 class="step-title stagger-1" id="title-step-2">你的生日是哪天？</h2>
-          <p class="hint stagger-2">顺手记个日子，看看你对应哪一种植物（藏了几个特别日期彩蛋）。</p>
+          <p class="hint stagger-2">选好日期，整个页面会切换成你生辰对应的专属色调和植物——说不定还会撞上我单独埋的彩蛋。</p>
           <div class="input-group stagger-3">
             <input type="date" id="birthday" min="1970-01-01" max="2015-12-31" />
           </div>
 
+          <!-- 植物卡片 / 专属彩蛋卡片 -->
           <div class="birth-card" id="birth-card">
-            <div class="birth-tag" id="birth-tag">BOTANICAL MATCH</div>
+            <div class="vip-mascot-row" id="vip-mascot-row" style="display: none;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg class="dachshund-svg" width="44" height="22" viewBox="0 0 110 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="dachshund-tail" d="M16 22 L8 13" />
+                  <path d="M16 22 C36 22, 62 22, 78 22 C83 22, 87 15, 91 12 C94 9, 102 9, 105 12 C108 15, 105 19, 100 20 L92 21" />
+                  <path d="M88 13 C86 19, 86 26, 89 28 C92 29, 94 23, 93 17" />
+                  <path d="M22 22 L20 33 M30 22 L31 33 M71 22 L70 33 M79 22 L81 33" />
+                </svg>
+              </div>
+              <button type="button" class="vip-audio-btn" id="card-audio-btn">
+                <span id="card-audio-icon">❚❚</span>
+                <span id="card-audio-text">陈奕迅 · 播放中</span>
+              </button>
+            </div>
+
+            <div class="birth-tag" id="birth-tag">生辰植物</div>
             <div class="birth-flower-name" id="birth-flower-name"></div>
             <div class="birth-lang" id="birth-lang"></div>
             <div class="birth-wish" id="birth-wish"></div>
           </div>
 
-          <div class="error-msg" id="err-2">选一下生日日期再继续</div>
+          <div class="error-msg" id="err-2">选一下生日再往下走，看看你的页面会变成什么颜色</div>
           <div class="btn-row stagger-4">
             <button type="button" class="btn-back" data-prev="1">上一步</button>
-            <button type="button" class="btn-primary" id="next-2">下一步  →</button>
+            <button type="button" class="btn-primary" id="next-2">下一步</button>
           </div>
         </div>
 
-        <!-- 步骤 3：花材倾向与避坑 -->
+        <!-- 步骤 3：花材倾向与忌口 -->
         <div class="step-pane" id="step-3">
-          <div class="kicker stagger-1">03 / 05 // 花材倾向</div>
+          <div class="kicker stagger-1">03 / 05</div>
           <h2 class="step-title stagger-1" id="title-step-3">喜欢哪种感觉的花？</h2>
-          <p class="hint stagger-2">点选下面的风格，或者直接手写花名。拿不准就选最后一项，我直接帮你挑。</p>
+          <p class="hint stagger-2">直接点下面的风格，或者自己写花名。拿不准就选最后一个，晚上我去斗南帮你挑。</p>
 
           <div class="tags-wrap stagger-3" id="flower-tags">
             <button type="button" class="tag-btn" data-val="白绿清冷（洋甘菊 / 雪柳 / 尤加利）">白绿清冷 · 洋甘菊/雪柳</button>
-            <button type="button" class="tag-btn" data-val="阳光明媚（向日葵系）">阳光明媚 · 向日葵系</button>
+            <button type="button" class="tag-btn" data-val="阳光明媚（向日葵系）">阳光明媚 · 向日葵</button>
             <button type="button" class="tag-btn" data-val="复古质感（碎冰蓝 / 香槟 / 红玫瑰）">复古质感 · 玫瑰系</button>
             <button type="button" class="tag-btn" data-val="春日限定（郁金香 / 洋牡丹）">春日限定 · 郁金香/洋牡丹</button>
-            <button type="button" class="tag-btn" data-val="温柔低饱和（绣球 / 浅色系）">低饱和 · 温柔浅色绣球</button>
-            <button type="button" class="tag-btn" data-val="盲盒模式（交给古在斗南自由发挥）">盲盒模式 · 交给我挑</button>
+            <button type="button" class="tag-btn" data-val="温柔低饱和（绣球 / 浅色系）">温柔低饱和 · 浅色绣球</button>
+            <button type="button" class="tag-btn" data-val="盲盒模式（交给古去挑）">盲盒模式 · 交给古去挑</button>
           </div>
 
           <div class="input-group stagger-3">
-            <input type="text" id="flower" placeholder="写具体花名、色系，或点选上方标签" />
+            <input type="text" id="flower" placeholder="写具体花名、颜色，或者点上面标签" />
           </div>
 
           <div class="safety-box stagger-4">
-            <div class="safety-title">避坑备注（无则不选）：</div>
+            <div class="safety-title">有没有什么忌口（没有就不用勾）：</div>
             <label class="check-pill">
               <input type="checkbox" name="taboo" value="家里有猫/狗（避开百合、水仙等对宠物有毒花材）" />
-              <span>家里有猫 / 狗（避开百合、水仙等对宠物有毒花材）</span>
+              <span>家里有猫 / 狗（我会避开百合、水仙这些对宠物有毒的）</span>
             </label>
             <label class="check-pill">
               <input type="checkbox" name="taboo" value="对花粉或浓香敏感（选低敏无香品种）" />
-              <span>对花粉或浓香敏感（优先选低敏无香品种）</span>
+              <span>对花粉或浓香敏感（我帮你挑无香低敏的）</span>
             </label>
           </div>
 
-          <div class="error-msg" id="err-3">选一个风格或填一下喜欢的花</div>
+          <div class="error-msg" id="err-3">选一个风格，或者填一下喜欢的花吧</div>
           <div class="btn-row stagger-5">
             <button type="button" class="btn-back" data-prev="2">上一步</button>
-            <button type="button" class="btn-primary" id="next-3">下一步  →</button>
+            <button type="button" class="btn-primary" id="next-3">下一步</button>
           </div>
         </div>
 
-        <!-- 步骤 4：收件坐标 -->
+        <!-- 步骤 4：收花地址与电话 -->
         <div class="step-pane" id="step-4">
-          <div class="kicker stagger-1">04 / 05 // 投递坐标</div>
-          <h2 class="step-title stagger-1" id="title-step-4">花送到哪里能找到你？</h2>
-          <p class="hint stagger-2">仅用于安排鲜花配送，绝不作他用。</p>
+          <div class="kicker stagger-1">04 / 05</div>
+          <h2 class="step-title stagger-1" id="title-step-4">花送到哪能找到你？</h2>
+          <p class="hint stagger-2">留个电话和收花地址，方便快递小哥联系你。</p>
 
           <div class="input-group stagger-3">
-            <label class="sub-label" for="phone">PHONE // 联系电话</label>
-            <input type="tel" id="phone" placeholder="11位手机号（方便配送员联系）" />
+            <label class="sub-label" for="phone">联系电话</label>
+            <input type="tel" id="phone" placeholder="11位手机号" />
           </div>
 
           <div class="input-group stagger-3">
-            <label class="sub-label" for="address">DESTINATION // 投递地址</label>
-            <textarea id="address" placeholder="省市区 + 街道小区/写字楼 + 详细门牌或驿站"></textarea>
+            <label class="sub-label" for="address">收花地址</label>
+            <textarea id="address" placeholder="省市区 + 街道小区/公司 + 门牌或驿站"></textarea>
           </div>
 
           <div class="error-msg" id="err-4"></div>
           <div class="btn-row stagger-4">
             <button type="button" class="btn-back" data-prev="3">上一步</button>
-            <button type="button" class="btn-primary" id="submit-btn">生成收花凭证  →</button>
+            <button type="button" class="btn-primary" id="submit-btn">搞定，生成专属凭证</button>
           </div>
         </div>
 
-        <!-- 步骤 5：3D 可翻转金属行李牌凭证 -->
+        <!-- 步骤 5：3D 可翻转标本标签凭证 -->
         <div class="step-pane" id="step-5">
-          <div class="kicker stagger-1">05 / 05 // DISPATCH READY</div>
+          <div class="kicker stagger-1">05 / 05</div>
           <h2 class="step-title stagger-1" style="margin-bottom: 6px;">收到，等我挑花寄出</h2>
-          <p class="hint stagger-2" style="margin-bottom: 12px;">轻点卡片可翻转查看背面留言，建议截图保存编号。</p>
+          <p class="hint stagger-2" style="margin-bottom: 12px;">点一下卡片能翻面看我留给你的话，顺手截个图把编号留好。</p>
 
           <div class="flip-stage stagger-3">
             <div class="flip-card" id="receipt-flip-card">
               <!-- 正面 -->
               <div class="specimen-face">
                 <div class="spec-head">
-                  <span class="spec-origin">GU · SOLO TRIP</span>
-                  <span class="spec-origin" id="rcpt-date">KMG · 2026</span>
+                  <span class="spec-origin">
+                    <svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 25 C18 16.5 24.5 11.5 33 11.5 C41.5 11.5 47 16.5 47 25" />
+                      <path d="M18 25 L7 27.5 C11 29.2 16 28.8 20 27.5" />
+                      <rect x="21" y="29" width="10" height="7" rx="1.5" />
+                      <rect x="35" y="29" width="10" height="7" rx="1.5" />
+                      <path d="M27 43 Q33 48 39 43" />
+                    </svg>
+                    <span id="rcpt-brand">GU · 15</span>
+                  </span>
+                  <span class="spec-origin" id="rcpt-date">2026</span>
                 </div>
 
                 <div class="spec-code-box">
                   <div>
-                    <div class="spec-code-label">专属编号（凭此查快递）</div>
+                    <div class="spec-code-label">专属编号（查快递用）</div>
                     <div class="spec-code-val" id="rcpt-code">GU-1500</div>
                   </div>
-                  <button type="button" class="mini-copy-btn" id="copy-code-btn">复制编号</button>
+                  <button type="button" class="mini-copy-btn" id="copy-code-btn">复制</button>
                 </div>
 
-                <div class="spec-line"><span>收花人：</span><strong id="rcpt-name" style="color:var(--ink);">-</strong></div>
-                <div class="spec-line"><span>生辰花：</span><strong id="rcpt-birth-flower" style="color:var(--ink);">-</strong></div>
-                <div class="spec-line"><span>花材倾向：</span><strong id="rcpt-flower" style="color:var(--ink);">-</strong></div>
-                <div class="spec-line"><span>投递地址：</span><span id="rcpt-addr">-</span></div>
+                <div class="spec-line"><span>收花人：</span><strong id="rcpt-name" style="color:var(--ink-primary);">-</strong></div>
+                <div class="spec-line"><span>生辰花：</span><strong id="rcpt-birth-flower" style="color:var(--ink-primary);">-</strong></div>
+                <div class="spec-line"><span>花材倾向：</span><strong id="rcpt-flower" style="color:var(--ink-primary);">-</strong></div>
+                <div class="spec-line"><span>收花地址：</span><span id="rcpt-addr">-</span></div>
 
-                <div class="flip-hint">↻ 点击卡片翻转查看背面手记</div>
+                <div class="flip-hint">↻ 点卡片翻面看古的留言</div>
               </div>
 
               <!-- 背面 -->
               <div class="specimen-face specimen-back">
                 <div>
                   <div class="spec-head">
-                    <span class="spec-origin">VERSO // 古的手记</span>
-                    <span class="spec-origin">25.04°N</span>
+                    <span class="spec-origin">古的手记</span>
+                    <span class="spec-origin">GU · 15</span>
                   </div>
-                  <div id="rcpt-back-tag" style="font-family: monospace; font-size: 10.5px; color: var(--gold); margin-bottom: 10px;">NOTE // KUNMING DISPATCH</div>
-                  <p id="rcpt-back-msg" style="font-size: 13.8px; line-height: 1.82; color: var(--ink);">
-                    回信收到。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号就能看到物流。补上上次欠大家的信，希望你收到开心。
+                  <div id="rcpt-back-tag" style="font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--accent); margin-bottom: 10px;">NOTE</div>
+                  <p id="rcpt-back-msg" style="font-size: 13.8px; line-height: 1.85; color: var(--ink-primary);">
+                    地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号或者手机号就能看到走到哪了。
                   </p>
                 </div>
                 <div class="flip-hint">
-                  ↻ 再次点击翻回正面
+                  ↻ 再点一下翻回正面
                 </div>
               </div>
             </div>
@@ -1282,25 +1367,25 @@
 
           <div class="btn-row stagger-4" style="margin-top: 12px;">
             <button type="button" class="btn-back" id="reset-all-btn">再填一份</button>
-            <button type="button" class="btn-primary" id="rcpt-track-btn">查看物流进度  →</button>
+            <button type="button" class="btn-primary" id="rcpt-track-btn">去查物流</button>
           </div>
         </div>
 
         <!-- 物流查询视图 -->
         <div class="step-pane" id="step-lookup">
-          <div class="kicker stagger-1">TRACKING // 花礼追踪</div>
+          <div class="kicker stagger-1">TRACKING</div>
           <h2 class="step-title stagger-1">看看花走到哪了</h2>
-          <p class="hint stagger-2">输入你的专属编号（如 GU-1528）或登记时填写的手机号。</p>
+          <p class="hint stagger-2">把你的专属编号（比如 GU-1528）或者手机号输进来查一下。</p>
 
           <div class="input-group stagger-3">
-            <input type="text" id="lookup-input" placeholder="输入编号或手机号" />
+            <input type="text" id="lookup-input" placeholder="编号或手机号" />
           </div>
-          <button type="button" class="btn-primary stagger-3" id="do-lookup-btn">查询进度</button>
+          <button type="button" class="btn-primary stagger-3" id="do-lookup-btn">查一下</button>
           <div class="error-msg" id="lookup-err"></div>
 
-          <div id="lookup-result" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line);">
+          <div id="lookup-result" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <strong id="lk-name" style="font-size: 15.5px; color: var(--ink);">-</strong>
+              <strong id="lk-name" style="font-size: 15.5px; color: var(--ink-primary);">-</strong>
               <span class="code-pill" id="lk-code">-</span>
             </div>
             <div class="timeline" id="lk-timeline"></div>
@@ -1313,8 +1398,8 @@
 
     <!-- 隐藏后台管理视图 -->
     <div id="admin-view">
-      <div class="luxury-card" id="admin-login-box">
-        <div class="kicker">GU · ADMIN</div>
+      <div class="apple-card" id="admin-login-box">
+        <div class="kicker">ADMIN</div>
         <h2 class="step-title">输入管理密码</h2>
         <p class="hint">默认密码为 2026</p>
         <div class="input-group">
@@ -1329,7 +1414,7 @@
 
       <div id="admin-data-box" style="display: none;">
         <div class="admin-bar">
-          <div id="resp-count" style="font-family: monospace; font-size: 13px; font-weight: 700; color: var(--gold);">同步中...</div>
+          <div id="resp-count" style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent);">同步中...</div>
           <div class="admin-actions">
             <button type="button" class="btn-sm" id="refresh-btn">刷新</button>
             <button type="button" class="btn-sm" id="export-btn">导出 CSV</button>
@@ -1339,87 +1424,221 @@
         <div id="resp-list"></div>
       </div>
     </div>
-
-    <div class="footer">GU · SOLO TRIP · NO.01 — NO.05</div>
   </div>
 
-  <!-- 斗南花市速记弹窗 -->
-  <div class="modal-mask" id="trivia-modal">
-    <div class="modal-card">
-      <div class="kicker">FIELD NOTES // 昆明 · 斗南</div>
-      <h2 class="step-title" style="font-size: 18.5px; margin-bottom: 10px;">为什么从斗南直接寄花？</h2>
-      <div class="trivia-item">
-        <strong>01. 论斤卖的原产地</strong><br />
-        全国每 10 枝鲜切花里，有 7 枝来自昆明斗南。花店按枝算的花，在这里直接按捆摆在推车上。
-      </div>
-      <div class="trivia-item">
-        <strong>02. 晚上 8 点半后的晚市</strong><br />
-        花农推着刚剪下的带露水花束进场，晚市逛一圈，很难不想顺手给朋友们各寄一捆。
-      </div>
-      <div class="trivia-item">
-        <strong>03. 海拔 1890 米的花期</strong><br />
-        昆明昼夜温差大、日照足，花头更饱满，收到醒花后能在桌角开上十天半个月。
-      </div>
-      <button type="button" class="btn-primary" id="close-trivia-btn" style="margin-top: 16px;">知道了，去填地址</button>
-    </div>
-  </div>
+  <!-- 隐藏音频播放器 -->
+  <audio id="vip-audio-el" loop preload="auto"></audio>
 
-  <div class="toast" id="toast">已复制到剪贴板</div>
+  <div class="toast" id="toast">已复制</div>
 
   <script>
     /* =================================================================
-       【配置区】Supabase 连接与特别生日彩蛋
+       【1. 专属个人彩蛋与四季主题配置】
        ================================================================= */
     const SUPABASE_URL = "https://gbgkztqhntbktmslgcbe.supabase.co";
     const SUPABASE_KEY = "sb_publishable_cqItWRBqinihXtO6yvcOpw_U7IBu4OJ";
     const ADMIN_PASSWORD = "2026";
 
-    // 特别生日彩蛋配置（2004.3.28 专属触发）
-    const VIP_BIRTHDAYS = {
+    // 特定生日专属隐藏彩蛋
+    const VIP_EGGS = {
       "2004-03-28": {
-        tag: "SPECIAL ARCHIVE // 特别生辰留档 [2004.03.28]",
-        flower: "洋牡丹 · Ranunculus（花毛茛）",
+        themeClass: "theme-dachshund",
+        badgeText: "03.28",
+        songTitle: "陈奕迅 · 专属 BGM",
+        audioUrl: "./eason.mp3",
+        tag: "03.28 · 专属页面已解锁",
+        flower: "洋牡丹 · Ranunculus",
         lang: "在春风里层层舒展，不喧哗，自带主场感。",
-        wish: "3月28日生辰快乐。刚好在离花最近的城市，把这份偏爱提前记在档案里——愿你新的一岁自在生长，有风也有花。",
-        backNote: "【2004.03.28 特别留档 · 古】有些偏爱不需要理由，刚好在昆明，刚好春天也到了。愿你永远保持自己的节奏，坦荡明朗，岁岁常欢愉。"
+        wish: "3月28日生日快乐。刚好在离花最近的城市，把这首陈奕迅和整页的腊肠犬都留给你——愿你新的一岁自在生长，有风也有花。",
+        backNote: "【03.28 专属手记 · 古】有些偏爱不需要理由，刚好在昆明，刚好春天也到了。愿你永远保持自己的节奏，坦荡明朗，岁岁常欢愉。"
       }
     };
 
-    // 12个月份通用生辰植物图鉴
+    // 12个月份常规生辰植物 + 各自独特的主题色调
     const MONTHLY_FLOWERS = {
-      1:  { flower: "水仙 · Narcissus", lang: "清冷自持，岁首的第一缕暗香。", wish: "冬日生辰快乐，愿你在安静的时光里积蓄属于自己的锋芒。" },
-      2:  { flower: "紫罗兰 · Viola", lang: "克制的温柔与长久的诚意。", wish: "二月生辰快乐，愿春风先一步吹散疲惫。" },
-      3:  { flower: "洋牡丹 · Ranunculus", lang: "春日里悄然舒展的生命力。", wish: "三月生辰快乐，昆明的三月满城都是花，愿你这一年也同样舒展。" },
-      4:  { flower: "雏菊 · Bellis", lang: "坦率与不费力的快乐。", wish: "四月生辰快乐，愿你永远保有不被世故磨平的好奇心。" },
-      5:  { flower: "铃兰 · Convallaria", lang: "归来的幸福与不动声色的好运。", wish: "五月生辰快乐，愿所有期待的事都在初夏慢慢兑现。" },
-      6:  { flower: "栀子 · Gardenia", lang: "盛夏白昼里的一阵清风。", wish: "六月生辰快乐，愿你的夏天永远有晚风和好消息。" },
-      7:  { flower: "绣球 · Hydrangea", lang: "丰盈、包容与暖意。", wish: "七月生辰快乐，愿你被真诚的人和事稳稳接住。" },
-      8:  { flower: "向日葵 · Helianthus", lang: "永远朝向光亮的坦荡与热忱。", wish: "八月生辰快乐，愿你永远有说走就走的底气和生命力。" },
-      9:  { flower: "洋桔梗 · Eustoma", lang: "不变的真诚与柔和的质感。", wish: "九月生辰快乐，秋风起时，收获一整个季节的从容。" },
-      10: { flower: "大丽花 · Dahlia", lang: "丰盛、优雅与内心的笃定。", wish: "十月生辰快乐，走过的每一步都算数，自在且笃定。" },
-      11: { flower: "郁金香 · Tulipa", lang: "初冬里克制而高级的浪漫。", wish: "十一月生辰快乐，微凉天气里依然保有热气腾腾的生活。" },
-      12: { flower: "银莲花 · Anemone", lang: "静候春归的期待与守护。", wish: "十二月生辰快乐，把所有遗憾留在过去，轻装迎接新一年。" }
+      1:  { themeClass: "theme-winter", flower: "水仙 · Narcissus", lang: "清冷自持，岁首的第一缕暗香。", wish: "一月生日快乐，愿你在安静的时光里积蓄属于自己的锋芒。" },
+      2:  { themeClass: "theme-winter", flower: "紫罗兰 · Viola", lang: "克制的温柔与长久的诚意。", wish: "二月生日快乐，愿春风先一步吹散疲惫。" },
+      3:  { themeClass: "theme-spring", flower: "洋牡丹 · Ranunculus", lang: "春日里悄然舒展的生命力。", wish: "三月生日快乐，昆明的三月满城都是花，愿你这一年也同样舒展。" },
+      4:  { themeClass: "theme-spring", flower: "雏菊 · Bellis", lang: "坦率与不费力的快乐。", wish: "四月生日快乐，愿你永远保有不被世故磨平的好奇心。" },
+      5:  { themeClass: "theme-spring", flower: "铃兰 · Convallaria", lang: "归来的幸福与不动声色的好运。", wish: "五月生日快乐，愿所有期待的事都在初夏慢慢兑现。" },
+      6:  { themeClass: "theme-summer", flower: "栀子 · Gardenia", lang: "盛夏白昼里的一阵清风。", wish: "六月生日快乐，愿你的夏天永远有晚风和好消息。" },
+      7:  { themeClass: "theme-summer", flower: "绣球 · Hydrangea", lang: "丰盈、包容与暖意。", wish: "七月生日快乐，愿你被真诚的人和事稳稳接住。" },
+      8:  { themeClass: "theme-summer", flower: "向日葵 · Helianthus", lang: "永远朝向光亮的坦荡与热忱。", wish: "八月生日快乐，愿你永远有说走就走的底气和生命力。" },
+      9:  { themeClass: "theme-autumn", flower: "洋桔梗 · Eustoma", lang: "不变的真诚与柔和的质感。", wish: "九月生日快乐，秋风起时，收获一整个季节的从容。" },
+      10: { themeClass: "theme-autumn", flower: "大丽花 · Dahlia", lang: "丰盛、优雅与内心的笃定。", wish: "十月生日快乐，走过的每一步都算数，自在且笃定。" },
+      11: { themeClass: "theme-autumn", flower: "郁金香 · Tulipa", lang: "初冬里克制而高级的浪漫。", wish: "十一月生日快乐，微凉天气里依然保有热气腾腾的生活。" },
+      12: { themeClass: "theme-winter", flower: "银莲花 · Anemone", lang: "静候春归的期待与守护。", wish: "十二月生日快乐，把所有遗憾留在过去，轻装迎接新一年。" }
     };
 
     /* =================================================================
-       核心交互与状态逻辑
+       【2. 音频播放引擎（支持 MP3 原声 + 内置温暖钢琴旋律自动兜底）】
+       ================================================================= */
+    const audioEl = document.getElementById("vip-audio-el");
+    let isMusicPlaying = false;
+    let usingSynthFallback = false;
+    let synthTimer = null;
+    let audioCtx = null;
+
+    function updateAudioUI(playing, songTitle) {
+      isMusicPlaying = playing;
+      const topPill = document.getElementById("top-music-pill");
+      const topLabel = document.getElementById("top-music-label");
+      const cardIcon = document.getElementById("card-audio-icon");
+      const cardText = document.getElementById("card-audio-text");
+
+      if (songTitle) {
+        topLabel.textContent = songTitle;
+      }
+
+      if (playing) {
+        topPill.classList.add("playing");
+        if (cardIcon) cardIcon.textContent = "❚❚";
+        if (cardText) cardText.textContent = (songTitle || "陈奕迅") + " · 播放中";
+      } else {
+        topPill.classList.remove("playing");
+        if (cardIcon) cardIcon.textContent = "▶";
+        if (cardText) cardText.textContent = "点击播放音乐";
+      }
+    }
+
+    function startWarmPianoFallback() {
+      stopWarmPianoFallback();
+      usingSynthFallback = true;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+      let step = 0;
+
+      function playChord() {
+        if (!isMusicPlaying || !usingSynthFallback) return;
+        const notes = chords[step % chords.length];
+        const now = audioCtx.currentTime;
+        notes.forEach(function (freq, i) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.032, now + i * 0.14 + 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 2.4);
+        });
+        step++;
+      }
+
+      playChord();
+      synthTimer = setInterval(playChord, 2400);
+    }
+
+    function stopWarmPianoFallback() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function playVipMusic(vipConfig) {
+      const topPill = document.getElementById("top-music-pill");
+      topPill.classList.add("visible");
+      updateAudioUI(true, vipConfig.songTitle);
+
+      if (vipConfig.audioUrl) {
+        usingSynthFallback = false;
+        stopWarmPianoFallback();
+        audioEl.src = vipConfig.audioUrl;
+        const p = audioEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            startWarmPianoFallback();
+          });
+        }
+        audioEl.onerror = function () {
+          if (isMusicPlaying) startWarmPianoFallback();
+        };
+      } else {
+        startWarmPianoFallback();
+      }
+    }
+
+    function stopAllMusic() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      stopWarmPianoFallback();
+      usingSynthFallback = false;
+      isMusicPlaying = false;
+      const topPill = document.getElementById("top-music-pill");
+      topPill.classList.remove("visible", "playing");
+    }
+
+    function toggleMusicPlayback() {
+      if (!currentBirthdayInfo || !currentBirthdayInfo.vip) return;
+      if (isMusicPlaying) {
+        audioEl.pause();
+        stopWarmPianoFallback();
+        updateAudioUI(false, currentBirthdayInfo.vip.songTitle);
+      } else {
+        updateAudioUI(true, currentBirthdayInfo.vip.songTitle);
+        if (usingSynthFallback) {
+          startWarmPianoFallback();
+        } else {
+          audioEl.play().catch(function () {
+            startWarmPianoFallback();
+          });
+        }
+      }
+    }
+
+    document.getElementById("top-music-pill").addEventListener("click", toggleMusicPlayback);
+    document.getElementById("card-audio-btn").addEventListener("click", toggleMusicPlayback);
+
+    /* =================================================================
+       【3. 页面主题变形控制器：默认 Apple 纯白，填写生日后切入专属彩蛋主题】
+       ================================================================= */
+    function applyBirthdayTheme(themeClass, isVip, badgeText) {
+      document.body.classList.remove(
+        "theme-dachshund",
+        "theme-spring",
+        "theme-summer",
+        "theme-autumn",
+        "theme-winter"
+      );
+
+      const defaultSvg = document.getElementById("emblem-default-svg");
+      const dachshundSvg = document.getElementById("emblem-dachshund-svg");
+      const emblemText = document.getElementById("emblem-text");
+
+      if (themeClass) {
+        document.body.classList.add(themeClass);
+      }
+
+      if (isVip) {
+        defaultSvg.style.display = "none";
+        dachshundSvg.style.display = "block";
+        emblemText.textContent = badgeText || "SPECIAL";
+      } else {
+        defaultSvg.style.display = "block";
+        dachshundSvg.style.display = "none";
+        emblemText.textContent = badgeText || "GU · 15";
+      }
+    }
+
+    /* =================================================================
+       【4. 核心交互与状态逻辑】
        ================================================================= */
     let cachedResponses = [];
     let currentBirthdayInfo = null;
     let lastReceiptCode = "";
-
-    // 实时昆明时间码（UTC+8）
-    function updateKmgClock() {
-      const el = document.getElementById("kmg-clock");
-      if (!el) return;
-      const now = new Date();
-      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const kmg = new Date(utc + (3600000 * 8));
-      const pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-      el.textContent = "SOLO TRIP · KMG " + pad(kmg.getHours()) + ":" + pad(kmg.getMinutes());
-    }
-    setInterval(updateKmgClock, 10000);
-    updateKmgClock();
 
     function getHeaders(extra) {
       const headers = Object.assign({
@@ -1444,7 +1663,7 @@
     function copyText(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          showToast(successMsg || "已复制到剪贴板");
+          showToast(successMsg || "已复制");
         });
       } else {
         const ta = document.createElement("textarea");
@@ -1453,7 +1672,7 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(successMsg || "已复制到剪贴板");
+        showToast(successMsg || "已复制");
       }
     }
 
@@ -1465,13 +1684,11 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 融入喜欢数字 1 和 5 的专属编号格式：GU-15XX
     function generateSpecimenCode() {
       const tail = Math.floor(10 + Math.random() * 90);
       return "GU-15" + tail;
     }
 
-    // 步骤切换与 01—05 仪表盘刻度更新
     function goStep(stepId) {
       document.querySelectorAll(".step-pane").forEach(function (el) {
         el.classList.remove("active");
@@ -1487,7 +1704,7 @@
 
       if (typeof stepId === "number" && stepId >= 1 && stepId <= 5) {
         meta.style.display = "block";
-        idxText.textContent = "STEP 0" + stepId + " / 05";
+        idxText.textContent = "0" + stepId + " / 05";
         for (let i = 1; i <= 5; i++) {
           const bar = document.getElementById("gb-" + i);
           if (bar) {
@@ -1521,56 +1738,73 @@
       }
       err.style.display = "none";
       document.getElementById("recipient-badge").textContent = "TO: " + nick;
-      document.getElementById("title-step-2").textContent = nick + "，你的生日是哪天？";
+      document.getElementById("title-step-2").textContent = nick + "，生日是哪天？";
       document.getElementById("title-step-3").textContent = nick + "，喜欢哪种感觉的花？";
-      document.getElementById("title-step-4").textContent = "花送到哪里能找到" + nick + "？";
+      document.getElementById("title-step-4").textContent = "花送到哪能找到" + nick + "？";
       goStep(2);
     });
 
-    // 步骤 2：生日输入与彩蛋实时触发
+    // 步骤 2：生日输入 -> 触发专属主题变色 + 专属彩蛋
     document.getElementById("birthday").addEventListener("change", function () {
       const val = this.value;
       const card = document.getElementById("birth-card");
+      const vipRow = document.getElementById("vip-mascot-row");
+
       if (!val) {
         card.style.display = "none";
+        vipRow.style.display = "none";
         currentBirthdayInfo = null;
+        applyBirthdayTheme(null, false, "GU · 15");
+        stopAllMusic();
         return;
       }
 
       document.getElementById("err-2").style.display = "none";
       const parts = val.split("-");
       const month = parseInt(parts[1], 10);
+      const day = parts[2];
 
-      if (VIP_BIRTHDAYS[val]) {
-        const vip = VIP_BIRTHDAYS[val];
+      if (VIP_EGGS[val]) {
+        const vip = VIP_EGGS[val];
         currentBirthdayInfo = {
           date: val,
           isVip: true,
+          vip: vip,
           flower: vip.flower,
           lang: vip.lang,
           wish: vip.wish,
           backNote: vip.backNote
         };
         card.classList.add("vip-egg");
+        vipRow.style.display = "flex";
         document.getElementById("birth-tag").textContent = vip.tag;
         document.getElementById("birth-flower-name").textContent = vip.flower;
         document.getElementById("birth-lang").textContent = vip.lang;
         document.getElementById("birth-wish").textContent = vip.wish;
+
+        applyBirthdayTheme(vip.themeClass, true, vip.badgeText);
+        playVipMusic(vip);
       } else {
         const mInfo = MONTHLY_FLOWERS[month] || MONTHLY_FLOWERS[3];
+        const mmdd = (month < 10 ? "0" + month : month) + "." + day;
         currentBirthdayInfo = {
           date: val,
           isVip: false,
+          vip: null,
           flower: mInfo.flower,
           lang: mInfo.lang,
           wish: mInfo.wish,
           backNote: ""
         };
         card.classList.remove("vip-egg");
-        document.getElementById("birth-tag").textContent = "BOTANICAL INDEX // " + month + "月生辰植物";
+        vipRow.style.display = "none";
+        document.getElementById("birth-tag").textContent = mmdd + " · 生辰植物已解锁";
         document.getElementById("birth-flower-name").textContent = mInfo.flower;
         document.getElementById("birth-lang").textContent = mInfo.lang;
         document.getElementById("birth-wish").textContent = mInfo.wish;
+
+        applyBirthdayTheme(mInfo.themeClass, false, mmdd);
+        stopAllMusic();
       }
 
       card.style.display = "block";
@@ -1587,7 +1821,7 @@
       goStep(3);
     });
 
-    // 步骤 3：花材标签点选联动
+    // 步骤 3：花材标签点选
     document.querySelectorAll("#flower-tags .tag-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const input = document.getElementById("flower");
@@ -1631,13 +1865,13 @@
         .map(function (el) { return el.value; });
 
       if (!phone || !address) {
-        err.textContent = "把联系电话和投递地址填完整再继续";
+        err.textContent = "把电话和地址填完整，不然花找不到你";
         err.style.display = "block";
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "生成中...";
+      btn.textContent = "正在生成...";
 
       const specimenCode = generateSpecimenCode();
       const birthFlowerName = currentBirthdayInfo ? currentBirthdayInfo.flower : "";
@@ -1680,23 +1914,25 @@
         document.getElementById("rcpt-flower").textContent = flower;
         document.getElementById("rcpt-addr").textContent = address;
 
-        if (isVip && currentBirthdayInfo.backNote) {
-          document.getElementById("rcpt-back-tag").textContent = "VIP ARCHIVE // 特别留档 · 2004.03.28";
+        if (isVip && currentBirthdayInfo.vip) {
+          document.getElementById("rcpt-brand").textContent = currentBirthdayInfo.vip.badgeText;
+          document.getElementById("rcpt-back-tag").textContent = currentBirthdayInfo.vip.tag;
           document.getElementById("rcpt-back-msg").textContent = currentBirthdayInfo.backNote;
         } else {
-          document.getElementById("rcpt-back-tag").textContent = "NOTE // 古的手记 · TO " + nickname;
+          document.getElementById("rcpt-brand").textContent = "GU · 15";
+          document.getElementById("rcpt-back-tag").textContent = "TO " + nickname;
           document.getElementById("rcpt-back-msg").textContent =
-            "回信收到。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号「" + specimenCode + "」或手机号就能看到物流。补上上次欠大家的信，希望你收到开心。";
+            "地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号「" + specimenCode + "」或者手机号就能看到走到哪了。";
         }
 
         document.getElementById("receipt-flip-card").classList.remove("flipped");
         goStep(5);
       } catch (e) {
-        err.textContent = "网络波动，请稍后再试一次。（" + e.message + "）";
+        err.textContent = "网络有点波动，再点一次试试。（" + e.message + "）";
         err.style.display = "block";
       } finally {
         btn.disabled = false;
-        btn.textContent = "生成收花凭证  →";
+        btn.textContent = "搞定，生成专属凭证";
       }
     });
 
@@ -1721,6 +1957,7 @@
       document.getElementById("nickname").value = "";
       document.getElementById("birthday").value = "";
       document.getElementById("birth-card").style.display = "none";
+      document.getElementById("vip-mascot-row").style.display = "none";
       document.getElementById("flower").value = "";
       document.getElementById("phone").value = "";
       document.getElementById("address").value = "";
@@ -1731,6 +1968,8 @@
         c.checked = false;
       });
       currentBirthdayInfo = null;
+      applyBirthdayTheme(null, false, "GU · 15");
+      stopAllMusic();
       goStep(0);
     });
 
@@ -1755,14 +1994,14 @@
       resBox.style.display = "none";
 
       if (!q) {
-        err.textContent = "输入你的专属编号（如 GU-1528）或手机号";
+        err.textContent = "把你的专属编号（比如 GU-1528）或者手机号输进来呀";
         err.style.display = "block";
         return;
       }
 
       const btn = document.getElementById("do-lookup-btn");
       btn.disabled = true;
-      btn.textContent = "查询中...";
+      btn.textContent = "正在查...";
 
       try {
         const res = await fetch(
@@ -1780,7 +2019,7 @@
         });
 
         if (!matched) {
-          err.textContent = "没查到对应记录，核对一下编号或手机号。";
+          err.textContent = "没查到记录，核对一下编号或手机号有没有输错。";
           err.style.display = "block";
           return;
         }
@@ -1791,7 +2030,7 @@
           month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
         });
 
-        document.getElementById("lk-name").textContent = (a.nickname || "朋友") + " 的花礼";
+        document.getElementById("lk-name").textContent = (a.nickname || "朋友") + " 的花";
         document.getElementById("lk-code").textContent = a.code || "已登记";
 
         const isPreparing = status === "preparing" || status === "shipped";
@@ -1802,8 +2041,8 @@
           trackingHtml =
             '<div class="tracking-box">' +
               '<div>' +
-                '<div style="font-size:11px;color:var(--muted);">' + escapeHtml(a.courier || "鲜花配送") + '</div>' +
-                '<div style="font-family:monospace;font-size:14px;font-weight:700;color:var(--gold-bright);">' + escapeHtml(a.tracking_no) + '</div>' +
+                '<div style="font-size:11px;color:var(--ink-muted);">' + escapeHtml(a.courier || "鲜花配送") + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--ink-primary);">' + escapeHtml(a.tracking_no) + '</div>' +
               '</div>' +
               '<button type="button" class="mini-copy-btn" id="lk-copy-tn">复制单号</button>' +
             '</div>';
@@ -1812,18 +2051,18 @@
         document.getElementById("lk-timeline").innerHTML =
           '<div class="tl-item done">' +
             '<div class="tl-dot"></div>' +
-            '<div class="tl-title">01. 已收到你的地址</div>' +
-            '<div class="tl-desc">' + createdTime + ' · 花材倾向：' + escapeHtml(a.flower || "-") + '</div>' +
+            '<div class="tl-title">01. 古已收到地址</div>' +
+            '<div class="tl-desc">' + createdTime + ' · 想要：' + escapeHtml(a.flower || "-") + '</div>' +
           '</div>' +
           '<div class="tl-item ' + (isShipped ? "done" : (isPreparing ? "current" : "")) + '">' +
             '<div class="tl-dot"></div>' +
             '<div class="tl-title">02. 斗南花市挑花打包</div>' +
-            '<div class="tl-desc">' + (isPreparing ? "正在按你的偏好挑选新鲜花材并做保水" : "等晚上去斗南花市统一挑花") + '</div>' +
+            '<div class="tl-desc">' + (isPreparing ? "正在按你的偏好挑新鲜花材并做保水" : "等晚上去斗南花市统一挑花") + '</div>' +
           '</div>' +
           '<div class="tl-item ' + (isShipped ? "current" : "") + '">' +
             '<div class="tl-dot"></div>' +
             '<div class="tl-title">03. 花束已寄出</div>' +
-            '<div class="tl-desc">' + (isShipped ? "已在路上，留意快递员电话" : "寄出后会在这里更新单号") + '</div>' +
+            '<div class="tl-desc">' + (isShipped ? "已经在路上了，留意快递员电话" : "寄出后会在这里更新单号") + '</div>' +
             trackingHtml +
           '</div>';
 
@@ -1831,7 +2070,7 @@
         const copyTnBtn = document.getElementById("lk-copy-tn");
         if (copyTnBtn) {
           copyTnBtn.addEventListener("click", function () {
-            copyText(a.tracking_no, "快递单号已复制");
+            copyText(a.tracking_no, "单号已复制");
           });
         }
       } catch (e) {
@@ -1839,25 +2078,12 @@
         err.style.display = "block";
       } finally {
         btn.disabled = false;
-        btn.textContent = "查询进度";
+        btn.textContent = "查一下";
       }
     }
 
-    // 斗南花市速记弹窗
-    document.getElementById("open-trivia-btn").addEventListener("click", function () {
-      document.getElementById("trivia-modal").classList.add("show");
-    });
-
-    document.getElementById("close-trivia-btn").addEventListener("click", function () {
-      document.getElementById("trivia-modal").classList.remove("show");
-    });
-
-    document.getElementById("trivia-modal").addEventListener("click", function (e) {
-      if (e.target === this) this.classList.remove("show");
-    });
-
     /* =================================================================
-       隐藏后台管理入口（1. 网址加 #admin  2. 连点左上角 GU · NO.15 标头 5 次）
+       【5. 隐藏后台管理（1. 网址加 #admin  2. 连点左上角徽标 5 次）】
        ================================================================= */
     let emblemTapCount = 0;
     let emblemTapTimer = null;
@@ -1934,7 +2160,7 @@
         countEl.textContent = "TOTAL: " + data.length;
 
         if (data.length === 0) {
-          listEl.innerHTML = '<div class="luxury-card" style="text-align:center;color:var(--muted);font-size:13.5px;">暂无填写记录</div>';
+          listEl.innerHTML = '<div class="apple-card" style="text-align:center;color:var(--ink-muted);font-size:13.5px;">暂无填写记录</div>';
           return;
         }
 
@@ -1945,10 +2171,10 @@
           });
           const taboos = Array.isArray(a.taboos) ? a.taboos : [];
           const vipBadge = a.is_vip
-            ? '<div class="vip-pill">VIP BIRTH // 特别生辰彩蛋 (' + escapeHtml(a.birthday) + ')</div>'
+            ? '<div class="vip-pill">专属彩蛋 (' + escapeHtml(a.birthday) + ')</div>'
             : "";
           const tabooHtml = taboos.length > 0
-            ? '<div class="alert-badge">禁忌提醒：' + escapeHtml(taboos.join("；")) + '</div>'
+            ? '<div class="alert-badge">忌口：' + escapeHtml(taboos.join("；")) + '</div>'
             : "";
 
           const curStatus = a.status || "recorded";
@@ -1960,30 +2186,30 @@
                   '<span class="resp-name">' + escapeHtml(a.nickname || "未命名") + '</span>' +
                   (a.code ? '<span class="code-pill">' + escapeHtml(a.code) + '</span>' : '') +
                 '</div>' +
-                '<span style="font-family:monospace;font-size:11.5px;color:var(--muted);">' + timeStr + '</span>' +
+                '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">' + timeStr + '</span>' +
               '</div>' +
               vipBadge + tabooHtml +
               '<div class="resp-row"><span class="resp-label">生日 / 生辰花：</span>' + escapeHtml(a.birthday || "-") + (a.birth_flower ? "（" + escapeHtml(a.birth_flower) + "）" : "") + '</div>' +
-              '<div class="resp-row"><span class="resp-label">花材倾向：</span><strong style="color:var(--ink);">' + escapeHtml(a.flower || "-") + '</strong></div>' +
+              '<div class="resp-row"><span class="resp-label">花材倾向：</span><strong style="color:var(--ink-primary);">' + escapeHtml(a.flower || "-") + '</strong></div>' +
               '<div class="resp-row"><span class="resp-label">联系电话：</span>' + escapeHtml(a.phone || "-") + '</div>' +
-              '<div class="resp-row"><span class="resp-label">投递地址：</span>' + escapeHtml(a.address || "-") + '</div>' +
+              '<div class="resp-row"><span class="resp-label">收花地址：</span>' + escapeHtml(a.address || "-") + '</div>' +
               '<div class="logistics-edit">' +
-                '<div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">物流进度更新（保存后朋友输入编号即可查到）：</div>' +
+                '<div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px;">物流进度更新：</div>' +
                 '<div class="logistics-grid">' +
                   '<select id="st-' + item.id + '">' +
-                    '<option value="recorded"' + (curStatus === "recorded" ? " selected" : "") + '>01. 档案已收录</option>' +
-                    '<option value="preparing"' + (curStatus === "preparing" ? " selected" : "") + '>02. 斗南配花中</option>' +
-                    '<option value="shipped"' + (curStatus === "shipped" ? " selected" : "") + '>03. 已发出</option>' +
+                    '<option value="recorded"' + (curStatus === "recorded" ? " selected" : "") + '>01. 已收地址</option>' +
+                    '<option value="preparing"' + (curStatus === "preparing" ? " selected" : "") + '>02. 斗南挑花中</option>' +
+                    '<option value="shipped"' + (curStatus === "shipped" ? " selected" : "") + '>03. 已寄出</option>' +
                   '</select>' +
                   '<input type="text" id="cr-' + item.id + '" value="' + escapeHtml(a.courier || "") + '" placeholder="快递公司(如顺丰)" />' +
                 '</div>' +
                 '<div style="display:flex;gap:8px;">' +
                   '<input type="text" id="tn-' + item.id + '" value="' + escapeHtml(a.tracking_no || "") + '" placeholder="输入快递单号" style="flex:1;" />' +
-                  '<button type="button" class="btn-sm save-log-btn" data-id="' + item.id + '" data-idx="' + idx + '" style="background:var(--gold);color:#0D0F13;font-weight:600;border:none;">保存物流</button>' +
+                  '<button type="button" class="btn-sm save-log-btn" data-id="' + item.id + '" data-idx="' + idx + '" style="background:var(--btn-bg);color:var(--btn-ink);font-weight:600;border:none;">保存物流</button>' +
                 '</div>' +
               '</div>' +
               '<div class="card-btn-row">' +
-                '<button type="button" class="copy-btn" data-idx="' + idx + '">复制花店下单信息</button>' +
+                '<button type="button" class="copy-btn" data-idx="' + idx + '">复制下单信息</button>' +
                 '<button type="button" class="del-btn" data-id="' + item.id + '">删除</button>' +
               '</div>' +
             '</div>'
@@ -1997,15 +2223,15 @@
             if (!item) return;
             const a = item.answers || {};
             const taboos = Array.isArray(a.taboos) && a.taboos.length > 0
-              ? "\n避坑提醒：" + a.taboos.join("；")
+              ? "\n忌口：" + a.taboos.join("；")
               : "";
             const text = "【古 · 昆明花礼订花单】\n" +
               "编号：" + (a.code || "-") + "\n" +
               "收花人：" + (a.nickname || "") + "\n" +
               "电话：" + (a.phone || "") + "\n" +
               "地址：" + (a.address || "") + "\n" +
-              "花材倾向：" + (a.flower || "") + taboos;
-            copyText(text, "已复制，可直接发给花店");
+              "花材：" + (a.flower || "") + taboos;
+            copyText(text, "已复制下单信息");
           });
         });
 
@@ -2038,13 +2264,11 @@
                   body: JSON.stringify({ answers: updatedAnswers })
                 }
               );
-              if (!res.ok) {
-                throw new Error("权限未开启或更新失败 (" + res.status + ")");
-              }
+              if (!res.ok) throw new Error("更新失败 (" + res.status + ")");
               cachedResponses[idx].answers = updatedAnswers;
-              showToast("物流状态已更新");
+              showToast("物流已更新");
             } catch (e) {
-              showToast("保存失败：请先在 Supabase 放行 UPDATE 权限");
+              showToast("保存失败：" + e.message);
             } finally {
               btn.disabled = false;
               btn.textContent = "保存物流";
@@ -2078,13 +2302,11 @@
                   headers: getHeaders({ "Prefer": "return=minimal" })
                 }
               );
-              if (!res.ok) {
-                throw new Error("删除失败 (" + res.status + ")");
-              }
-              showToast("已删除该条档案");
+              if (!res.ok) throw new Error("删除失败 (" + res.status + ")");
+              showToast("已删除");
               fetchResponses();
             } catch (e) {
-              showToast("删除失败：请先在 Supabase 放行 DELETE 权限");
+              showToast("删除失败：" + e.message);
               btn.disabled = false;
               btn.classList.remove("confirming");
               btn.textContent = "删除";
@@ -2093,7 +2315,7 @@
         });
       } catch (err) {
         countEl.textContent = "LOAD ERROR";
-        listEl.innerHTML = '<div class="luxury-card" style="color:#F29B8D;font-size:13px;">读取云端数据失败：' + escapeHtml(err.message) + '</div>';
+        listEl.innerHTML = '<div class="apple-card" style="color:var(--danger);font-size:13px;">读取失败：' + escapeHtml(err.message) + '</div>';
       }
     }
 
@@ -2102,7 +2324,7 @@
         showToast("暂无数据可导出");
         return;
       }
-      const rows = [["档案编号", "提交时间", "昵称", "生日", "生辰花", "电话", "地址", "花材倾向", "避坑提醒", "物流状态", "快递单号"]];
+      const rows = [["编号", "提交时间", "昵称", "生日", "生辰花", "电话", "地址", "花材", "忌口", "物流状态", "快递单号"]];
       cachedResponses.forEach(function (item) {
         const a = item.answers || {};
         const t = new Date(item.created_at).toLocaleString("zh-CN");
