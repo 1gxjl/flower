@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GU · 15 · 从云南寄来的一束花</title>
+  <title>GU · 从云南寄来的一束花</title>
   <meta name="description" content="最近一个人在云南，晚上常逛斗南花市。填个地址，挑一束花寄给你。" />
-  <meta property="og:title" content="GU · 15 · 从云南寄来的一束花" />
+  <meta property="og:title" content="GU · 从云南寄来的一束花" />
   <meta property="og:description" content="填个收花地址，今晚去斗南花市挑一束寄给你。" />
   <meta property="og:type" content="website" />
   <style>
@@ -865,7 +865,7 @@
   <main class="app-card">
     <!-- 顶部栏 -->
     <header class="top-bar">
-      <div class="brand-tag" onclick="handleBrandTap()" title="GU · 15">
+      <div class="brand-tag" onclick="handleBrandTap()" title="GU">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 11a7 7 0 0 1 14 0v2a7 7 0 0 1-14 0v-2z"/>
           <path d="M4 11h16"/>
@@ -873,7 +873,7 @@
           <rect x="13" y="12" width="4" height="3" rx="1"/>
           <path d="M11 13.5h2"/>
         </svg>
-        <span>GU &nbsp;·&nbsp; 15</span>
+        <span>GU</span>
       </div>
 
       <button class="music-pill" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">
@@ -900,15 +900,20 @@
     <!-- ==================== 封面页 ==================== -->
     <section class="step-view active" id="step0">
       <div class="cover-hero">
-        <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜微笑的人物图标">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 14a8 8 0 0 1 16 0" />
-            <path d="M25 14h6.5c0 2-2.2 3.2-5.5 3.2" />
-            <path d="M11 14v5.5a7 7 0 0 0 14 0V14" />
-            <rect x="12.5" y="16.5" width="4.5" height="3.2" rx="1" />
-            <rect x="19" y="16.5" width="4.5" height="3.2" rx="1" />
-            <path d="M17 18h2" />
-            <path d="M15.5 23.2c1 1.4 3.8 1.4 5 0" />
+        <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜、微笑的人物形象">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 反戴的棒球帽帽冠（帽檐朝右后方伸出） -->
+            <path d="M11 15a8 8 0 0 1 16 0" />
+            <path d="M11 15h16" />
+            <path d="M26.5 14.5h6.5c0.4 1.8-1.8 3.2-6 3.2" />
+            <!-- 脸部轮廓 -->
+            <path d="M12 15v5.5a7 7 0 0 0 14 0V15" />
+            <!-- 眼镜 -->
+            <rect x="13" y="17.2" width="4.5" height="3.2" rx="1" />
+            <rect x="19.5" y="17.2" width="4.5" height="3.2" rx="1" />
+            <path d="M17.5 18.8h2" />
+            <!-- 微笑 -->
+            <path d="M16 24.2c1.2 1.6 4.2 1.6 5.4 0" />
           </svg>
         </div>
 
@@ -927,8 +932,8 @@
     <!-- ==================== 01 / 05 生日与彩蛋 ==================== -->
     <section class="step-view" id="step1">
       <div class="step-code">01 / 05</div>
-      <h2 class="step-title">先对个生日暗号</h2>
-      <p class="step-desc">选一下你的出生年月日，看看对应哪一朵生辰花（说不定藏了专属彩蛋）。</p>
+      <h2 class="step-title">选一下你的生日</h2>
+      <p class="step-desc">填一下出生年月日，用来为你生成专属花签。</p>
 
       <div class="date-grid">
         <select class="select-box" id="birthYear" onchange="onYearOrMonthChange()"></select>
@@ -1149,7 +1154,7 @@
   <div class="modal-mask" id="trackModalMask" onclick="closeTrackModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-top">
-        <span class="modal-badge">GU · 15 · 物流查询</span>
+        <span class="modal-badge">GU · 物流查询</span>
         <button class="modal-close" onclick="closeTrackModal()">✕</button>
       </div>
       <h3 class="step-title" style="font-size:20px;">查询我的花束单号</h3>
@@ -1567,25 +1572,31 @@
       const badge = document.getElementById('bdayCardBadge');
       const toText = document.getElementById('progressToText');
 
-      if (egg && egg.frontSvg) {
-        badge.textContent = 'EASTER EGG · 专属生日彩蛋';
-        toText.textContent = egg.toTag || 'TO · 专属彩蛋';
+      if (!egg) {
+        // 没选到特殊生日：隐藏彩蛋卡片，保留右上角音乐按钮及当前播放/静音状态，不自动触发彩蛋音乐
+        badge.textContent = '生辰花签';
+        toText.textContent = 'TO · 朋友';
+        stage.style.display = 'none';
+        updateMusicUI();
+        return;
+      }
+
+      badge.textContent = 'EASTER EGG · 专属生日彩蛋';
+      toText.textContent = egg.toTag || 'TO · 专属彩蛋';
+      state.activeMusicStyle = egg.musicStyle || 'musicbox';
+      state.activeMusicLabel = egg.musicLabel || '八音盒';
+
+      if (egg.frontSvg) {
         stage.style.display = 'flex';
         document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg;
         document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '点一下简笔画，听一段专属旋律 ♫';
-        state.activeMusicStyle = egg.musicStyle || 'musicbox';
-        state.activeMusicLabel = egg.musicLabel || '八音盒';
-        updateMusicUI();
-
-        if (shouldPlayEggMusic && state.currentStep === 1) {
-          triggerCustomEggPlay();
-        }
       } else {
-        badge.textContent = egg ? 'EASTER EGG · 专属生日彩蛋' : '生辰花签';
-        toText.textContent = egg ? (egg.toTag || 'TO · 专属彩蛋') : 'TO · 朋友';
         stage.style.display = 'none';
-        state.activeMusicStyle = egg?.musicStyle || 'musicbox';
-        state.activeMusicLabel = egg?.musicLabel || '八音盒';
+      }
+
+      if (shouldPlayEggMusic && state.currentStep === 1) {
+        triggerCustomEggPlay();
+      } else {
         updateMusicUI();
       }
     }
@@ -1609,54 +1620,59 @@
 
     /**
      * =========================================================================
-     * 3. 多风格旋律合成器（八音盒 / 欢快曲 / 高燃曲 / 消防警报与出动旋律）
+     * 3. 柔和原声质感旋律合成器（低通滤波 + 温暖正弦/三角波 + 柔和平滑包络）
      * =========================================================================
      */
     let audioCtx = null;
     let musicTimer = null;
 
+    // 中低音区与柔和滤波，避免高频刺耳
     const MELODY_TRACKS = {
       musicbox: {
-        beatMs: 430,
-        wave: 'triangle',
+        beatMs: 460,
+        wave: 'sine',
+        cutoffHz: 1100,
         notes: [
-          [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
-          [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
-          [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 2.0],
-          [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.4]
+          [293.66, 0.75], [293.66, 0.25], [329.63, 1.0], [293.66, 1.0], [392.00, 1.0], [369.99, 2.0],
+          [293.66, 0.75], [293.66, 0.25], [329.63, 1.0], [293.66, 1.0], [440.00, 1.0], [392.00, 2.0],
+          [293.66, 0.75], [293.66, 0.25], [587.33, 1.0], [493.88, 1.0], [392.00, 1.0], [369.99, 1.0], [329.63, 2.0],
+          [523.25, 0.75], [523.25, 0.25], [493.88, 1.0], [392.00, 1.0], [440.00, 1.0], [392.00, 2.4]
         ]
       },
       upbeat: {
-        beatMs: 260,
+        beatMs: 280,
         wave: 'triangle',
+        cutoffHz: 1250,
         notes: [
-          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [659.25, 0.5],
-          [880.00, 0.75], [783.99, 0.25], [659.25, 1.0],
-          [587.33, 0.5], [698.46, 0.5], [880.00, 0.5], [783.99, 0.5],
-          [659.25, 0.75], [587.33, 0.25], [523.25, 1.0],
-          [523.25, 0.5], [783.99, 0.5], [1046.50, 0.75], [880.00, 0.25],
-          [783.99, 1.0], [659.25, 0.5], [783.99, 0.5], [523.25, 1.5]
+          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [329.63, 0.5],
+          [440.00, 0.75], [392.00, 0.25], [329.63, 1.0],
+          [293.66, 0.5], [349.23, 0.5], [440.00, 0.5], [392.00, 0.5],
+          [329.63, 0.75], [293.66, 0.25], [261.63, 1.0],
+          [261.63, 0.5], [392.00, 0.5], [523.25, 0.75], [440.00, 0.25],
+          [392.00, 1.0], [329.63, 0.5], [392.00, 0.5], [261.63, 1.5]
         ]
       },
       hype: {
-        beatMs: 185,
-        wave: 'sawtooth',
+        beatMs: 210,
+        wave: 'triangle',
+        cutoffHz: 1150,
         notes: [
-          [440.00, 0.5], [440.00, 0.5], [659.25, 0.5], [587.33, 0.5],
-          [523.25, 0.5], [587.33, 0.5], [659.25, 1.0],
-          [880.00, 0.5], [880.00, 0.5], [783.99, 0.5], [659.25, 0.5],
-          [587.33, 0.75], [659.25, 0.25], [880.00, 1.0],
-          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [880.00, 0.5],
-          [1046.50, 1.0], [880.00, 1.0]
+          [220.00, 0.5], [220.00, 0.5], [329.63, 0.5], [293.66, 0.5],
+          [261.63, 0.5], [293.66, 0.5], [329.63, 1.0],
+          [440.00, 0.5], [440.00, 0.5], [392.00, 0.5], [329.63, 0.5],
+          [293.66, 0.75], [329.63, 0.25], [440.00, 1.0],
+          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [440.00, 0.5],
+          [523.25, 1.0], [440.00, 1.0]
         ]
       },
       siren: {
-        beatMs: 220,
-        wave: 'triangle',
+        beatMs: 250,
+        wave: 'sine',
+        cutoffHz: 1000,
         notes: [
-          [659.25, 0.7], [880.00, 0.7], [659.25, 0.7], [880.00, 0.7],
-          [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [1046.50, 1.0],
-          [880.00, 0.5], [783.99, 0.5], [659.25, 1.0]
+          [329.63, 0.7], [440.00, 0.7], [329.63, 0.7], [440.00, 0.7],
+          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [523.25, 1.0],
+          [440.00, 0.5], [392.00, 0.5], [329.63, 1.0]
         ]
       }
     };
@@ -1667,6 +1683,11 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const track = MELODY_TRACKS[styleName] || MELODY_TRACKS.musicbox;
         const now = audioCtx.currentTime;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(track.cutoffHz || 1150, now);
+        filter.Q.setValueAtTime(0.65, now);
 
         const osc1 = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
@@ -1679,22 +1700,23 @@
         osc2.type = 'sine';
         osc2.frequency.setValueAtTime(styleName === 'siren' ? freq * 1.5 : freq * 2, now);
 
-        const peakGain = styleName === 'hype' ? 0.048 : 0.072;
-        subGain.gain.setValueAtTime(0.16, now);
+        const peakGain = 0.052;
+        subGain.gain.setValueAtTime(0.07, now);
 
-        gain.gain.setValueAtTime(0.0008, now);
-        gain.gain.linearRampToValueAtTime(peakGain, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0006, now + Math.max(durationSec * 1.15, 0.35));
+        gain.gain.setValueAtTime(0.0005, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(durationSec * 1.2, 0.38));
 
         osc1.connect(gain);
         osc2.connect(subGain);
         subGain.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(filter);
+        filter.connect(audioCtx.destination);
 
         osc1.start(now);
         osc2.start(now);
-        osc1.stop(now + durationSec + 0.2);
-        osc2.stop(now + durationSec + 0.2);
+        osc1.stop(now + durationSec + 0.22);
+        osc2.stop(now + durationSec + 0.22);
       } catch (e) {}
     }
 
@@ -1735,6 +1757,11 @@
     function updateMusicUI() {
       const btn = document.getElementById('musicToggleBtn');
       const label = document.getElementById('musicBtnLabel');
+      if (state.currentStep === 0) {
+        btn.style.display = 'none';
+      } else {
+        btn.style.display = 'inline-flex';
+      }
       const prefix = state.activeMusicLabel || '八音盒';
       if (state.isPlayingMusic) {
         btn.classList.add('playing');
@@ -1782,8 +1809,10 @@
         }
       }
 
-      if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]?.frontSvg) {
+      if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]) {
         triggerCustomEggPlay();
+      } else {
+        updateMusicUI();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2286,8 +2315,9 @@
             <div>偏好：<b>${escapeHtml(o.flower_style || '-')}</b> ${o.flower_note ? '（' + escapeHtml(o.flower_note) + '）' : ''}</div>
             <div>地址：${escapeHtml(o.address || '-')}</div>
             ${o.message ? `<div>留言：${escapeHtml(o.message)}</div>` : ''}
-            <div style="margin-top:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
               <button class="btn-mini" onclick="copyFullReceiverInfo(${idx})">一键复制收件信息（顺丰/菜鸟下单）</button>
+              <button class="btn-mini" style="color:#DC2626;border-color:#FECACA;background:#FEF2F2;" onclick="deleteOrder('${escapeHtml(String(o.id))}', ${idx})">删除</button>
             </div>
             <div style="display:flex;gap:6px;margin-top:8px;">
               <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${escapeHtml(o.express_company || '顺丰鲜花')}" placeholder="快递公司" />
@@ -2299,6 +2329,54 @@
       }).join('');
 
       container.innerHTML = statsHtml + itemsHtml;
+    }
+
+    async function deleteOrder(rowId, idx) {
+      const o = cachedAdminOrders[idx];
+      const label = o ? `${o.name}（${o.order_code || rowId}）` : String(rowId);
+      if (!confirm(`确定要删除这条记录吗？\n${label}`)) return;
+
+      const pass = sessionStorage.getItem('gu_admin_pass') || '';
+      const cfg = getCloudConfig();
+
+      try {
+        let ok = false;
+        if (cfg.url && cfg.key) {
+          const res = await fetch(`${cfg.url}/rest/v1/rpc/admin_delete_order`, {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': `Bearer ${cfg.key}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_admin_code: pass,
+              p_id: rowId
+            })
+          });
+          ok = res.ok;
+        }
+
+        // 同步清理本地缓存中的匹配项（即使云端 RPC 尚未建好，也能清理本地记录并给出明确提示）
+        try {
+          const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+          const filtered = localList.filter(item => {
+            const sameId = rowId !== undefined && rowId !== null && String(item.id) === String(rowId);
+            const sameCodeAndPhone = o && item.order_code === o.order_code && item.phone === o.phone;
+            return !sameId && !sameCodeAndPhone;
+          });
+          localStorage.setItem('gu_flower_orders', JSON.stringify(filtered));
+        } catch (e) {}
+
+        if (ok) {
+          showToast('已删除该条记录');
+          unlockAdmin();
+        } else {
+          showToast('云端删除未成功（请确认 Supabase 已创建 admin_delete_order 函数）');
+        }
+      } catch (e) {
+        showToast('删除出错，请稍后重试');
+      }
     }
 
     function copyFullReceiverInfo(idx) {
