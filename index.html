@@ -319,7 +319,8 @@
     }
 
     .input-control,
-    .textarea-control {
+    .textarea-control,
+    .select-control {
       display: block;
       width: 100%;
       max-width: 100%;
@@ -340,41 +341,12 @@
       transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    input[type="date"].input-control {
-      position: relative;
-      min-height: 48px;
-      height: 48px;
-      text-align: left;
-      color-scheme: light;
-      background: transparent;
-      z-index: 2;
-    }
-
-    input[type="date"].input-control::-webkit-date-and-time-value {
-      text-align: left;
-      margin: 0;
-    }
-
-    .date-placeholder {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      color: var(--ink-faint);
-      pointer-events: none;
-      z-index: 1;
-    }
-
     .input-control:focus,
-    .textarea-control:focus {
+    .textarea-control:focus,
+    .select-control:focus {
       background: #FFFFFF;
       border-color: var(--ink-primary);
       box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    input[type="date"].input-control:focus {
-      background: rgba(255, 255, 255, 0.92);
     }
 
     .textarea-control {
@@ -382,6 +354,42 @@
       resize: vertical;
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    /* 独立三段式年/月/日选择器：彻底避免 iOS 选完年月自动确认 */
+    .ymd-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .select-control {
+      padding: 12px 28px 12px 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .select-control.is-empty {
+      color: var(--ink-faint);
+      font-weight: 400;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--ink-muted);
+      font-size: 11px;
     }
 
     .year-pills {
@@ -397,7 +405,7 @@
       color: var(--ink-muted);
       border: 1px solid var(--line);
       border-radius: var(--radius-pill);
-      padding: 3px 10px;
+      padding: 4px 10px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
@@ -472,6 +480,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius-inner);
       padding: 15px 16px;
+      animation: easterIn 0.32s var(--ease-tactile);
     }
 
     .info-tag {
@@ -496,6 +505,120 @@
       line-height: 1.65;
     }
 
+    /* 第 4 步：链接评价选项卡片 & 彩蛋回复卡片 */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-soft);
+      color: var(--ink-primary);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-tactile);
+    }
+
+    .quiz-opt-btn:hover {
+      border-color: var(--line-strong);
+    }
+
+    .quiz-opt-btn.active {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(27, 27, 29, 0.12);
+    }
+
+    .quiz-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .quiz-opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(27, 27, 29, 0.08);
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-btn.active .quiz-opt-letter {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .quiz-opt-label {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .roast-egg-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-inner);
+      padding: 15px 16px;
+      margin-top: 4px;
+      animation: easterIn 0.36s var(--ease-tactile);
+    }
+
+    .roast-egg-card.shake-hit {
+      animation: roastShake 0.45s var(--ease-tactile);
+    }
+
+    @keyframes roastShake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      45% { transform: translateX(5px); }
+      70% { transform: translateX(-3px); }
+      100% { transform: translateX(0); }
+    }
+
+    .roast-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .roast-main-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.6;
+      margin-bottom: 5px;
+    }
+
+    .roast-sub-text {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
     .easter-stage {
       position: relative;
       margin-top: 14px;
@@ -508,7 +631,7 @@
     }
 
     @keyframes easterIn {
-      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -728,7 +851,7 @@
       border: 1.5px solid var(--line-strong);
       border-radius: 20px;
       padding: 18px 18px 16px;
-      min-height: 300px;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -801,6 +924,19 @@
       margin-top: 10px;
     }
 
+    .sync-status-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
     .action-row {
       display: flex;
       gap: 10px;
@@ -808,13 +944,13 @@
     }
 
     .btn-soft-half {
-      flex: 0 0 38%;
+      flex: 0 0 36%;
       background: var(--bg-soft);
       color: var(--ink-primary);
       border: none;
       border-radius: var(--radius-pill);
-      padding: 14px 16px;
-      font-size: 14.5px;
+      padding: 14px 14px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -825,8 +961,8 @@
       color: #FFFFFF;
       border: none;
       border-radius: var(--radius-pill);
-      padding: 14px 18px;
-      font-size: 14.5px;
+      padding: 14px 16px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -862,13 +998,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .admin-title {
       font-size: 20px;
       font-weight: 700;
       color: var(--ink-primary);
+    }
+
+    .cloud-banner {
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+    }
+
+    .cloud-banner.is-warn {
+      background: var(--amber-soft);
+      border-color: rgba(154, 103, 0, 0.25);
+      color: var(--ink-body);
+    }
+
+    .cloud-banner.is-ok {
+      background: var(--success-soft);
+      border-color: rgba(30, 126, 72, 0.25);
+      color: var(--ink-body);
     }
 
     .admin-stats {
@@ -1102,9 +1260,15 @@
     .cloud-box {
       background: var(--bg-soft);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 12px;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--ink-body);
+    }
+
+    .cloud-steps {
+      margin: 8px 0 12px 18px;
+      line-height: 1.7;
       color: var(--ink-muted);
     }
 
@@ -1178,7 +1342,6 @@
     </div>
   </div>
 
-  <!-- 真实 HTML5 Audio 标签：绕过 iOS 静音拨片限制 & 微信浏览器原生日期选择器挂起限制 -->
   <audio id="eggBgmAudio" loop playsinline webkit-playsinline preload="auto"></audio>
 
   <div class="toast-banner" id="toastBanner"></div>
@@ -1187,51 +1350,82 @@
     (function () {
       "use strict";
 
+      var EMBEDDED_CLOUD_BIN_ID = "";
+      var EMBEDDED_CLOUD_API_KEY = "";
+
       var EGG_DATE = "2004-03-28";
-      var DRAFT_KEY = "gu15_flower_draft_v1_2";
+      var DRAFT_KEY = "gu15_flower_draft_v3_1";
       var SUBMISSIONS_KEY = "gu15_flower_submissions_v1";
       var CLOUD_CFG_KEY = "gu15_cloud_cfg_v1";
 
       var MONTH_FLOWERS = {
-        1:  { name: "冬梅", desc: "寒风里安静绽放的一枝清香。" },
-        2:  { name: "水仙", desc: "素净叶片托起清亮花蕊，温柔克制。" },
-        3:  { name: "洋牡丹", desc: "层层舒展，在春风里慢慢打开自己。" },
-        4:  { name: "雏菊", desc: "坦率轻快，像没有负担的笑声。" },
-        5:  { name: "铃兰", desc: "垂着小小风铃般的白花，安静清甜。" },
-        6:  { name: "栀子", desc: "绿叶间一朵洁白，傍晚香气清晰。" },
-        7:  { name: "绣球", desc: "丰盈团簇，像稳稳接住情绪的拥抱。" },
-        8:  { name: "向日葵", desc: "向光而行，坦荡明亮。" },
-        9:  { name: "洋桔梗", desc: "柔和质感，不变的诚意与从容。" },
+        1:  { name: "冬梅", desc: "寒风里安静绽放的一枝清香——属于越冷越有劲的类型。" },
+        2:  { name: "水仙", desc: "素净叶片托起清亮花蕊，温柔克制，自带高级感。" },
+        3:  { name: "洋牡丹", desc: "花瓣一层层慢慢舒展，春风里最有生命力的选手。" },
+        4:  { name: "雏菊", desc: "坦率轻快，像没有负担的笑声，跟谁都能处得来。" },
+        5:  { name: "铃兰", desc: "垂着小小风铃般的白花，安静清甜，运气通常不差。" },
+        6:  { name: "栀子", desc: "绿叶间一朵洁白，傍晚香气清晰，夏天傍晚的代表。" },
+        7:  { name: "绣球", desc: "丰盈团簇，像稳稳接住情绪的拥抱，可靠指数满分。" },
+        8:  { name: "向日葵", desc: "向光而行，坦荡明亮——一看就是精力很旺盛的类型。" },
+        9:  { name: "洋桔梗", desc: "柔和质感，不变的诚意与从容，耐看型天花板。" },
         10: { name: "大丽花", desc: "层次饱满沉稳，走过的每一步都算数。" },
         11: { name: "郁金香", desc: "线条利落柔和，微凉天气里的暖意。" },
-        12: { name: "银莲花", desc: "静候春归，冬夜里的安静守望。" }
+        12: { name: "银莲花", desc: "静候春归，冬夜里的安静守望，自带故事感。" }
       };
 
       var FLOWER_STYLES = [
-        "白绿清冷 · 洋甘菊 / 雪柳",
-        "阳光明媚 · 向日葵系",
-        "复古质感 · 玫瑰系",
-        "春日限定 · 郁金香 / 洋牡丹",
-        "温柔低饱和 · 浅色绣球",
-        "盲盒模式 · 交给古去挑"
+        "白绿清冷系",
+        "明快向日葵",
+        "复古玫瑰系",
+        "春日郁金香 / 洋牡丹",
+        "温柔浅色绣球",
+        "都行，交给古来挑"
       ];
 
-      var NOTE_IDEAS = [
-        "最近挺好的，谢谢你的花",
-        "替我多逛逛晚上的斗南花市",
-        "祝在云南玩得开心，下次见"
+      var LINK_RATING_OPTIONS = [
+        {
+          code: "A",
+          label: "拉完了",
+          badge: "SYSTEM · 提示",
+          reply: "这可不是问卷星做的低端货，怎么能说拉完了。",
+          sub: "（嘴上这么说，手还是很诚实地填到了第四步。）"
+        },
+        {
+          code: "B",
+          label: "一般",
+          badge: "TRANSLATOR · 翻译",
+          reply: "一般不就是拉完了——在古这里，这俩词基本是一个意思。",
+          sub: "（放心，挑花还是会认真挑的。）"
+        },
+        {
+          code: "C",
+          label: "很好",
+          badge: "CERTIFIED · 认证",
+          reply: "有品味，这是古严肃使用 AI 制作的第一个产品。",
+          sub: "（眼光不错，今晚去斗南优先给你挑最精神的一捆。）"
+        },
+        {
+          code: "D",
+          label: "自己答",
+          badge: "CUSTOM · 自由发挥",
+          reply: "把话筒交给你——夸奖不限字数，意见建议委婉点，毕竟花还没寄出。",
+          sub: "写下的内容会直接印在下一步的卡片背面。"
+        }
       ];
 
       var state = {
-        mode: "form", // "form" | "admin"
+        mode: "form",
         step: 0,
         currentOrderId: "",
         nickname: "",
-        birthday: "",
+        bYear: "",
+        bMonth: "",
+        bDay: "",
         flowerPref: "",
         recipientName: "",
         phone: "",
         address: "",
+        linkRating: "",
         friendNote: "",
         showSmartPaste: false,
         smartPasteRaw: "",
@@ -1239,15 +1433,75 @@
         isPlaying: false,
         pluckTick: 0,
         playRippleOnce: false,
-        adminFilter: "all", // "all" | "pending" | "shipped"
+        shakeRoastOnce: false,
+        cloudSyncState: "idle",
+        adminFilter: "all",
         adminSearch: "",
-        showCloudPanel: false
+        showCloudPanel: true
       };
+
+      function getFullBirthday() {
+        if (state.bYear && state.bMonth && state.bDay) {
+          return state.bYear + "-" + state.bMonth + "-" + state.bDay;
+        }
+        return "";
+      }
+
+      function getDaysInMonth(yearStr, monthStr) {
+        var y = parseInt(yearStr, 10) || 2004;
+        var m = parseInt(monthStr, 10);
+        if (!m) return 31;
+        return new Date(y, m, 0).getDate();
+      }
+
+      function getFlowerStyleReaction(pref) {
+        var p = (pref || "").trim();
+        if (!p) return "";
+        if (p.indexOf("交给古来挑") !== -1) {
+          return "收到，今晚去斗南挑状态最好的一捆。";
+        }
+        if (p.indexOf("白绿") !== -1) {
+          return "白绿配色很耐看，晚上去斗南按这个方向挑。";
+        }
+        if (p.indexOf("向日葵") !== -1) {
+          return "收到，挑几支最精神的向日葵。";
+        }
+        if (p.indexOf("玫瑰") !== -1) {
+          return "经典之选，云南的玫瑰花头很饱满。";
+        }
+        if (p.indexOf("郁金香") !== -1 || p.indexOf("洋牡丹") !== -1) {
+          return "很有春天的质感，晚上去花市留意新鲜刚上的。";
+        }
+        if (p.indexOf("绣球") !== -1) {
+          return "很柔和的色系，收到后记得多给它加水。";
+        }
+        return "记下了，今晚按「" + p + "」这个方向去挑。";
+      }
+
+      function getCustomRatingFeedback(text) {
+        var t = (text || "").trim();
+        if (!t) return "写完后点下方生成卡片，会同步印在背面。";
+        if (/帅|牛|厉害|好看|高级|用心|棒|强|赞|喜欢|不错|666|绝/.test(t)) {
+          return "收到，这段夸奖已存档。";
+        }
+        if (/丑|差|烂|拉|一般|凑合|不行|简陋|土/.test(t)) {
+          return "收到，已记入古的第一个产品改进清单。";
+        }
+        return "已记录，生成卡片后会同步印在背面。";
+      }
+
+      function getRatingDisplaySummary() {
+        var opt = LINK_RATING_OPTIONS.filter(function (o) { return o.code === state.linkRating; })[0];
+        if (!opt) return "";
+        if (opt.code === "D") {
+          return "D · 自己答：" + (state.friendNote.trim() || "（未填写）");
+        }
+        var extra = state.friendNote.trim();
+        return opt.code + " · " + opt.label + (extra ? "（补充：" + extra + "）" : "");
+      }
 
       // =========================================================
       // 1. 手机端 100% 有声的八音盒 WAV 合成器 + HTML5 Audio 解锁
-      //    解决 iOS Safari / 微信内置浏览器静音键屏蔽 WebAudio、
-      //    以及关闭原生日期选择器后 AudioContext 挂起无声的问题
       // =========================================================
       var bgmAudioEl = document.getElementById("eggBgmAudio");
       var musicBoxWavUrl = null;
@@ -1272,8 +1526,8 @@
         writeStr(8, "WAVE");
         writeStr(12, "fmt ");
         view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true); // PCM
-        view.setUint16(22, 1, true); // Mono
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
         view.setUint32(24, sampleRate, true);
         view.setUint32(28, sampleRate * 2, true);
         view.setUint16(32, 2, true);
@@ -1296,12 +1550,9 @@
 
       function initAudioAssets() {
         if (!silentWavUrl) {
-          silentWavUrl = buildWavBlobUrl(8000, 400, function () {
-            return 0;
-          });
+          silentWavUrl = buildWavBlobUrl(8000, 400, function () { return 0; });
         }
         if (!musicBoxWavUrl) {
-          // 温柔八音盒 8 拍循环旋律（主音 + 泛音 + 轻柔低音和弦）
           var sr = 22050;
           var stepDur = 0.48;
           var notes = [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 440.00, 392.00];
@@ -1315,7 +1566,6 @@
             var freq = notes[stepIdx];
             var bass = basses[stepIdx];
 
-            // 柔和起音 + 自然八音盒衰减
             var env = Math.min(1, localT / 0.014) * Math.exp(-localT * 4.2);
             var bassEnv = Math.min(1, localT / 0.02) * Math.exp(-localT * 2.6);
 
@@ -1340,7 +1590,6 @@
         }
       }
 
-      // 在任意用户首次点击/触摸页面时提前解锁音频通道（微信/Safari 必须）
       function unlockMobileAudio() {
         initAudioAssets();
         try {
@@ -1408,19 +1657,14 @@
       function stopMelody() {
         state.isPlaying = false;
         if (bgmAudioEl) {
-          try {
-            bgmAudioEl.pause();
-          } catch (_) {}
+          try { bgmAudioEl.pause(); } catch (_) {}
         }
         syncSoundUI();
       }
 
       function toggleMelody() {
-        if (state.isPlaying) {
-          stopMelody();
-        } else {
-          startMelody();
-        }
+        if (state.isPlaying) stopMelody();
+        else startMelody();
       }
 
       function pluckDachshundNote() {
@@ -1435,7 +1679,7 @@
       }
 
       function syncSoundUI() {
-        var isEgg = state.mode === "form" && state.birthday === EGG_DATE;
+        var isEgg = state.mode === "form" && getFullBirthday() === EGG_DATE;
         var chip = document.getElementById("topMusicChip");
         var chipLabel = document.getElementById("topMusicLabel");
         var toggleBtn = document.getElementById("melodyToggleBtn");
@@ -1462,10 +1706,14 @@
         }
       }
 
-      function handleBirthdaySelected(nextVal) {
-        state.birthday = nextVal;
+      function handleBirthdayChanged() {
+        var maxD = getDaysInMonth(state.bYear, state.bMonth);
+        if (state.bDay && parseInt(state.bDay, 10) > maxD) {
+          state.bDay = maxD < 10 ? "0" + maxD : "" + maxD;
+        }
         saveDraft();
-        if (nextVal === EGG_DATE) {
+        var fullDate = getFullBirthday();
+        if (fullDate === EGG_DATE) {
           state.playRippleOnce = true;
           render();
           state.playRippleOnce = false;
@@ -1477,13 +1725,13 @@
           }
           startMelody();
         } else {
-          stopMelody();
+          if (state.isPlaying) stopMelody();
           render();
         }
       }
 
       // =========================================================
-      // 2. 数据存储与后台管理（本地存储 + 可选跨设备云同步）
+      // 2. 跨设备云端同步引擎（JSONBin v3 读-合并-写，防多人覆盖）
       // =========================================================
       function getSubmissions() {
         try {
@@ -1502,12 +1750,21 @@
       }
 
       function getCloudConfig() {
+        var binId = EMBEDDED_CLOUD_BIN_ID.trim();
+        var apiKey = EMBEDDED_CLOUD_API_KEY.trim();
         try {
           var raw = localStorage.getItem(CLOUD_CFG_KEY);
-          return raw ? JSON.parse(raw) : { binId: "", apiKey: "" };
-        } catch (_) {
-          return { binId: "", apiKey: "" };
-        }
+          if (raw) {
+            var localCfg = JSON.parse(raw);
+            if (localCfg && localCfg.binId) binId = localCfg.binId.trim();
+            if (localCfg && localCfg.apiKey) apiKey = localCfg.apiKey.trim();
+          }
+        } catch (_) {}
+        return {
+          binId: binId,
+          apiKey: apiKey,
+          isEmbedded: Boolean(EMBEDDED_CLOUD_BIN_ID.trim() && EMBEDDED_CLOUD_API_KEY.trim())
+        };
       }
 
       function saveCloudConfig(cfg) {
@@ -1522,58 +1779,162 @@
         return (d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
 
-      function syncToCloudIfConfigured(list) {
-        var cfg = getCloudConfig();
-        if (!cfg.binId || !cfg.apiKey) return;
-        try {
-          fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId.trim()), {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-              "X-Master-Key": cfg.apiKey.trim()
-            },
-            body: JSON.stringify({ records: list })
-          }).catch(function () {});
-        } catch (_) {}
+      function mergeRecordArrays(localArr, remoteArr) {
+        var map = {};
+        (remoteArr || []).forEach(function (item) {
+          if (item && item.id) map[item.id] = item;
+        });
+        (localArr || []).forEach(function (item) {
+          if (item && item.id) {
+            var existing = map[item.id];
+            if (!existing || (item.updatedAtTs || item.createdAtTs || 0) >= (existing.updatedAtTs || existing.createdAtTs || 0)) {
+              map[item.id] = item;
+            }
+          }
+        });
+        var merged = Object.keys(map).map(function (k) { return map[k]; });
+        merged.sort(function (a, b) { return (b.createdAtTs || 0) - (a.createdAtTs || 0); });
+        return merged;
       }
 
-      function pullFromCloudIfConfigured(onDone) {
+      function pushRecordsSafeToCloud(overrideList, onDone) {
         var cfg = getCloudConfig();
         if (!cfg.binId || !cfg.apiKey) {
+          state.cloudSyncState = "unconfigured";
           if (onDone) onDone(false);
           return;
         }
-        try {
-          fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId.trim()) + "/latest", {
-            headers: { "X-Master-Key": cfg.apiKey.trim() }
+        state.cloudSyncState = "syncing";
+        updateCloudIndicatorUI();
+
+        var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId);
+        fetch(url + "/latest", {
+          headers: { "X-Master-Key": cfg.apiKey }
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("fetch_failed");
+            return r.json();
           })
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              var remote = data && data.record && Array.isArray(data.record.records) ? data.record.records : null;
-              if (remote) {
-                var local = getSubmissions();
-                var map = {};
-                local.forEach(function (item) { map[item.id] = item; });
-                remote.forEach(function (item) { map[item.id] = item; });
-                var merged = Object.keys(map).map(function (k) { return map[k]; });
-                merged.sort(function (a, b) { return (b.createdAtTs || 0) - (a.createdAtTs || 0); });
-                saveSubmissions(merged);
-                if (onDone) onDone(true);
-              } else if (onDone) {
-                onDone(false);
-              }
-            })
-            .catch(function () { if (onDone) onDone(false); });
-        } catch (_) {
+          .then(function (data) {
+            var remote = data && data.record && Array.isArray(data.record.records) ? data.record.records : [];
+            var finalRecords = overrideList || mergeRecordArrays(getSubmissions(), remote);
+            saveSubmissions(finalRecords);
+            return fetch(url, {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": cfg.apiKey
+              },
+              body: JSON.stringify({ records: finalRecords })
+            });
+          })
+          .then(function (putRes) {
+            if (!putRes.ok) throw new Error("put_failed");
+            state.cloudSyncState = "ok";
+            updateCloudIndicatorUI();
+            if (onDone) onDone(true);
+          })
+          .catch(function () {
+            state.cloudSyncState = "error";
+            updateCloudIndicatorUI();
+            if (onDone) onDone(false);
+          });
+      }
+
+      function pullFromCloud(onDone) {
+        var cfg = getCloudConfig();
+        if (!cfg.binId || !cfg.apiKey) {
+          state.cloudSyncState = "unconfigured";
           if (onDone) onDone(false);
+          return;
+        }
+        state.cloudSyncState = "syncing";
+        fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId) + "/latest", {
+          headers: { "X-Master-Key": cfg.apiKey }
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("pull_failed");
+            return r.json();
+          })
+          .then(function (data) {
+            var remote = data && data.record && Array.isArray(data.record.records) ? data.record.records : [];
+            var merged = mergeRecordArrays(getSubmissions(), remote);
+            saveSubmissions(merged);
+            state.cloudSyncState = "ok";
+            if (onDone) onDone(true);
+          })
+          .catch(function () {
+            state.cloudSyncState = "error";
+            if (onDone) onDone(false);
+          });
+      }
+
+      function autoCreateJsonBin(masterKey, onDone) {
+        fetch("https://api.jsonbin.io/v3/b", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": masterKey.trim(),
+            "X-Bin-Name": "GU15_Flowers_" + new Date().toISOString().slice(0, 10)
+          },
+          body: JSON.stringify({ records: getSubmissions() })
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("create_failed");
+            return r.json();
+          })
+          .then(function (data) {
+            var newBinId = data && data.metadata && data.metadata.id ? data.metadata.id : "";
+            if (!newBinId) throw new Error("no_bin_id");
+            saveCloudConfig({ binId: newBinId, apiKey: masterKey.trim() });
+            state.cloudSyncState = "ok";
+            if (onDone) onDone(true, newBinId);
+          })
+          .catch(function () {
+            if (onDone) onDone(false, "");
+          });
+      }
+
+      function downloadBoundHtmlFile() {
+        var cfg = getCloudConfig();
+        if (!cfg.binId || !cfg.apiKey) {
+          showToast("请先填好 Bin ID 和 Master Key");
+          return;
+        }
+        var docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        docHtml = docHtml
+          .replace(/var EMBEDDED_CLOUD_BIN_ID = "[^"]*";/, 'var EMBEDDED_CLOUD_BIN_ID = ' + JSON.stringify(cfg.binId) + ';')
+          .replace(/var EMBEDDED_CLOUD_API_KEY = "[^"]*";/, 'var EMBEDDED_CLOUD_API_KEY = ' + JSON.stringify(cfg.apiKey) + ';');
+
+        var blob = new Blob([docHtml], { type: "text/html;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出成品 index.html，去 GitHub 覆盖即可");
+      }
+
+      function updateCloudIndicatorUI() {
+        var el = document.getElementById("step5CloudStatus");
+        if (!el) return;
+        if (state.cloudSyncState === "syncing") {
+          el.textContent = "⏳ 正在同步给古…";
+        } else if (state.cloudSyncState === "ok") {
+          el.textContent = "✅ 已同步到古的收花清单";
+        } else if (state.cloudSyncState === "error") {
+          el.textContent = "⚠️ 网络波动，可点右侧复制发给古";
+        } else {
+          el.textContent = "📋 收花卡片已生成，可复制发给古";
         }
       }
 
-      function persistCurrentSubmission() {
+      function persistCurrentSubmission(onSyncDone) {
         var list = getSubmissions();
         if (!state.currentOrderId) {
-          var nextNum = 1501 + list.length;
-          state.currentOrderId = "GU-" + nextNum;
+          var randTag = Math.floor(1000 + Math.random() * 9000);
+          state.currentOrderId = "GU-" + randTag;
         }
         var existingIdx = -1;
         for (var i = 0; i < list.length; i++) {
@@ -1582,20 +1943,24 @@
             break;
           }
         }
+        var nowTs = Date.now();
+        var fullBday = getFullBirthday();
         var record = {
           id: state.currentOrderId,
           nickname: state.nickname.trim(),
-          birthday: state.birthday,
-          isEgg: state.birthday === EGG_DATE,
+          birthday: fullBday,
+          isEgg: fullBday === EGG_DATE,
           flowerPref: state.flowerPref.trim(),
           recipientName: state.recipientName.trim(),
           phone: state.phone.trim(),
           address: state.address.trim(),
+          linkRating: getRatingDisplaySummary(),
           friendNote: state.friendNote.trim(),
           status: existingIdx >= 0 ? list[existingIdx].status : "pending",
           trackingNo: existingIdx >= 0 ? (list[existingIdx].trackingNo || "") : "",
           createdAt: existingIdx >= 0 ? list[existingIdx].createdAt : formatNow(),
-          createdAtTs: existingIdx >= 0 ? list[existingIdx].createdAtTs : Date.now()
+          createdAtTs: existingIdx >= 0 ? list[existingIdx].createdAtTs : nowTs,
+          updatedAtTs: nowTs
         };
 
         if (existingIdx >= 0) {
@@ -1605,11 +1970,11 @@
         }
         saveSubmissions(list);
         saveDraft();
-        syncToCloudIfConfigured(list);
+        pushRecordsSafeToCloud(null, onSyncDone);
       }
 
       // =========================================================
-      // 3. 表单草稿保存（切微信/淘宝复制地址防刷新丢失）
+      // 3. 表单草稿保存
       // =========================================================
       function loadDraft() {
         try {
@@ -1619,11 +1984,14 @@
           if (saved && typeof saved === "object") {
             state.currentOrderId = saved.currentOrderId || "";
             state.nickname = saved.nickname || "";
-            state.birthday = saved.birthday || "";
+            state.bYear = saved.bYear || "";
+            state.bMonth = saved.bMonth || "";
+            state.bDay = saved.bDay || "";
             state.flowerPref = saved.flowerPref || "";
             state.recipientName = saved.recipientName || "";
             state.phone = saved.phone || "";
             state.address = saved.address || "";
+            state.linkRating = saved.linkRating || "";
             state.friendNote = saved.friendNote || "";
             if (typeof saved.step === "number" && saved.step >= 0 && saved.step <= 5) {
               state.step = saved.step;
@@ -1638,20 +2006,21 @@
             step: state.step,
             currentOrderId: state.currentOrderId,
             nickname: state.nickname,
-            birthday: state.birthday,
+            bYear: state.bYear,
+            bMonth: state.bMonth,
+            bDay: state.bDay,
             flowerPref: state.flowerPref,
             recipientName: state.recipientName,
             phone: state.phone,
             address: state.address,
+            linkRating: state.linkRating,
             friendNote: state.friendNote
           }));
         } catch (_) {}
       }
 
       function clearDraft() {
-        try {
-          sessionStorage.removeItem(DRAFT_KEY);
-        } catch (_) {}
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
       }
 
       loadDraft();
@@ -1675,10 +2044,15 @@
             clearTimeout(brandTapTimer);
             stopMelody();
             state.mode = "admin";
+            var cfg = getCloudConfig();
+            state.showCloudPanel = !(cfg.binId && cfg.apiKey);
             render();
             showToast("已进入后台管理系统");
-            pullFromCloudIfConfigured(function (ok) {
-              if (ok && state.mode === "admin") render();
+            pullFromCloud(function (ok) {
+              if (state.mode === "admin") {
+                render();
+                if (ok) showToast("已从云端拉取最新收花记录");
+              }
             });
           }
         });
@@ -1695,7 +2069,7 @@
         clearTimeout(showToast._t);
         showToast._t = setTimeout(function () {
           el.classList.remove("show");
-        }, 2000);
+        }, 2200);
       }
 
       function hideError(id) {
@@ -1816,7 +2190,8 @@
       }
 
       function renderBirthdayStep() {
-        var isEgg = state.birthday === EGG_DATE;
+        var fullDate = getFullBirthday();
+        var isEgg = fullDate === EGG_DATE;
         var dateBlock = "";
 
         if (isEgg) {
@@ -1848,41 +2223,56 @@
             '</div>' +
             '<div class="sound-label" id="soundStatusText">' + (state.isPlaying ? "轻柔八音盒循环中 · 点小狗可弹奏音符" : "点上方「▶ 播放旋律」或小狗即可出声") + '</div>' +
             '</div>';
-        } else if (state.birthday) {
-          var m = parseInt(state.birthday.split("-")[1], 10);
+        } else if (fullDate) {
+          var m = parseInt(state.bMonth, 10);
           var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
           dateBlock = '<div class="info-box">' +
-            '<div class="info-tag">对应花材</div>' +
+            '<div class="info-tag">月份花签 · ' + m + '月</div>' +
             '<div class="info-flower-name">' + escapeHtml(fl.name) + '</div>' +
             '<div class="info-flower-desc">' + escapeHtml(fl.desc) + '</div>' +
             '</div>';
         }
 
-        var currentYear = state.birthday ? state.birthday.split("-")[0] : "";
         var quickYears = ["2001", "2002", "2003", "2004", "2005"].map(function (yr) {
-          var activeCls = currentYear === yr ? " active" : "";
+          var activeCls = state.bYear === yr ? " active" : "";
           return '<button type="button" class="year-pill' + activeCls + '" data-quick-year="' + yr + '">' + yr + '年</button>';
         }).join("");
 
-        var dateHintHtml = state.birthday
-          ? ""
-          : '<span class="date-placeholder">点击选择生日日期</span>';
+        var yearOpts = '<option value="">年份</option>';
+        for (var y = 1990; y <= 2010; y++) {
+          var ys = "" + y;
+          yearOpts += '<option value="' + ys + '"' + (state.bYear === ys ? " selected" : "") + '>' + ys + '年</option>';
+        }
+
+        var monthOpts = '<option value="">月份</option>';
+        for (var mo = 1; mo <= 12; mo++) {
+          var ms = mo < 10 ? "0" + mo : "" + mo;
+          monthOpts += '<option value="' + ms + '"' + (state.bMonth === ms ? " selected" : "") + '>' + mo + '月</option>';
+        }
+
+        var maxDays = getDaysInMonth(state.bYear, state.bMonth);
+        var dayOpts = '<option value="">日期</option>';
+        for (var da = 1; da <= maxDays; da++) {
+          var ds = da < 10 ? "0" + da : "" + da;
+          dayOpts += '<option value="' + ds + '"' + (state.bDay === ds ? " selected" : "") + '>' + da + '日</option>';
+        }
 
         return '<div>' +
           '<div class="step-kicker">01 / 05</div>' +
           '<h2 class="step-title">' + (state.nickname.trim() ? escapeHtml(state.nickname.trim()) + "，生日是哪天？" : "怎么称呼你，生日是哪天？") + '</h2>' +
-          '<p class="step-subtitle">先留个称呼，再顺手选个日子。</p>' +
+          '<p class="step-subtitle">留个称呼，顺便看看你的月份对应哪种花。</p>' +
           '<div class="field-group"><label class="field-label" for="nickInput"><span>怎么称呼你</span></label>' +
           '<div class="field-shell"><input type="text" class="input-control" id="nickInput" placeholder="比如：老陈 / 阿泽" value="' + escapeAttr(state.nickname) + '" /></div></div>' +
           '<div class="field-group">' +
-          '<label class="field-label" for="bdayInput"><span>选择日期</span><span class="field-hint">可先点年份快捷定位</span></label>' +
+          '<label class="field-label"><span>选择生日日期</span><span class="field-hint">年 · 月 · 日分开选</span></label>' +
           '<div class="year-pills">' + quickYears + '</div>' +
-          '<div class="field-shell">' +
-          dateHintHtml +
-          '<input type="date" class="input-control" id="bdayInput" value="' + escapeAttr(state.birthday) + '" />' +
+          '<div class="ymd-grid">' +
+          '<div class="select-wrap"><select class="select-control' + (state.bYear ? "" : " is-empty") + '" id="bYearSelect">' + yearOpts + '</select><span class="select-arrow">▾</span></div>' +
+          '<div class="select-wrap"><select class="select-control' + (state.bMonth ? "" : " is-empty") + '" id="bMonthSelect">' + monthOpts + '</select><span class="select-arrow">▾</span></div>' +
+          '<div class="select-wrap"><select class="select-control' + (state.bDay ? "" : " is-empty") + '" id="bDaySelect">' + dayOpts + '</select><span class="select-arrow">▾</span></div>' +
           '</div></div>' +
           dateBlock +
-          '<div class="err-text" id="errStep1">请填写称呼并选择日期</div>' +
+          '<div class="err-text" id="errStep1">先填个称呼，并把年、月、日选完整</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">返回</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
           '</div>';
@@ -1894,13 +2284,19 @@
           return '<button type="button" class="tag-chip' + active + '" data-chip="' + escapeAttr(st) + '">' + escapeHtml(st) + '</button>';
         }).join("");
 
+        var reactionText = getFlowerStyleReaction(state.flowerPref);
+        var reactionBox = reactionText
+          ? '<div class="info-box"><div class="info-tag">古的备忘</div><div class="info-flower-desc" id="flowerReactionText" style="color:var(--ink-body);font-size:13px;">' + escapeHtml(reactionText) + '</div></div>'
+          : "";
+
         return '<div>' +
           '<div class="step-kicker">02 / 05</div>' +
-          '<h2 class="step-title">喜欢哪种感觉的花？</h2>' +
-          '<p class="step-subtitle">点一个风格或者自己写花名。</p>' +
+          '<h2 class="step-title">想要什么风格的花？</h2>' +
+          '<p class="step-subtitle">晚上去斗南花市时，我按你的偏好挑。</p>' +
           '<div class="chips-wrap">' + chips + '</div>' +
-          '<div class="field-shell"><input type="text" class="input-control" id="flowerInput" placeholder="写花名、颜色，或点上面标签" value="' + escapeAttr(state.flowerPref) + '" /></div>' +
-          '<div class="err-text" id="errStep2">选一个风格或填一下喜欢的花吧</div>' +
+          '<div class="field-shell"><input type="text" class="input-control" id="flowerInput" placeholder="或者自己写喜欢的花名 / 色系" value="' + escapeAttr(state.flowerPref) + '" /></div>' +
+          reactionBox +
+          '<div class="err-text" id="errStep2">选一个风格或者自己填个花名再走呀</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
           '</div>';
@@ -1909,45 +2305,74 @@
       function renderAddressStep() {
         var smartPanel = state.showSmartPaste
           ? '<div class="smart-paste-panel">' +
-            '<textarea class="textarea-control" id="smartPasteBox" placeholder="粘贴整段收件信息，例如：林同学 13800138000 广东省深圳市南山区……">' + escapeHtml(state.smartPasteRaw) + '</textarea>' +
+            '<textarea class="textarea-control" id="smartPasteBox" placeholder="把整段收件信息粘贴进来，例如：林同学 13800138000 广东省深圳市南山区……">' + escapeHtml(state.smartPasteRaw) + '</textarea>' +
             '<div class="smart-paste-actions"><button type="button" class="btn-mini-pill" id="btnRunSmartParse">自动拆分填入</button></div>' +
             '</div>'
           : "";
 
         return '<div>' +
           '<div class="step-kicker">03 / 05</div>' +
-          '<h2 class="step-title">花送到哪能找到你？</h2>' +
-          '<p class="step-subtitle">留个收件人、电话和地址，方便寄鲜花快递联系你。</p>' +
+          '<h2 class="step-title">花寄到哪里？</h2>' +
+          '<p class="step-subtitle">留个收件信息，花挑好寄出后我把单号发你。</p>' +
           '<div class="smart-paste-bar">' +
           '<button type="button" class="mini-link-btn" id="btnToggleSmartPaste">' + (state.showSmartPaste ? "收起智能识别" : "粘贴整段地址自动识别") + '</button>' +
           '</div>' +
           smartPanel +
           '<div class="two-cols">' +
           '<div><label class="field-label" for="recipNameInput"><span>收件人</span></label>' +
-          '<div class="field-shell"><input type="text" class="input-control" id="recipNameInput" placeholder="收件姓名" value="' + escapeAttr(state.recipientName) + '" /></div></div>' +
-          '<div><label class="field-label" for="phoneInput"><span>联系电话</span></label>' +
+          '<div class="field-shell"><input type="text" class="input-control" id="recipNameInput" placeholder="收件人姓名" value="' + escapeAttr(state.recipientName) + '" /></div></div>' +
+          '<div><label class="field-label" for="phoneInput"><span>手机号</span></label>' +
           '<div class="field-shell"><input type="tel" inputmode="numeric" maxlength="11" class="input-control" id="phoneInput" placeholder="11位手机号" value="' + escapeAttr(state.phone) + '" /></div></div>' +
           '</div>' +
-          '<div class="field-group"><label class="field-label" for="addrInput"><span>详细收花地址</span></label>' +
+          '<div class="field-group"><label class="field-label" for="addrInput"><span>收花地址</span></label>' +
           '<div class="field-shell"><textarea class="textarea-control" id="addrInput" placeholder="省市区 + 街道小区/学校 + 门牌或驿站">' + escapeHtml(state.address) + '</textarea></div></div>' +
-          '<div class="err-text" id="errStep3">请填写收件人、11位手机号和详细收花地址</div>' +
+          '<div class="err-text" id="errStep3">请把收件人、11位手机号和详细地址填写完整</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
           '</div>';
       }
 
-      function renderBackNoteStep() {
-        var ideaHtml = NOTE_IDEAS.map(function (txt) {
-          return '<button type="button" class="tag-chip" data-note-idea="' + escapeAttr(txt) + '">' + escapeHtml(txt) + '</button>';
+      function renderLinkQuizStep() {
+        var selectedOpt = LINK_RATING_OPTIONS.filter(function (o) { return o.code === state.linkRating; })[0];
+
+        var optionsHtml = LINK_RATING_OPTIONS.map(function (opt) {
+          var isSelected = state.linkRating === opt.code;
+          return '<button type="button" class="quiz-opt-btn' + (isSelected ? " active" : "") + '" data-rate-code="' + opt.code + '">' +
+            '<span class="quiz-opt-left">' +
+            '<span class="quiz-opt-letter">' + opt.code + '</span>' +
+            '<span class="quiz-opt-label">' + escapeHtml(opt.label) + '</span>' +
+            '</span>' +
+            '</button>';
         }).join("");
+
+        var eggBoxHtml = "";
+        if (selectedOpt) {
+          var shakeCls = state.shakeRoastOnce ? " shake-hit" : "";
+          var customInputHtml = "";
+          if (selectedOpt.code === "D") {
+            customInputHtml = '<div style="margin-top:12px;">' +
+              '<div class="field-shell" style="background:#FFFFFF;border:1px solid var(--line-strong);">' +
+              '<textarea class="textarea-control" style="background:#FFFFFF;min-height:76px;" id="customRateInput" placeholder="写几句你的评价，或者顺带留句想对古说的话…">' + escapeHtml(state.friendNote) + '</textarea>' +
+              '</div>' +
+              '<div class="sound-label" id="customRateLiveTip" style="margin-top:6px;">' + escapeHtml(getCustomRatingFeedback(state.friendNote)) + '</div>' +
+              '</div>';
+          }
+
+          eggBoxHtml = '<div class="roast-egg-card' + shakeCls + '">' +
+            '<div class="roast-badge">' + escapeHtml(selectedOpt.badge) + '</div>' +
+            '<div class="roast-main-text">' + escapeHtml(selectedOpt.reply) + '</div>' +
+            '<div class="roast-sub-text">' + escapeHtml(selectedOpt.sub) + '</div>' +
+            customInputHtml +
+            '</div>';
+        }
 
         return '<div>' +
           '<div class="step-kicker">04 / 05</div>' +
-          '<h2 class="step-title">有什么想留给古的话？</h2>' +
-          '<p class="step-subtitle">这句话会印在你的手记卡片背面，下一步翻面时同步显示。</p>' +
-          '<div class="chips-wrap">' + ideaHtml + '</div>' +
-          '<div class="field-shell"><textarea class="textarea-control" id="backNoteInput" placeholder="写点近况、想对在云南的古说的话，或者随便聊聊……">' + escapeHtml(state.friendNote) + '</textarea></div>' +
-          '<div class="err-text" id="errStep4">写一句想留的话再继续</div>' +
+          '<h2 class="step-title">这个链接做的怎么样？</h2>' +
+          '<p class="step-subtitle">地址收好了，顺便给这个小页面做个评价。</p>' +
+          '<div class="quiz-options">' + optionsHtml + '</div>' +
+          eggBoxHtml +
+          '<div class="err-text" id="errStep4">先选一个选项（A / B / C / D），选 D 的话记得写两句再继续</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">生成卡片</button></div>' +
           '</div>';
@@ -1957,30 +2382,37 @@
         var toName = state.nickname.trim() || "FRIEND";
         var flippedCls = state.flipped ? " is-flipped" : "";
         var orderLabel = state.currentOrderId || "GU · 15";
+        var ratingText = getRatingDisplaySummary() || "（未评价）";
+        var backCombinedText = "【对链接的评价】" + ratingText +
+          (state.friendNote.trim() && state.linkRating !== "D" ? "\n\n【补充留言】" + state.friendNote.trim() : "");
 
         return '<div>' +
           '<div class="step-kicker">05 / 05</div>' +
-          '<h2 class="step-title">收到，等我挑花寄出</h2>' +
-          '<p class="step-subtitle">点一下卡片翻面看你的背面留言，下方输入可实时同步。</p>' +
+          '<h2 class="step-title">你的花束手记已生成</h2>' +
+          '<p class="step-subtitle">点一下卡片可以翻面，查看你刚才的评价与留言。</p>' +
           '<div class="flip-scene">' +
           '<div class="flip-box' + flippedCls + '" id="flipBox">' +
           '<div class="card-face"><div>' +
           '<div class="note-header"><span>古的手记</span><span class="mono-mark">' + escapeHtml(orderLabel) + '</span></div>' +
           '<div class="note-to">TO · ' + escapeHtml(toName) + '</div>' +
           '<div class="note-meta-box">' +
-          '<div><strong>花材倾向：</strong>' + escapeHtml(state.flowerPref || "随缘挑花") + '</div>' +
+          '<div><strong>偏好花材：</strong>' + escapeHtml(state.flowerPref || "随缘挑花") + '</div>' +
           '<div><strong>收件信息：</strong>' + escapeHtml(state.recipientName) + ' · ' + escapeHtml(state.phone) + '</div>' +
           '<div><strong>收花地址：</strong>' + escapeHtml(state.address || "待补充") + '</div>' +
           '</div>' +
-          '<p class="note-paragraph">地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，有新消息我再告诉你。</p>' +
-          '</div><div class="flip-footer-hint">↻ 点卡片翻面看背面留言</div></div>' +
+          '<p class="note-paragraph">地址收到啦。等晚上去斗南挑好花寄出，单号会再发给你。</p>' +
+          '</div><div class="flip-footer-hint">↻ 点卡片翻面看你的评价与留言</div></div>' +
           '<div class="card-face card-face-back"><div>' +
-          '<div class="note-header"><span>' + escapeHtml(toName) + ' 的背面留言</span><span class="mono-mark">' + escapeHtml(orderLabel) + '</span></div>' +
-          '<p class="note-paragraph" id="syncedBackText" style="white-space: pre-wrap; word-break: break-word;">' + escapeHtml(state.friendNote.trim() || "（还没有写下留言）") + '</p>' +
+          '<div class="note-header"><span>' + escapeHtml(toName) + ' 的评价与留言</span><span class="mono-mark">' + escapeHtml(orderLabel) + '</span></div>' +
+          '<p class="note-paragraph" id="syncedBackText" style="white-space: pre-wrap; word-break: break-word;">' + escapeHtml(backCombinedText) + '</p>' +
           '</div><div class="flip-footer-hint">↻ 再点一下翻回正面</div></div>' +
           '</div></div>' +
-          '<div class="field-group"><label class="field-label" for="liveSyncBackInput"><span>背面留言实时同步</span></label>' +
-          '<div class="field-shell"><textarea class="textarea-control" id="liveSyncBackInput" rows="3" placeholder="修改这里，卡片背面会实时更新">' + escapeHtml(state.friendNote) + '</textarea></div></div>' +
+          '<div class="sync-status-line">' +
+          '<span id="step5CloudStatus">⏳ 正在同步…</span>' +
+          '<button type="button" class="mini-link-btn" id="btnCopyReceipt">复制回执发给古</button>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label" for="liveSyncBackInput"><span>补充 / 修改背面留言（实时同步）</span></label>' +
+          '<div class="field-shell"><textarea class="textarea-control" id="liveSyncBackInput" rows="2" placeholder="还有什么想顺带跟在云南的古说的，写这里会实时印到背面…">' + escapeHtml(state.friendNote) + '</textarea></div></div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnRestart">再填一份</button></div>' +
           '</div>';
@@ -1998,12 +2430,32 @@
           else pendingCount += 1;
         });
 
+        var cfg = getCloudConfig();
+        var hasCloud = Boolean(cfg.binId && cfg.apiKey);
+
+        var bannerHtml = "";
+        if (!hasCloud) {
+          bannerHtml = '<div class="cloud-banner is-warn">' +
+            '<strong>⚠️ 当前尚未绑定云端数据库（仅能看到本机记录）</strong><br/>' +
+            '按照下方 3 步绑定免费 JSONBin 并导出替换 <code>index.html</code> 后，所有朋友在各自手机填写的地址都会自动汇总到这里。' +
+            '</div>';
+        } else if (!cfg.isEmbedded) {
+          bannerHtml = '<div class="cloud-banner is-warn">' +
+            '<strong>⚡ 云端参数已填好，还差最后一步生效给朋友：</strong><br/>' +
+            '当前参数只保存在你这台手机里。请点下方<strong>「导出已绑定云端的 index.html」</strong>，去 GitHub 覆盖替换原文件，之后发链接给朋友他们填完你就能收到了！' +
+            '</div>';
+        } else {
+          bannerHtml = '<div class="cloud-banner is-ok">' +
+            '<strong>✅ 云端跨设备接收已生效</strong>（Bin: <code>' + escapeHtml(cfg.binId.slice(0, 8)) + '…</code>）· 朋友在任何手机填写都会自动同步至此。' +
+            '</div>';
+        }
+
         var q = state.adminSearch.trim().toLowerCase();
         var filtered = allList.filter(function (item) {
           if (state.adminFilter === "pending" && item.status === "shipped") return false;
           if (state.adminFilter === "shipped" && item.status !== "shipped") return false;
           if (!q) return true;
-          var hay = [item.id, item.nickname, item.recipientName, item.phone, item.address, item.flowerPref, item.friendNote].join(" ").toLowerCase();
+          var hay = [item.id, item.nickname, item.recipientName, item.phone, item.address, item.flowerPref, item.linkRating, item.friendNote].join(" ").toLowerCase();
           return hay.indexOf(q) !== -1;
         });
 
@@ -2029,6 +2481,7 @@
               '<div><strong>花材偏好：</strong>' + escapeHtml(item.flowerPref) + '</div>' +
               '<div><strong>收件信息：</strong>' + escapeHtml(item.recipientName) + ' · ' + escapeHtml(item.phone) + '</div>' +
               '<div><strong>收花地址：</strong>' + escapeHtml(item.address) + '</div>' +
+              (item.linkRating ? '<div><strong>链接评价：</strong>' + escapeHtml(item.linkRating) + '</div>' : '') +
               '</div>' +
               (item.friendNote ? '<div class="order-note-quote">💬 留言：' + escapeHtml(item.friendNote) + '</div>' : '') +
               '<div class="ship-row">' +
@@ -2043,16 +2496,26 @@
           }).join("") + '</div>';
         }
 
-        var cfg = getCloudConfig();
         var cloudHtml = state.showCloudPanel
           ? '<div class="cloud-box">' +
-            '<div style="font-weight:600;color:var(--ink-primary);margin-bottom:4px;">跨设备同步（可选 · JSONBin）</div>' +
-            '<div style="margin-bottom:8px;line-height:1.55;">纯静态网页默认保存在当前设备浏览器里。如果想让微信里其他手机填写的记录也自动汇总到这里，可填免费 JSONBin 的 Bin ID 和 Master Key（不填也能正常本地使用）。</div>' +
-            '<div class="field-group" style="margin-bottom:8px;"><input type="text" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudBinInput" placeholder="JSONBin Bin ID" value="' + escapeAttr(cfg.binId || "") + '" /></div>' +
-            '<div class="field-group" style="margin-bottom:8px;"><input type="password" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudKeyInput" placeholder="JSONBin X-Master-Key" value="' + escapeAttr(cfg.apiKey || "") + '" /></div>' +
-            '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn-xs" id="btnCloudSyncNow">立即拉取同步</button>' +
-            '<button type="button" class="btn-xs-dark" id="btnSaveCloudCfg">保存配置</button>' +
+            '<div style="font-weight:700;color:var(--ink-primary);margin-bottom:4px;">云端收单配置（JSONBin 免费版 · 2分钟搞定）</div>' +
+            '<ol class="cloud-steps">' +
+            '<li>打开 <strong>jsonbin.io</strong>，直接用你的 <strong>GitHub 账号</strong>一键登录；</li>' +
+            '<li>点左侧 <strong>API Keys</strong>，复制 <code>X-Master-Key</code> 粘贴到下方第一个框，点「一键自动建库」；</li>' +
+            '<li>建库成功后，点「导出已绑定云端的 index.html」，把下载的新文件覆盖上传到 GitHub 即可！</li>' +
+            '</ol>' +
+            '<div class="field-group" style="margin-bottom:8px;">' +
+            '<label class="field-label" style="margin-bottom:4px;"><span>1. JSONBin X-Master-Key</span></label>' +
+            '<input type="text" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudKeyInput" placeholder="粘贴 $2a$10$... 开头的 Master Key" value="' + escapeAttr(cfg.apiKey || "") + '" />' +
+            '</div>' +
+            '<div class="field-group" style="margin-bottom:10px;">' +
+            '<label class="field-label" style="margin-bottom:4px;"><span>2. Bin ID（可点下方按钮自动生成，也可手动粘贴）</span></label>' +
+            '<input type="text" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudBinInput" placeholder="自动生成或手动填入 Bin ID" value="' + escapeAttr(cfg.binId || "") + '" />' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
+            '<button type="button" class="btn-xs" id="btnAutoCreateBin">一键自动建库</button>' +
+            '<button type="button" class="btn-xs" id="btnSaveCloudCfg">保存参数</button>' +
+            '<button type="button" class="btn-xs-dark" id="btnDownloadBoundHtml">导出已绑定云端的 index.html</button>' +
             '</div>' +
             '</div>'
           : "";
@@ -2060,8 +2523,12 @@
         return '<div>' +
           '<div class="admin-header-bar">' +
           '<h2 class="admin-title">后台管理 · 收花登记</h2>' +
+          '<div style="display:flex;gap:6px;">' +
+          (hasCloud ? '<button type="button" class="btn-xs" id="btnRefreshCloud">刷新同步</button>' : '') +
           '<button type="button" class="btn-xs" id="btnExitAdmin">返回填表页</button>' +
           '</div>' +
+          '</div>' +
+          bannerHtml +
           '<div class="admin-stats">' +
           '<div class="stat-card"><div class="stat-num">' + allList.length + '</div><div class="stat-label">总登记</div></div>' +
           '<div class="stat-card"><div class="stat-num">' + pendingCount + '</div><div class="stat-label">待挑花</div></div>' +
@@ -2074,7 +2541,7 @@
           '<button type="button" class="filter-pill' + (state.adminFilter === "pending" ? " active" : "") + '" data-admin-filter="pending">待挑花</button>' +
           '<button type="button" class="filter-pill' + (state.adminFilter === "shipped" ? " active" : "") + '" data-admin-filter="shipped">已寄出</button>' +
           '</div>' +
-          '<button type="button" class="mini-link-btn" id="btnToggleCloudPanel">' + (state.showCloudPanel ? "收起云同步" : "跨设备同步设置") + '</button>' +
+          '<button type="button" class="mini-link-btn" id="btnToggleCloudPanel">' + (state.showCloudPanel ? "收起云端设置" : "展开云端设置") + '</button>' +
           '</div>' +
           '<div class="field-shell"><input type="text" class="input-control" style="padding:10px 13px;font-size:13.5px;" id="adminSearchInput" placeholder="搜索称呼 / 收件人 / 手机号 / 地址…" value="' + escapeAttr(state.adminSearch) + '" /></div>' +
           '</div>' +
@@ -2106,12 +2573,13 @@
         else if (state.step === 1) html = renderBirthdayStep();
         else if (state.step === 2) html = renderFlowerStep();
         else if (state.step === 3) html = renderAddressStep();
-        else if (state.step === 4) html = renderBackNoteStep();
+        else if (state.step === 4) html = renderLinkQuizStep();
         else html = renderFinalCardStep();
 
         container.innerHTML = html;
         bindEvents();
         syncSoundUI();
+        if (state.step === 5) updateCloudIndicatorUI();
       }
 
       function bindAdminEvents() {
@@ -2120,6 +2588,17 @@
           btnExitAdmin.addEventListener("click", function () {
             state.mode = "form";
             render();
+          });
+        }
+
+        var btnRefreshCloud = document.getElementById("btnRefreshCloud");
+        if (btnRefreshCloud) {
+          btnRefreshCloud.addEventListener("click", function () {
+            showToast("正在拉取最新记录…");
+            pullFromCloud(function (ok) {
+              render();
+              showToast(ok ? "已同步到最新记录" : "同步失败，请检查网络或密钥");
+            });
           });
         }
 
@@ -2164,11 +2643,12 @@
               if (list[i].id === id) {
                 list[i].trackingNo = val;
                 list[i].status = val ? "shipped" : "pending";
+                list[i].updatedAtTs = Date.now();
                 break;
               }
             }
             saveSubmissions(list);
-            syncToCloudIfConfigured(list);
+            pushRecordsSafeToCloud(list, function () {});
             render();
             showToast(val ? "已保存单号并标记为已寄出" : "已清空单号，恢复为待挑花");
           });
@@ -2180,7 +2660,7 @@
             if (!window.confirm("确定删除 " + id + " 这条记录吗？")) return;
             var list = getSubmissions().filter(function (x) { return x.id !== id; });
             saveSubmissions(list);
-            syncToCloudIfConfigured(list);
+            pushRecordsSafeToCloud(list, function () {});
             render();
             showToast("已删除该记录");
           });
@@ -2194,7 +2674,7 @@
               showToast("当前没有可导出的记录");
               return;
             }
-            var headers = ["编号", "提交时间", "状态", "朋友称呼", "生日", "花材偏好", "收件人", "手机号", "收花地址", "背面留言", "快递单号"];
+            var headers = ["编号", "提交时间", "状态", "朋友称呼", "生日", "花材偏好", "收件人", "手机号", "收花地址", "链接评价", "背面留言", "快递单号"];
             var escCsv = function (v) {
               return '"' + String(v || "").replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
             };
@@ -2210,6 +2690,7 @@
                 it.recipientName,
                 it.phone,
                 it.address,
+                it.linkRating || "",
                 it.friendNote,
                 it.trackingNo || ""
               ].map(escCsv).join(","));
@@ -2248,29 +2729,60 @@
           });
         }
 
+        var btnAutoCreateBin = document.getElementById("btnAutoCreateBin");
+        if (btnAutoCreateBin) {
+          btnAutoCreateBin.addEventListener("click", function () {
+            var keyEl = document.getElementById("cloudKeyInput");
+            var mk = keyEl ? keyEl.value.trim() : "";
+            if (!mk) {
+              showToast("请先粘贴 JSONBin 的 X-Master-Key");
+              return;
+            }
+            showToast("正在自动创建云端数据库…");
+            autoCreateJsonBin(mk, function (ok, newBinId) {
+              if (ok) {
+                render();
+                showToast("建库成功！Bin ID: " + newBinId);
+              } else {
+                showToast("建库失败，请检查 Master Key 是否正确");
+              }
+            });
+          });
+        }
+
         var btnSaveCloudCfg = document.getElementById("btnSaveCloudCfg");
         if (btnSaveCloudCfg) {
           btnSaveCloudCfg.addEventListener("click", function () {
             var binEl = document.getElementById("cloudBinInput");
             var keyEl = document.getElementById("cloudKeyInput");
-            saveCloudConfig({
-              binId: binEl ? binEl.value.trim() : "",
-              apiKey: keyEl ? keyEl.value.trim() : ""
+            var b = binEl ? binEl.value.trim() : "";
+            var k = keyEl ? keyEl.value.trim() : "";
+            if (!b || !k) {
+              showToast("请填完整 Master Key 和 Bin ID");
+              return;
+            }
+            saveCloudConfig({ binId: b, apiKey: k });
+            pullFromCloud(function () {
+              render();
+              showToast("参数已保存，请点「导出已绑定云端的 index.html」");
             });
-            showToast("云同步配置已保存");
           });
         }
 
-        var btnCloudSyncNow = document.getElementById("btnCloudSyncNow");
-        if (btnCloudSyncNow) {
-          btnCloudSyncNow.addEventListener("click", function () {
-            pullFromCloudIfConfigured(function (ok) {
-              render();
-              showToast(ok ? "云端记录已同步合并" : "未获取到云端数据，请检查配置");
-            });
+        var btnDownloadBoundHtml = document.getElementById("btnDownloadBoundHtml");
+        if (btnDownloadBoundHtml) {
+          btnDownloadBoundHtml.addEventListener("click", function () {
+            var binEl = document.getElementById("cloudBinInput");
+            var keyEl = document.getElementById("cloudKeyInput");
+            if (binEl && keyEl && binEl.value.trim() && keyEl.value.trim()) {
+              saveCloudConfig({ binId: binEl.value.trim(), apiKey: keyEl.value.trim() });
+            }
+            downloadBoundHtmlFile();
           });
         }
       }
+
+      var noteSyncTimer = null;
 
       function bindEvents() {
         var btnStart = document.getElementById("btnStart");
@@ -2306,24 +2818,39 @@
         document.querySelectorAll("[data-quick-year]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             unlockMobileAudio();
-            var yr = btn.getAttribute("data-quick-year");
-            var rest = state.birthday && state.birthday.length === 10
-              ? state.birthday.slice(4)
-              : "-06-15";
+            state.bYear = btn.getAttribute("data-quick-year") || "";
             hideError("errStep1");
-            handleBirthdaySelected(yr + rest);
-            var bEl = document.getElementById("bdayInput");
-            if (bEl) bEl.focus();
+            handleBirthdayChanged();
           });
         });
 
-        var bdayInput = document.getElementById("bdayInput");
-        if (bdayInput) {
-          bdayInput.addEventListener("touchstart", unlockMobileAudio, { passive: true });
-          bdayInput.addEventListener("click", unlockMobileAudio);
-          bdayInput.addEventListener("change", function (e) {
+        var bYearSelect = document.getElementById("bYearSelect");
+        if (bYearSelect) {
+          bYearSelect.addEventListener("change", function (e) {
+            unlockMobileAudio();
+            state.bYear = e.target.value;
             hideError("errStep1");
-            handleBirthdaySelected(e.target.value);
+            handleBirthdayChanged();
+          });
+        }
+
+        var bMonthSelect = document.getElementById("bMonthSelect");
+        if (bMonthSelect) {
+          bMonthSelect.addEventListener("change", function (e) {
+            unlockMobileAudio();
+            state.bMonth = e.target.value;
+            hideError("errStep1");
+            handleBirthdayChanged();
+          });
+        }
+
+        var bDaySelect = document.getElementById("bDaySelect");
+        if (bDaySelect) {
+          bDaySelect.addEventListener("change", function (e) {
+            unlockMobileAudio();
+            state.bDay = e.target.value;
+            hideError("errStep1");
+            handleBirthdayChanged();
           });
         }
 
@@ -2360,6 +2887,17 @@
             state.flowerPref = e.target.value;
             hideError("errStep2");
             saveDraft();
+            var reactEl = document.getElementById("flowerReactionText");
+            if (reactEl) {
+              reactEl.textContent = getFlowerStyleReaction(state.flowerPref);
+            } else if (state.flowerPref.trim().length === 1) {
+              render();
+              var reIn = document.getElementById("flowerInput");
+              if (reIn) {
+                reIn.focus();
+                reIn.setSelectionRange(reIn.value.length, reIn.value.length);
+              }
+            }
           });
         }
 
@@ -2393,7 +2931,7 @@
             hideError("errStep3");
             saveDraft();
             render();
-            showToast("已自动拆分填入，请核对一下");
+            showToast("已自动拆分填入，核对一下就行");
           });
         }
 
@@ -2425,21 +2963,32 @@
           });
         }
 
-        document.querySelectorAll("[data-note-idea]").forEach(function (btn) {
+        document.querySelectorAll("[data-rate-code]").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            state.friendNote = btn.getAttribute("data-note-idea") || "";
+            var code = btn.getAttribute("data-rate-code") || "";
+            state.linkRating = code;
+            state.shakeRoastOnce = (code === "A" || code === "B");
             hideError("errStep4");
             saveDraft();
             render();
+            state.shakeRoastOnce = false;
+            if (code === "D") {
+              var cInput = document.getElementById("customRateInput");
+              if (cInput) cInput.focus();
+            }
           });
         });
 
-        var backNoteInput = document.getElementById("backNoteInput");
-        if (backNoteInput) {
-          backNoteInput.addEventListener("input", function (e) {
+        var customRateInput = document.getElementById("customRateInput");
+        if (customRateInput) {
+          customRateInput.addEventListener("input", function (e) {
             state.friendNote = e.target.value;
             hideError("errStep4");
             saveDraft();
+            var tipEl = document.getElementById("customRateLiveTip");
+            if (tipEl) {
+              tipEl.textContent = getCustomRatingFeedback(state.friendNote);
+            }
           });
         }
 
@@ -2448,7 +2997,7 @@
           btnNext.addEventListener("click", function () {
             if (state.step === 1) {
               var err1 = document.getElementById("errStep1");
-              if (!state.nickname.trim() || !state.birthday) {
+              if (!state.nickname.trim() || !getFullBirthday()) {
                 if (err1) err1.style.display = "block";
                 return;
               }
@@ -2479,15 +3028,15 @@
               render();
             } else if (state.step === 4) {
               var err4 = document.getElementById("errStep4");
-              if (!state.friendNote.trim()) {
+              if (!state.linkRating || (state.linkRating === "D" && !state.friendNote.trim())) {
                 if (err4) err4.style.display = "block";
                 return;
               }
-              persistCurrentSubmission();
               state.flipped = false;
               state.step = 5;
               saveDraft();
               render();
+              persistCurrentSubmission();
             }
           });
         }
@@ -2500,15 +3049,36 @@
           });
         }
 
+        var btnCopyReceipt = document.getElementById("btnCopyReceipt");
+        if (btnCopyReceipt) {
+          btnCopyReceipt.addEventListener("click", function () {
+            var summary = [
+              "💐 GU·15 收花回执（" + (state.currentOrderId || "待编号") + "）",
+              "朋友：" + state.nickname.trim() + "（生日 " + getFullBirthday() + "）",
+              "花材：" + state.flowerPref.trim(),
+              "收件：" + state.recipientName.trim() + " " + state.phone.trim() + " " + state.address.trim(),
+              "评价：" + getRatingDisplaySummary(),
+              state.friendNote.trim() && state.linkRating !== "D" ? "留言：" + state.friendNote.trim() : ""
+            ].filter(Boolean).join("\n");
+            copyToClipboard(summary, "已复制收花回执，可直接发微信给古");
+          });
+        }
+
         var liveSyncBackInput = document.getElementById("liveSyncBackInput");
         if (liveSyncBackInput) {
           liveSyncBackInput.addEventListener("input", function (e) {
             state.friendNote = e.target.value;
-            persistCurrentSubmission();
+            saveDraft();
             var targetText = document.getElementById("syncedBackText");
             if (targetText) {
-              targetText.textContent = state.friendNote.trim() || "（还没有写下留言）";
+              var ratingText = getRatingDisplaySummary() || "（未评价）";
+              targetText.textContent = "【对链接的评价】" + ratingText +
+                (state.friendNote.trim() && state.linkRating !== "D" ? "\n\n【补充留言】" + state.friendNote.trim() : "");
             }
+            clearTimeout(noteSyncTimer);
+            noteSyncTimer = setTimeout(function () {
+              persistCurrentSubmission();
+            }, 1000);
           });
         }
 
@@ -2520,11 +3090,14 @@
             state.step = 0;
             state.currentOrderId = "";
             state.nickname = "";
-            state.birthday = "";
+            state.bYear = "";
+            state.bMonth = "";
+            state.bDay = "";
             state.flowerPref = "";
             state.recipientName = "";
             state.phone = "";
             state.address = "";
+            state.linkRating = "";
             state.friendNote = "";
             state.showSmartPaste = false;
             state.smartPasteRaw = "";
