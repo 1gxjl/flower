@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GU · 15 — 从云南寄来的一束花</title>
+  <title>GU · 15 彩蛋音感增强版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,11 +64,13 @@
     }
 
     .main-card {
+      position: relative;
       background: var(--bg-card);
       border-radius: var(--radius-card);
       border: 1px solid var(--line);
       padding: 22px 22px 28px;
       box-shadow: var(--shadow-card);
+      overflow: hidden;
       transition: transform 0.35s var(--ease-tactile);
     }
 
@@ -79,13 +81,13 @@
     }
 
     .main-card.pulse-hit {
-      animation: cardHit 0.5s var(--ease-tactile);
+      animation: cardHit 0.55s var(--ease-tactile);
     }
 
     @keyframes cardHit {
       0% { transform: scale(1); }
       35% { transform: scale(0.988); }
-      70% { transform: scale(1.01); }
+      70% { transform: scale(1.012); }
       100% { transform: scale(1); }
     }
 
@@ -181,7 +183,7 @@
 
     .progress-bars {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 5px;
     }
 
@@ -278,12 +280,6 @@
       margin-bottom: 4px;
     }
 
-    .info-flower-meaning {
-      font-size: 13px;
-      color: var(--ink-body);
-      margin-bottom: 6px;
-    }
-
     .info-flower-desc {
       font-size: 12.5px;
       color: var(--ink-muted);
@@ -291,26 +287,49 @@
     }
 
     .easter-stage {
+      position: relative;
       margin-top: 14px;
       background: var(--bg-paper);
       border: 1.5px solid var(--line-strong);
       border-radius: var(--radius-inner);
       padding: 16px;
-      animation: easterIn 0.42s var(--ease-tactile);
+      overflow: hidden;
+      animation: easterIn 0.45s var(--ease-tactile);
     }
 
     @keyframes easterIn {
-      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    .ring-wave {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
+      border-radius: 50%;
+      border: 2px solid rgba(27, 27, 29, 0.32);
+      pointer-events: none;
+      animation: ringExpand 0.9s var(--ease-tactile) forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { opacity: 0.85; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(6.8); }
+    }
+
     .easter-top {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .easter-badge {
@@ -323,13 +342,9 @@
       border-radius: var(--radius-pill);
     }
 
-    .easter-flower-line {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
     .art-canvas {
+      position: relative;
+      z-index: 1;
       background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -347,14 +362,33 @@
       border-color: var(--line-strong);
     }
 
-    .art-canvas.pop {
-      animation: artPop 0.36s var(--ease-tactile);
+    .art-canvas.pluck {
+      animation: artPluck 0.36s var(--ease-tactile);
     }
 
-    @keyframes artPop {
+    @keyframes artPluck {
       0% { transform: scale(1); }
-      40% { transform: scale(1.04) translateY(-2px); }
+      38% { transform: scale(1.045) translateY(-2px); }
       100% { transform: scale(1) translateY(0); }
+    }
+
+    .dachshund-tail {
+      transform-origin: 42px 48px;
+      animation: tailGentle 1.3s ease-in-out infinite alternate;
+    }
+
+    .art-canvas.pluck .dachshund-tail {
+      animation: tailBrisk 0.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes tailGentle {
+      0% { transform: rotate(-7deg); }
+      100% { transform: rotate(9deg); }
+    }
+
+    @keyframes tailBrisk {
+      0% { transform: rotate(-22deg); }
+      100% { transform: rotate(24deg); }
     }
 
     .art-caption {
@@ -364,24 +398,14 @@
       text-align: center;
     }
 
-    .easter-quote {
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #FFFFFF;
-      border-radius: 12px;
-      border-left: 3px solid var(--ink-primary);
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-primary);
-      line-height: 1.7;
-    }
-
     .sound-controls {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .btn-pill-dark {
@@ -398,49 +422,44 @@
       gap: 5px;
     }
 
-    .btn-pill-light {
-      background: var(--bg-soft);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-pill);
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
+    .beat-bars {
       display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      padding: 0 4px;
+    }
+
+    .beat-bars span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ink-primary);
+      opacity: 0.3;
+      transition: height 0.18s ease, opacity 0.18s ease;
+    }
+
+    .beat-bars.active span {
+      opacity: 1;
+      animation: beatPulse 0.72s ease-in-out infinite;
+    }
+
+    .beat-bars.active span:nth-child(2) { animation-delay: 0.14s; }
+    .beat-bars.active span:nth-child(3) { animation-delay: 0.28s; }
+    .beat-bars.active span:nth-child(4) { animation-delay: 0.42s; }
+
+    @keyframes beatPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
     }
 
     .sound-label {
+      position: relative;
+      z-index: 1;
       font-size: 11.5px;
       color: var(--ink-muted);
       margin-top: 6px;
-    }
-
-    .choice-card {
-      width: 100%;
-      text-align: left;
-      background: var(--bg-soft);
-      border: 1.5px solid transparent;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 9px;
-      cursor: pointer;
-      transition: all 0.2s var(--ease-tactile);
-      display: block;
-    }
-
-    .choice-card.selected {
-      background: #FFFFFF;
-      border-color: var(--ink-primary);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    }
-
-    .choice-card-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink-primary);
     }
 
     .tag-chip {
@@ -483,7 +502,7 @@
       border: 1.5px solid var(--line-strong);
       border-radius: 20px;
       padding: 18px 18px 16px;
-      min-height: 290px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -529,19 +548,6 @@
       color: var(--ink-body);
       line-height: 1.78;
       margin-bottom: 10px;
-    }
-
-    .note-sub-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .note-divider {
-      height: 1px;
-      background: var(--line);
-      margin: 10px 0;
     }
 
     .flip-footer-hint {
@@ -596,19 +602,6 @@
       cursor: pointer;
     }
 
-    .btn-link-subtle {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: transparent;
-      border: none;
-      color: var(--ink-muted);
-      font-size: 13px;
-      padding: 8px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
     .err-text {
       display: none;
       margin-top: 10px;
@@ -659,13 +652,13 @@
 
         <button type="button" class="music-chip" id="topMusicChip">
           <span class="eq-mini"><i></i><i></i><i></i></span>
-          <span id="topMusicLabel">旋律播放中</span>
+          <span id="topMusicLabel">彩蛋旋律 · 播放中</span>
         </button>
       </div>
 
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-meta">
-          <span id="progressStepText">01 / 06</span>
+          <span id="progressStepText">01 / 05</span>
           <span id="progressToText">TO · FRIEND</span>
         </div>
         <div class="progress-bars">
@@ -674,7 +667,6 @@
           <div class="progress-seg" id="seg-3"></div>
           <div class="progress-seg" id="seg-4"></div>
           <div class="progress-seg" id="seg-5"></div>
-          <div class="progress-seg" id="seg-6"></div>
         </div>
       </div>
 
@@ -682,134 +674,28 @@
     </div>
   </div>
 
-  <audio id="bgAudioPlayer" loop preload="none"></audio>
-  <input type="file" id="localSongPicker" accept="audio/*" style="display: none;" />
   <div class="toast-banner" id="toastBanner"></div>
 
   <script>
     (function () {
       "use strict";
 
+      var EGG_DATE = "2004-03-28";
+
       var MONTH_FLOWERS = {
-        1:  { name: "冬梅 · Prunus mume", meaning: "凌寒自绽，清气满枝", desc: "寒风里开出的第一枝清香，安静却很有风骨。" },
-        2:  { name: "水仙 · Narcissus", meaning: "澄澈自持，温柔微光", desc: "素净叶片托起清亮花蕊，像清晨落进水面的光。" },
-        3:  { name: "洋牡丹 · Ranunculus", meaning: "层层舒展，自在春风", desc: "花瓣一重又一重，在春天里慢慢打开自己。" },
-        4:  { name: "雏菊 · Bellis", meaning: "坦率轻快，不费力气", desc: "干净小花朵迎着风，像没有负担的笑声。" },
-        5:  { name: "铃兰 · Convallaria", meaning: "悄然欢喜，归于纯粹", desc: "垂着小小风铃般的白花，安静又带着清甜。" },
-        6:  { name: "栀子 · Gardenia", meaning: "素白如初，夏日清风", desc: "绿叶间一朵洁白，傍晚时分香气格外清晰。" },
-        7:  { name: "绣球 · Hydrangea", meaning: "丰盈包容，温柔团簇", desc: "一簇簇聚在一起，像稳稳接住情绪的拥抱。" },
-        8:  { name: "向日葵 · Helianthus", meaning: "向光而行，坦荡明亮", desc: "花盘朝着亮处，把热意写得很直接。" },
-        9:  { name: "洋桔梗 · Eustoma", meaning: "柔和质感，不变诚意", desc: "花边细腻温润，适合放进安静的日常里。" },
-        10: { name: "大丽花 · Dahlia", meaning: "丰盛笃定，从容秋风", desc: "层次饱满而沉稳，走过的每一步都算数。" },
-        11: { name: "郁金香 · Tulipa", meaning: "克制浪漫，初冬暖意", desc: "线条利落柔和，在微凉天气里添一点色彩。" },
-        12: { name: "银莲花 · Anemone", meaning: "静候春归，冬夜守望", desc: "在冷冽时节里保留一份安静的期待与温度。" }
+        1:  { name: "冬梅", desc: "寒风里安静绽放的一枝清香。" },
+        2:  { name: "水仙", desc: "素净叶片托起清亮花蕊，温柔克制。" },
+        3:  { name: "洋牡丹", desc: "层层舒展，在春风里慢慢打开自己。" },
+        4:  { name: "雏菊", desc: "坦率轻快，像没有负担的笑声。" },
+        5:  { name: "铃兰", desc: "垂着小小风铃般的白花，安静清甜。" },
+        6:  { name: "栀子", desc: "绿叶间一朵洁白，傍晚香气清晰。" },
+        7:  { name: "绣球", desc: "丰盈团簇，像稳稳接住情绪的拥抱。" },
+        8:  { name: "向日葵", desc: "向光而行，坦荡明亮。" },
+        9:  { name: "洋桔梗", desc: "柔和质感，不变的诚意与从容。" },
+        10: { name: "大丽花", desc: "层次饱满沉稳，走过的每一步都算数。" },
+        11: { name: "郁金香", desc: "线条利落柔和，微凉天气里的暖意。" },
+        12: { name: "银莲花", desc: "静候春归，冬夜里的安静守望。" }
       };
-
-      var DEDICATED_DATES = {
-        "2003-10-03": {
-          badge: "10.03 · 金喇叭",
-          quote: "祝福你在尘世中幸福修行",
-          flowerName: "金秋大丽花",
-          flowerMeaning: "在喧闹尘世里修得一份舒展与欢喜",
-          artType: "trumpet",
-          caption: "点一下金喇叭，吹响欢快旋律",
-          soundStyle: "cheerful",
-          soundTitle: "欢快旋律",
-          audioUrl: ""
-        },
-        "2004-10-03": {
-          badge: "10.03 · 金喇叭",
-          quote: "祝福你在尘世中幸福修行",
-          flowerName: "金秋大丽花",
-          flowerMeaning: "在喧闹尘世里修得一份舒展与欢喜",
-          artType: "trumpet",
-          caption: "点一下金喇叭，吹响欢快旋律",
-          soundStyle: "cheerful",
-          soundTitle: "欢快旋律",
-          audioUrl: ""
-        },
-        "2003-12-21": {
-          badge: "12.21 · 时刻",
-          quote: "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
-          flowerName: "冬夜银莲花",
-          flowerMeaning: "冷场与高压下依然敢拔起出手",
-          artType: "lillard",
-          caption: "点一下利拉德名场面简笔画，触发高燃脉冲",
-          soundStyle: "hype",
-          soundTitle: "高燃脉冲",
-          audioUrl: ""
-        },
-        "2004-03-28": {
-          badge: "03.28 · 腊肠犬",
-          quote: "对不起",
-          flowerName: "春夜洋牡丹",
-          flowerMeaning: "把未尽的歉意轻放在风里",
-          artType: "dachshund",
-          caption: "点一下腊肠犬，弹奏音符",
-          soundStyle: "dachshund",
-          soundTitle: "腊肠犬互动旋律",
-          audioUrl: ""
-        },
-        "2004-08-29": {
-          badge: "08.29 · 消防员",
-          quote: "兄弟，别开那么快",
-          flowerName: "夏日向日葵",
-          flowerMeaning: "稳住车速，平安比什么都重要",
-          artType: "firefighter",
-          caption: "点一下消防员简笔画，触发警笛节拍",
-          soundStyle: "siren",
-          soundTitle: "消防警笛节拍",
-          audioUrl: ""
-        },
-        "2001-12-14": {
-          badge: "12.14 · 水牛吃草",
-          quote: "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
-          flowerName: "冬野水仙",
-          flowerMeaning: "有些时光回不去，还好我们可以怀念",
-          artType: "buffalo",
-          caption: "点一下水牛吃草简笔画，听草地清音",
-          soundStyle: "meadow",
-          soundTitle: "草地清音",
-          audioUrl: ""
-        },
-        "2003-08-22": {
-          badge: "08.22 · 黄毛小狗熊",
-          quote: "狗熊，我们啥时候能再聚呀？",
-          flowerName: "盛夏向日葵",
-          flowerMeaning: "期待下一次相聚，把没聊完的话说完",
-          artType: "bear",
-          caption: "点一下黄毛小狗熊，敲响小铃铛",
-          soundStyle: "bearbell",
-          soundTitle: "小狗熊铃铛旋律",
-          audioUrl: ""
-        },
-        "2003-12-28": {
-          badge: "12.28 · F1 赛车",
-          quote: "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
-          flowerName: "冬日郁金香",
-          flowerMeaning: "穿过弯道与颠簸，好事终会落到头上",
-          artType: "f1",
-          caption: "点一下 F1 赛车，听引擎推进声",
-          soundStyle: "f1engine",
-          soundTitle: "F1 引擎推进声",
-          audioUrl: ""
-        }
-      };
-
-      var RANDOM_ENTRIES = [
-        {
-          quote: "静中真味至淡至冷",
-          supplement: "喧嚣退去后留下的清凉往往最耐品，不用急着把每一刻都填满，安静下来时心里反而更清楚。"
-        },
-        {
-          quote: "你拥有炼金术般的蜕变，点石成金的奇迹",
-          supplement: "那些看似普通的经历与打磨，只要肯沉下心去转化，总会在某个节点变成照亮前路的底气。"
-        },
-        {
-          quote: "As we make our nirvana, sacred, so pure.",
-          supplement: "在纷杂世界里守住一块干净的精神自留地，哪怕只有片刻澄明，也足够让人重新出发。"
-        }
-      ];
 
       var FLOWER_STYLES = [
         "白绿清冷 · 洋甘菊 / 雪柳",
@@ -820,35 +706,21 @@
         "盲盒模式 · 交给古去挑"
       ];
 
-      var RATING_CHOICES = [
-        { key: "A", label: "拉完了" },
-        { key: "B", label: "一般" },
-        { key: "C", label: "很好" },
-        { key: "D", label: "自己答" }
-      ];
-
       var state = {
         step: 0,
         nickname: "",
         birthday: "",
         flowerPref: "",
-        phone: "",
         address: "",
-        ratingKey: "",
-        customRating: "",
-        randomIdx: 0,
-        userFinalLine: "希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
+        backNote: "地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号「GU-1528」就能看到走到哪了。",
         flipped: false,
-        receiptCode: "GU-1527",
-        customSongUrl: "",
-        customSongName: "",
         isPlaying: false,
-        noteIndex: 0
+        pluckTick: 0,
+        ringTick: 0
       };
 
       var audioCtx = null;
       var loopTimer = null;
-      var audioEl = document.getElementById("bgAudioPlayer");
 
       function ensureAudio() {
         try {
@@ -864,20 +736,17 @@
         }
       }
 
-      function playTone(freq, dur, waveType, peakGain, delaySec, slideTarget) {
+      function playNote(freq, dur, wave, peak, delay) {
         var ctx = ensureAudio();
         if (!ctx) return;
         try {
-          var now = ctx.currentTime + (delaySec || 0);
+          var now = ctx.currentTime + (delay || 0);
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();
-          osc.type = waveType || "triangle";
+          osc.type = wave || "sine";
           osc.frequency.setValueAtTime(freq, now);
-          if (slideTarget) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTarget), now + dur);
-          }
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(peakGain || 0.07, now + 0.02);
+          gain.gain.linearRampToValueAtTime(peak || 0.08, now + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -886,135 +755,77 @@
         } catch (_) {}
       }
 
-      function stopMusic() {
+      function playOpeningArpeggio() {
+        var notes = [261.63, 329.63, 392.00, 493.88, 587.33];
+        notes.forEach(function (f, i) {
+          playNote(f, 0.34, "triangle", 0.08, i * 0.085);
+        });
+      }
+
+      function pluckDachshundNote() {
+        var scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+        var f = scale[state.pluckTick % scale.length];
+        state.pluckTick += 1;
+        playNote(f, 0.42, "sine", 0.11, 0);
+        playNote(f * 1.5, 0.28, "triangle", 0.04, 0.04);
+      }
+
+      function stopMelody() {
         state.isPlaying = false;
         if (loopTimer) {
           clearInterval(loopTimer);
           loopTimer = null;
         }
-        if (audioEl) {
-          try { audioEl.pause(); } catch (_) {}
-        }
-        syncMusicIndicators();
+        syncSoundUI();
       }
 
-      function playEasterFanfare(style) {
-        if (style === "cheerful") {
-          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
-            playTone(f, 0.22, "triangle", 0.08, i * 0.085);
-          });
-        } else if (style === "hype") {
-          [220, 277.18, 329.63, 440, 554.37].forEach(function (f, i) {
-            playTone(f, 0.16, "sawtooth", 0.045, i * 0.06);
-          });
-        } else if (style === "dachshund") {
-          [392.00, 329.63, 293.66, 261.63].forEach(function (f, i) {
-            playTone(f, 0.3, "sine", 0.085, i * 0.12);
-          });
-        } else if (style === "siren") {
-          playTone(580, 0.22, "sine", 0.06, 0, 740);
-          playTone(740, 0.22, "sine", 0.06, 0.22, 560);
-        } else if (style === "f1engine") {
-          playTone(130, 0.2, "sawtooth", 0.05, 0, 260);
-          playTone(190, 0.22, "sawtooth", 0.05, 0.18, 360);
-        } else {
-          [329.63, 392.00, 493.88, 587.33].forEach(function (f, i) {
-            playTone(f, 0.28, "sine", 0.07, i * 0.1);
-          });
-        }
-      }
-
-      function startMusic(style, explicitUrl) {
-        stopMusic();
-        var src = explicitUrl || state.customSongUrl;
-        if (src && audioEl) {
-          if (audioEl.src !== src) audioEl.src = src;
-          audioEl.loop = true;
-          var p = audioEl.play();
-          if (p && p.then) {
-            p.then(function () {
-              state.isPlaying = true;
-              syncMusicIndicators();
-            }).catch(function () {
-              showToast("请再点一次播放按钮开始放歌");
-            });
-          } else {
-            state.isPlaying = true;
-            syncMusicIndicators();
-          }
-          return;
-        }
-
+      function startMelody() {
+        stopMelody();
         ensureAudio();
         state.isPlaying = true;
         var idx = 0;
-        var bank = {
-          cheerful: { ms: 260, notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33], w: "triangle", g: 0.07 },
-          hype: { ms: 190, notes: [146.83, 146.83, 220.00, 293.66, 261.63, 220.00, 196.00, 220.00], w: "sawtooth", g: 0.042 },
-          dachshund: { ms: 460, notes: [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 440.00, 392.00], w: "sine", g: 0.075 },
-          siren: { ms: 420, notes: [523.25, 659.25, 523.25, 440.00, 392.00, 440.00], w: "triangle", g: 0.06 },
-          meadow: { ms: 480, notes: [293.66, 369.99, 440.00, 587.33, 493.88, 440.00], w: "sine", g: 0.06 },
-          bearbell: { ms: 380, notes: [392.00, 523.25, 659.25, 587.33, 523.25, 440.00], w: "sine", g: 0.07 },
-          f1engine: { ms: 210, notes: [110.00, 146.83, 196.00, 246.94, 293.66, 220.00], w: "sawtooth", g: 0.042 }
-        };
-        var cfg = bank[style] || bank.dachshund;
-
+        var melody = [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 440.00, 392.00];
         var stepBeat = function () {
           if (!state.isPlaying) return;
-          playTone(cfg.notes[idx % cfg.notes.length], (cfg.ms / 1000) * 1.15, cfg.w, cfg.g, 0);
-          idx++;
+          playNote(melody[idx % melody.length], 0.52, "sine", 0.07, 0);
+          idx += 1;
         };
         stepBeat();
-        loopTimer = setInterval(stepBeat, cfg.ms);
-        syncMusicIndicators();
+        loopTimer = setInterval(stepBeat, 480);
+        syncSoundUI();
       }
 
-      function toggleMusic(style, explicitUrl) {
+      function toggleMelody() {
         if (state.isPlaying) {
-          stopMusic();
+          stopMelody();
         } else {
-          startMusic(style, explicitUrl);
+          startMelody();
         }
       }
 
-      function playArtTap(artType) {
-        state.noteIndex++;
-        var scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
-        var f = scale[state.noteIndex % scale.length];
-        if (artType === "dachshund") {
-          playTone(f, 0.34, "sine", 0.1, 0);
-          playTone(f * 1.5, 0.24, "triangle", 0.04, 0.05);
-        } else if (artType === "trumpet") {
-          playTone(f * 1.5, 0.25, "triangle", 0.085, 0);
-        } else if (artType === "lillard" || artType === "f1") {
-          playTone(f * 0.75, 0.2, "sawtooth", 0.05, 0, f * 1.3);
-        } else {
-          playTone(f, 0.3, "sine", 0.08, 0);
-        }
-      }
-
-      function syncMusicIndicators() {
+      function syncSoundUI() {
+        var isEgg = state.birthday === EGG_DATE;
         var chip = document.getElementById("topMusicChip");
         var chipLabel = document.getElementById("topMusicLabel");
-        var toggleBtn = document.getElementById("audioToggleBtn");
-        var statusEl = document.getElementById("audioStatusText");
-        var dedicated = DEDICATED_DATES[state.birthday];
-        var title = state.customSongName
-          ? state.customSongName
-          : (dedicated ? dedicated.soundTitle : "轻音乐");
+        var toggleBtn = document.getElementById("melodyToggleBtn");
+        var beatBars = document.getElementById("beatBars");
+        var statusEl = document.getElementById("soundStatusText");
 
         if (chip) {
-          chip.classList.toggle("show", Boolean(dedicated || state.customSongUrl));
+          chip.classList.toggle("show", isEgg);
           chip.classList.toggle("playing", state.isPlaying);
         }
         if (chipLabel) {
-          chipLabel.textContent = title + (state.isPlaying ? " · 播放中" : " · 已暂停");
+          chipLabel.textContent = state.isPlaying ? "彩蛋旋律 · 播放中" : "彩蛋旋律 · 已暂停";
         }
         if (toggleBtn) {
-          toggleBtn.textContent = state.isPlaying ? "❚❚ 暂停音乐" : "▶ 播放音乐";
+          toggleBtn.textContent = state.isPlaying ? "❚❚ 暂停旋律" : "▶ 播放旋律";
+        }
+        if (beatBars) {
+          beatBars.classList.toggle("active", state.isPlaying);
         }
         if (statusEl) {
-          statusEl.textContent = "曲目：" + title + (state.isPlaying ? "（播放中）" : "（已暂停）");
+          statusEl.textContent = state.isPlaying ? "轻柔旋律循环中 · 点小狗可弹奏音符" : "旋律已暂停 · 点小狗可弹奏音符";
         }
       }
 
@@ -1023,10 +834,10 @@
         if (!el) return;
         el.textContent = msg;
         el.classList.add("show");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(function () {
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
           el.classList.remove("show");
-        }, 2200);
+        }, 2000);
       }
 
       function escapeHtml(s) {
@@ -1041,144 +852,23 @@
         return escapeHtml(s).replace(/'/g, "&#39;");
       }
 
-      function renderIllustration(artType) {
-        if (artType === "trumpet") {
-          return '<svg width="168" height="82" viewBox="0 0 180 86" fill="none" stroke="#1B1B1D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M24 46 L86 38 L128 18 L128 68 L86 48 L24 40 Z" fill="#F2C94C" fill-opacity="0.35"/>' +
-            '<ellipse cx="128" cy="43" rx="6.5" ry="25" fill="#F2C94C" fill-opacity="0.5"/>' +
-            '<line x1="56" y1="43" x2="56" y2="57"/><line x1="70" y1="42" x2="70" y2="57"/>' +
-            '<path d="M142 28 C150 35 150 51 142 58" stroke="#C8962E"/>' +
-            '<text x="153" y="26" fill="#1B1B1D" stroke="none" font-size="14" font-weight="bold">♪</text>' +
-            '</svg>';
-        }
-        if (artType === "lillard") {
-          return '<svg width="168" height="82" viewBox="0 0 180 86" fill="none" stroke="#1B1B1D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<line x1="128" y1="14" x2="128" y2="74"/>' +
-            '<rect x="128" y="18" width="22" height="15" rx="1.5" fill="#FFFFFF"/>' +
-            '<path d="M128 33 L145 33 L142 47 L131 47 Z"/>' +
-            '<circle cx="74" cy="25" r="6"/>' +
-            '<path d="M74 31 L68 50 L85 40 L97 26"/>' +
-            '<path d="M68 50 L54 66 L44 74 M68 50 L82 65 L90 75"/>' +
-            '<circle cx="102" cy="24" r="5.5" fill="#1B1B1D" fill-opacity="0.18"/>' +
-            '<path d="M84 18 Q104 8 128 27" stroke-dasharray="3.5 3"/>' +
-            '</svg>';
-        }
-        if (artType === "dachshund") {
-          return '<svg width="176" height="82" viewBox="0 0 184 86" fill="none" stroke="#1B1B1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M36 52 C22 45 20 34 26 28"/>' +
-            '<rect x="42" y="38" width="76" height="20" rx="10" fill="#D59A6A" fill-opacity="0.35"/>' +
-            '<path d="M114 40 C130 32 142 36 146 44 C149 50 142 55 120 55 Z" fill="#D59A6A" fill-opacity="0.35"/>' +
-            '<path d="M122 41 C117 51 123 58 128 58" fill="#A66A3E" fill-opacity="0.45"/>' +
-            '<circle cx="136" cy="43" r="1.8" fill="#1B1B1D" stroke="none"/>' +
-            '<circle cx="146" cy="44" r="2" fill="#1B1B1D" stroke="none"/>' +
-            '<path d="M52 58 L52 71 M64 58 L64 71 M102 58 L102 71 M113 58 L113 71"/>' +
-            '<text x="154" y="25" fill="#1B1B1D" stroke="none" font-size="14" font-weight="bold">♪</text>' +
-            '</svg>';
-        }
-        if (artType === "firefighter") {
-          return '<svg width="168" height="82" viewBox="0 0 180 86" fill="none" stroke="#1B1B1D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M58 36 C64 16 116 16 122 36 L132 40 L48 40 Z" fill="#C92A2A" fill-opacity="0.22"/>' +
-            '<line x1="90" y1="18" x2="90" y2="36"/>' +
-            '<circle cx="90" cy="51" r="13" fill="#FFF7EC"/>' +
-            '<circle cx="85" cy="50" r="1.7" fill="#1B1B1D" stroke="none"/>' +
-            '<circle cx="95" cy="50" r="1.7" fill="#1B1B1D" stroke="none"/>' +
-            '<path d="M86 57 Q90 60 94 57"/>' +
-            '<path d="M66 75 C70 64 110 64 114 75"/>' +
-            '</svg>';
-        }
-        if (artType === "buffalo") {
-          return '<svg width="176" height="82" viewBox="0 0 184 86" fill="none" stroke="#1B1B1D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M22 68 Q92 62 162 68" stroke="#4F6D4B" stroke-width="2.4"/>' +
-            '<path d="M36 66 L32 56 M44 66 L46 54 M136 66 L134 55 M144 66 L148 57" stroke="#4F6D4B" stroke-width="1.8"/>' +
-            '<rect x="52" y="38" width="64" height="24" rx="10" fill="#8C857B" fill-opacity="0.28"/>' +
-            '<path d="M112 42 C130 42 134 52 132 61 L112 60 Z" fill="#8C857B" fill-opacity="0.28"/>' +
-            '<path d="M116 42 C110 31 121 29 124 35"/>' +
-            '<path d="M62 62 L62 68 M104 62 L104 68"/>' +
-            '</svg>';
-        }
-        if (artType === "bear") {
-          return '<svg width="168" height="82" viewBox="0 0 180 86" fill="none" stroke="#1B1B1D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<circle cx="67" cy="24" r="8.5" fill="#E5B34C" fill-opacity="0.45"/>' +
-            '<circle cx="113" cy="24" r="8.5" fill="#E5B34C" fill-opacity="0.45"/>' +
-            '<circle cx="90" cy="44" r="20" fill="#F2C94C" fill-opacity="0.38"/>' +
-            '<ellipse cx="90" cy="49" rx="8.5" ry="6" fill="#FFFDF7"/>' +
-            '<circle cx="82" cy="41" r="2" fill="#1B1B1D" stroke="none"/>' +
-            '<circle cx="98" cy="41" r="2" fill="#1B1B1D" stroke="none"/>' +
-            '<circle cx="90" cy="47" r="2.2" fill="#1B1B1D" stroke="none"/>' +
-            '<path d="M85 53 Q90 57 95 53"/>' +
-            '<path d="M68 74 C70 63 110 63 112 74" fill="#F2C94C" fill-opacity="0.32"/>' +
-            '</svg>';
-        }
-        return '<svg width="176" height="82" viewBox="0 0 184 86" fill="none" stroke="#1B1B1D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M24 50 L54 44 L82 35 L126 37 L154 44 L152 53 L26 53 Z" fill="#C83E37" fill-opacity="0.22"/>' +
-          '<path d="M86 35 L104 28 L116 37 Z" fill="#1B1B1D" fill-opacity="0.16"/>' +
-          '<rect x="20" y="36" width="9" height="15" rx="2"/>' +
-          '<circle cx="52" cy="55" r="9.5" fill="#FFFFFF"/>' +
-          '<circle cx="132" cy="55" r="9.5" fill="#FFFFFF"/>' +
-          '<line x1="16" y1="26" x2="48" y2="26" stroke-width="1.6"/>' +
-          '<line x1="28" y1="20" x2="64" y2="20" stroke-width="1.6"/>' +
-          '</svg>';
-      }
-
-      function getPairedFlower(dateStr) {
-        var dedicated = DEDICATED_DATES[dateStr];
-        if (dedicated) {
-          return {
-            name: dedicated.flowerName,
-            meaning: dedicated.flowerMeaning,
-            desc: "这一天对应的花与花语。"
-          };
-        }
-        if (!dateStr) return null;
-        var m = parseInt(dateStr.split("-")[1], 10);
-        return MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
-      }
-
-      function getAssistantSupplement() {
-        var dedicated = DEDICATED_DATES[state.birthday];
-        if (dedicated) {
-          return "古的补充：把这一天留下的那句话稳稳收好，愿你在尘世与风浪里都能照顾好自己，慢慢走向更好的日子。";
-        }
-        var entry = RANDOM_ENTRIES[state.randomIdx % RANDOM_ENTRIES.length];
-        return entry.supplement;
-      }
-
-      function updateChrome() {
+      function updateProgress() {
         var wrap = document.getElementById("progressWrap");
         var stepText = document.getElementById("progressStepText");
         var toText = document.getElementById("progressToText");
         if (!wrap) return;
 
-        if (state.step >= 1 && state.step <= 6) {
+        if (state.step >= 1 && state.step <= 5) {
           wrap.classList.add("show");
-          if (stepText) stepText.textContent = "0" + state.step + " / 06";
-          if (toText) toText.textContent = "TO " + (state.nickname.trim() || "FRIEND");
-          for (var i = 1; i <= 6; i++) {
+          if (stepText) stepText.textContent = "0" + state.step + " / 05";
+          if (toText) toText.textContent = "TO · " + (state.nickname.trim() || "FRIEND");
+          for (var i = 1; i <= 5; i++) {
             var seg = document.getElementById("seg-" + i);
             if (seg) seg.classList.toggle("active", i <= state.step);
           }
         } else {
           wrap.classList.remove("show");
         }
-      }
-
-      function renderView() {
-        updateChrome();
-        var container = document.getElementById("viewContainer");
-        if (!container) return;
-
-        var html = "";
-        if (state.step === 0) html = renderCover();
-        else if (state.step === 1) html = renderBirthdayStep();
-        else if (state.step === 2) html = renderFlowerStep();
-        else if (state.step === 3) html = renderMoodStep();
-        else if (state.step === 4) html = renderAddressStep();
-        else if (state.step === 5) html = renderRatingStep();
-        else html = renderCompletionStep();
-
-        container.innerHTML = html;
-        bindStepEvents();
-        syncMusicIndicators();
       }
 
       function renderCover() {
@@ -1203,51 +893,59 @@
       }
 
       function renderBirthdayStep() {
-        var dedicated = DEDICATED_DATES[state.birthday];
-        var paired = getPairedFlower(state.birthday);
-        var mmdd = state.birthday ? state.birthday.slice(5).replace("-", ".") : "";
+        var isEgg = state.birthday === EGG_DATE;
+        var dateBlock = "";
 
-        var detailHtml = "";
-        if (!state.birthday) {
-          detailHtml = '<div class="info-box"><div class="info-flower-desc">顺手选个日子，看看那天对应的花与花语。</div></div>';
-        } else if (dedicated) {
-          detailHtml = '<div class="easter-stage" id="easterStage">' +
-            '<div class="easter-top"><span class="easter-badge">' + escapeHtml(dedicated.badge) + '</span>' +
-            '<span class="text-xs text-[#7C7C82]">' + escapeHtml(mmdd) + '</span></div>' +
-            '<div class="easter-flower-line">对应花：<strong>' + escapeHtml(dedicated.flowerName) + '</strong> · ' + escapeHtml(dedicated.flowerMeaning) + '</div>' +
-            '<div class="art-canvas" id="artCanvas">' + renderIllustration(dedicated.artType) +
-            '<div class="art-caption">' + escapeHtml(dedicated.caption) + '</div></div>' +
-            '<div class="easter-quote">' + escapeHtml(dedicated.quote) + '</div>' +
+        if (isEgg) {
+          var ringHtml = state.ringTick > 0
+            ? '<span class="ring-wave" key="' + state.ringTick + '"></span>'
+            : "";
+          dateBlock = '<div class="easter-stage" id="easterStage">' +
+            ringHtml +
+            '<div class="easter-top">' +
+            '<span class="easter-badge">03.28 · 专属音感</span>' +
+            '<span class="text-xs text-[#7C7C82]">腊肠犬</span>' +
+            '</div>' +
+            '<div class="art-canvas" id="dachshundCanvas">' +
+            '<svg width="184" height="86" viewBox="0 0 184 86" fill="none" stroke="#1B1B1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path class="dachshund-tail" d="M40 50 C25 43 22 32 28 26"/>' +
+            '<rect x="42" y="38" width="76" height="20" rx="10" fill="#D59A6A" fill-opacity="0.35"/>' +
+            '<path d="M114 40 C130 32 142 36 146 44 C149 50 142 55 120 55 Z" fill="#D59A6A" fill-opacity="0.35"/>' +
+            '<path d="M122 41 C117 51 123 58 128 58" fill="#A66A3E" fill-opacity="0.45"/>' +
+            '<circle cx="136" cy="43" r="1.8" fill="#1B1B1D" stroke="none"/>' +
+            '<circle cx="146" cy="44" r="2" fill="#1B1B1D" stroke="none"/>' +
+            '<path d="M52 58 L52 71 M64 58 L64 71 M102 58 L102 71 M113 58 L113 71"/>' +
+            '<text x="155" y="25" fill="#1B1B1D" stroke="none" font-size="14" font-weight="bold">♪</text>' +
+            '</svg>' +
+            '<div class="art-caption">点一下腊肠犬，弹奏一个音符</div>' +
+            '</div>' +
             '<div class="sound-controls">' +
-            '<button type="button" class="btn-pill-dark" id="audioToggleBtn">' + (state.isPlaying ? "❚❚ 暂停音乐" : "▶ 播放音乐") + '</button>' +
-            '<button type="button" class="btn-pill-light" id="pickSongBtn">♪ 导入歌曲</button>' +
+            '<button type="button" class="btn-pill-dark" id="melodyToggleBtn">' + (state.isPlaying ? "❚❚ 暂停旋律" : "▶ 播放旋律") + '</button>' +
+            '<div class="beat-bars ' + (state.isPlaying ? "active" : "") + '" id="beatBars" aria-hidden="true">' +
+            '<span></span><span></span><span></span><span></span>' +
             '</div>' +
-            '<div class="sound-label" id="audioStatusText">曲目：' + escapeHtml(state.customSongName || dedicated.soundTitle) + '</div>' +
+            '</div>' +
+            '<div class="sound-label" id="soundStatusText">轻柔旋律循环中 · 点小狗可弹奏音符</div>' +
             '</div>';
-        } else if (paired) {
-          var randEntry = RANDOM_ENTRIES[state.randomIdx % RANDOM_ENTRIES.length];
-          detailHtml = '<div class="info-box">' +
-            '<div class="info-tag">' + escapeHtml(mmdd) + ' · 对应花</div>' +
-            '<div class="info-flower-name">' + escapeHtml(paired.name) + '</div>' +
-            '<div class="info-flower-meaning">花语：' + escapeHtml(paired.meaning) + '</div>' +
-            '<div class="info-flower-desc">' + escapeHtml(paired.desc) + '</div>' +
-            '</div>' +
-            '<div class="info-box" style="margin-top:10px;">' +
-            '<div class="info-tag">随缘片语 · 补充</div>' +
-            '<div class="info-flower-meaning" style="font-weight:600;">“' + escapeHtml(randEntry.quote) + '”</div>' +
-            '<div class="info-flower-desc">' + escapeHtml(randEntry.supplement) + '</div>' +
+        } else if (state.birthday) {
+          var m = parseInt(state.birthday.split("-")[1], 10);
+          var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
+          dateBlock = '<div class="info-box">' +
+            '<div class="info-tag">对应花材</div>' +
+            '<div class="info-flower-name">' + escapeHtml(fl.name) + '</div>' +
+            '<div class="info-flower-desc">' + escapeHtml(fl.desc) + '</div>' +
             '</div>';
         }
 
         return '<div>' +
-          '<div class="step-kicker">01 / 06 · 称呼与生日</div>' +
+          '<div class="step-kicker">01 / 05</div>' +
           '<h2 class="step-title">' + (state.nickname.trim() ? escapeHtml(state.nickname.trim()) + "，生日是哪天？" : "怎么称呼你，生日是哪天？") + '</h2>' +
-          '<p class="step-subtitle">先填个称呼，再顺手选个日子，看看那天对应的花与花语。</p>' +
+          '<p class="step-subtitle">先留个称呼，再顺手选个日子。</p>' +
           '<div class="mb-3"><label class="field-label" for="nickInput">怎么称呼你</label>' +
           '<input type="text" class="input-control" id="nickInput" placeholder="比如：老陈 / 阿泽" value="' + escapeAttr(state.nickname) + '" /></div>' +
-          '<div class="mb-2"><label class="field-label" for="bdayInput">生日日期</label>' +
+          '<div class="mb-2"><label class="field-label" for="bdayInput">选择日期</label>' +
           '<input type="date" class="input-control" id="bdayInput" value="' + escapeAttr(state.birthday) + '" /></div>' +
-          detailHtml +
+          dateBlock +
           '<div class="err-text" id="errStep1">请填写称呼并选择日期</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">返回</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
@@ -1255,35 +953,18 @@
       }
 
       function renderFlowerStep() {
-        var tagsHtml = FLOWER_STYLES.map(function (st) {
-          var isAct = state.flowerPref === st ? " active" : "";
-          return '<button type="button" class="tag-chip' + isAct + '" data-flower-tag="' + escapeAttr(st) + '">' + escapeHtml(st) + '</button>';
+        var chips = FLOWER_STYLES.map(function (st) {
+          var active = state.flowerPref === st ? " active" : "";
+          return '<button type="button" class="tag-chip' + active + '" data-chip="' + escapeAttr(st) + '">' + escapeHtml(st) + '</button>';
         }).join("");
 
         return '<div>' +
-          '<div class="step-kicker">02 / 06 · 花材倾向</div>' +
+          '<div class="step-kicker">02 / 05</div>' +
           '<h2 class="step-title">喜欢哪种感觉的花？</h2>' +
-          '<p class="step-subtitle">点一个标签或者自己写花名，拿不准就选盲盒模式。</p>' +
-          '<div class="flex flex-wrap gap-2 mb-3">' + tagsHtml + '</div>' +
-          '<input type="text" class="input-control" id="flowerInput" placeholder="写具体花名、颜色，或点上面标签" value="' + escapeAttr(state.flowerPref) + '" />' +
+          '<p class="step-subtitle">点一个风格或者自己写花名。</p>' +
+          '<div class="flex flex-wrap gap-2 mb-3">' + chips + '</div>' +
+          '<input type="text" class="input-control" id="flowerInput" placeholder="写花名、颜色，或点上面标签" value="' + escapeAttr(state.flowerPref) + '" />' +
           '<div class="err-text" id="errStep2">选一个风格或填一下喜欢的花吧</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
-          '</div>';
-      }
-
-      function renderMoodStep() {
-        var randEntry = RANDOM_ENTRIES[state.randomIdx % RANDOM_ENTRIES.length];
-        return '<div>' +
-          '<div class="step-kicker">03 / 06 · 片语回响</div>' +
-          '<h2 class="step-title">翻开一句话与它的补充</h2>' +
-          '<p class="step-subtitle">这里会抽一句随机片语，并附上一句补充。</p>' +
-          '<div class="info-box">' +
-          '<div class="info-tag">片语</div>' +
-          '<div class="info-flower-name" style="font-size:16px;">“' + escapeHtml(randEntry.quote) + '”</div>' +
-          '<div class="info-flower-desc" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">' + escapeHtml(randEntry.supplement) + '</div>' +
-          '</div>' +
-          '<button type="button" class="btn-link-subtle" id="btnShuffleQuote">↻ 换一句片语</button>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
           '</div>';
@@ -1291,92 +972,91 @@
 
       function renderAddressStep() {
         return '<div>' +
-          '<div class="step-kicker">04 / 06 · 收花信息</div>' +
+          '<div class="step-kicker">03 / 05</div>' +
           '<h2 class="step-title">花送到哪能找到你？</h2>' +
-          '<p class="step-subtitle">留个电话和收花地址，方便寄出时联系你。</p>' +
-          '<div class="mb-3"><label class="field-label" for="phoneInput">联系电话</label>' +
-          '<input type="text" class="input-control" id="phoneInput" placeholder="11位手机号或联系方式" value="' + escapeAttr(state.phone) + '" /></div>' +
-          '<div class="mb-2"><label class="field-label" for="addrInput">收花地址</label>' +
-          '<textarea class="textarea-control" id="addrInput" placeholder="省市区 + 街道小区/学校 + 门牌或驿站">' + escapeHtml(state.address) + '</textarea></div>' +
-          '<div class="err-text" id="errStep4">把电话和地址填完整</div>' +
+          '<p class="step-subtitle">留个收花地址，方便寄出时联系你。</p>' +
+          '<textarea class="textarea-control" id="addrInput" placeholder="省市区 + 街道小区/学校 + 门牌或驿站">' + escapeHtml(state.address) + '</textarea>' +
+          '<div class="err-text" id="errStep3">把收花地址填一下吧</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
           '</div>';
       }
 
-      function renderRatingStep() {
-        var optsHtml = RATING_CHOICES.map(function (item) {
-          var sel = state.ratingKey === item.key ? " selected" : "";
-          return '<button type="button" class="choice-card' + sel + '" data-rating-key="' + item.key + '">' +
-            '<div class="choice-card-title">' + item.key + ' · ' + escapeHtml(item.label) + '</div>' +
-            '</button>';
-        }).join("");
-
-        var customBox = state.ratingKey === "D"
-          ? '<div class="mt-2"><input type="text" class="input-control" id="customRatingInput" placeholder="写下你想说的评价……" value="' + escapeAttr(state.customRating) + '" /></div>'
-          : "";
-
+      function renderBackNoteStep() {
         return '<div>' +
-          '<div class="step-kicker">05 / 06 · 最后一题</div>' +
-          '<h2 class="step-title">这个链接做的怎么样？</h2>' +
-          '<p class="step-subtitle">凭直觉挑一个。</p>' +
-          '<div>' + optsHtml + '</div>' +
-          customBox +
-          '<div class="err-text" id="errStep5">先选一个再提交</div>' +
+          '<div class="step-kicker">04 / 05</div>' +
+          '<h2 class="step-title">卡片背面想留哪句话？</h2>' +
+          '<p class="step-subtitle">写下你想留在卡片背面的话，下一步翻面时同步显示。</p>' +
+          '<textarea class="textarea-control" id="backNoteInput" placeholder="写下你想留的话……">' + escapeHtml(state.backNote) + '</textarea>' +
+          '<div class="err-text" id="errStep4">写一句想留的话再继续</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnFinish">完成并生成卡片</button></div>' +
+          '<button type="button" class="btn-dark-main" id="btnNext">生成卡片</button></div>' +
           '</div>';
       }
 
-      function renderCompletionStep() {
-        var toName = state.nickname.trim() || "c";
-        var supplementText = getAssistantSupplement();
+      function renderFinalCardStep() {
+        var toName = state.nickname.trim() || "FRIEND";
         var flippedCls = state.flipped ? " is-flipped" : "";
 
         return '<div>' +
-          '<div class="step-kicker">06 / 06</div>' +
+          '<div class="step-kicker">05 / 05</div>' +
           '<h2 class="step-title">收到，等我挑花寄出</h2>' +
-          '<p class="step-subtitle">点一下卡片能翻面看我留给你的话，顺手截个图把编号留好。</p>' +
+          '<p class="step-subtitle">点一下卡片翻面看背面留言，下方输入可实时同步。</p>' +
           '<div class="flip-scene">' +
           '<div class="flip-box' + flippedCls + '" id="flipBox">' +
           '<div class="card-face"><div>' +
           '<div class="note-header"><span>古的手记</span><span class="mono-mark">GU · 15</span></div>' +
-          '<div class="note-to">TO ' + escapeHtml(toName) + '</div>' +
-          '<p class="note-paragraph">地址收到啦。等晚上去斗南挑好最新鲜的一捆寄出，我会把单号填进系统，你随时回来输编号「' + escapeHtml(state.receiptCode) + '」或者手机号就能看到走到哪了。</p>' +
-          '</div><div class="flip-footer-hint">↻ 点卡片翻面看背后我的留言</div></div>' +
+          '<div class="note-to">TO · ' + escapeHtml(toName) + '</div>' +
+          '<p class="note-paragraph">花材倾向：' + escapeHtml(state.flowerPref || "随缘挑花") + '</p>' +
+          '<p class="note-paragraph">收花地址：' + escapeHtml(state.address || "待补充") + '</p>' +
+          '</div><div class="flip-footer-hint">↻ 点卡片翻面看背面留言</div></div>' +
           '<div class="card-face card-face-back"><div>' +
-          '<div class="note-header"><span>背后我的留言</span><span class="mono-mark">GU · 15</span></div>' +
-          '<div class="note-sub-label">我的那句话</div>' +
-          '<p class="note-paragraph" id="backUserLineText">' + escapeHtml(state.userFinalLine.trim() || "（还没有写下你的那句话）") + '</p>' +
-          '<div class="note-divider"></div>' +
-          '<div class="note-sub-label">补充的那一句</div>' +
-          '<p class="note-paragraph" style="color:#4B4B52;">' + escapeHtml(supplementText) + '</p>' +
+          '<div class="note-header"><span>背面留言</span><span class="mono-mark">GU · 15</span></div>' +
+          '<p class="note-paragraph" id="syncedBackText">' + escapeHtml(state.backNote.trim() || "（还没有写下留言）") + '</p>' +
           '</div><div class="flip-footer-hint">↻ 再点一下翻回正面</div></div>' +
           '</div></div>' +
-          '<div class="mb-2"><label class="field-label" for="finalLineEditor">我的那句话（可随时修改，背面同步更新）</label>' +
-          '<input type="text" class="input-control" id="finalLineEditor" value="' + escapeAttr(state.userFinalLine) + '" placeholder="写下你想说的那句话……" /></div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnResetAll">再填一份</button>' +
-          '<button type="button" class="btn-dark-main" id="btnTrackNow">去查物流</button></div>' +
+          '<div class="mb-2"><label class="field-label" for="liveSyncBackInput">背面留言实时同步</label>' +
+          '<input type="text" class="input-control" id="liveSyncBackInput" value="' + escapeAttr(state.backNote) + '" placeholder="修改这里，卡片背面会实时更新" /></div>' +
+          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
+          '<button type="button" class="btn-dark-main" id="btnRestart">再填一份</button></div>' +
           '</div>';
       }
 
-      function bindStepEvents() {
+      function render() {
+        updateProgress();
+        var container = document.getElementById("viewContainer");
+        if (!container) return;
+
+        var html = "";
+        if (state.step === 0) html = renderCover();
+        else if (state.step === 1) html = renderBirthdayStep();
+        else if (state.step === 2) html = renderFlowerStep();
+        else if (state.step === 3) html = renderAddressStep();
+        else if (state.step === 4) html = renderBackNoteStep();
+        else html = renderFinalCardStep();
+
+        container.innerHTML = html;
+        bindEvents();
+        syncSoundUI();
+      }
+
+      function bindEvents() {
         var btnStart = document.getElementById("btnStart");
         if (btnStart) {
           btnStart.addEventListener("click", function () {
             ensureAudio();
             state.step = 1;
-            renderView();
+            render();
           });
         }
 
         var btnPrev = document.getElementById("btnPrev");
         if (btnPrev) {
           btnPrev.addEventListener("click", function () {
-            stopMusic();
+            stopMelody();
             state.step = Math.max(0, state.step - 1);
             state.flipped = false;
-            renderView();
+            render();
           });
         }
 
@@ -1384,61 +1064,48 @@
         if (nickInput) {
           nickInput.addEventListener("input", function (e) {
             state.nickname = e.target.value;
-            updateChrome();
+            updateProgress();
           });
         }
 
         var bdayInput = document.getElementById("bdayInput");
         if (bdayInput) {
           bdayInput.addEventListener("change", function (e) {
-            var nextDate = e.target.value;
-            var wasSpecial = Boolean(DEDICATED_DATES[state.birthday]);
-            state.birthday = nextDate;
-            state.customSongUrl = "";
-            state.customSongName = "";
-            if (wasSpecial && !DEDICATED_DATES[nextDate]) {
-              stopMusic();
-            }
-            renderView();
-
-            var dedicated = DEDICATED_DATES[nextDate];
-            if (dedicated) {
+            var nextVal = e.target.value;
+            state.birthday = nextVal;
+            if (nextVal === EGG_DATE) {
+              state.ringTick += 1;
+              render();
               var cardEl = document.getElementById("mainCard");
               if (cardEl) {
                 cardEl.classList.remove("pulse-hit");
                 void cardEl.offsetWidth;
                 cardEl.classList.add("pulse-hit");
               }
-              playEasterFanfare(dedicated.soundStyle);
-              startMusic(dedicated.soundStyle, dedicated.audioUrl);
+              playOpeningArpeggio();
+              startMelody();
+            } else {
+              stopMelody();
+              render();
             }
           });
         }
 
-        var artCanvas = document.getElementById("artCanvas");
-        if (artCanvas) {
-          artCanvas.addEventListener("click", function () {
-            var dedicated = DEDICATED_DATES[state.birthday];
-            artCanvas.classList.remove("pop");
-            void artCanvas.offsetWidth;
-            artCanvas.classList.add("pop");
-            playArtTap(dedicated ? dedicated.artType : "dachshund");
+        var dogCanvas = document.getElementById("dachshundCanvas");
+        if (dogCanvas) {
+          dogCanvas.addEventListener("click", function () {
+            dogCanvas.classList.remove("pluck");
+            void dogCanvas.offsetWidth;
+            dogCanvas.classList.add("pluck");
+            pluckDachshundNote();
+            showToast("弹奏了一个音符 ♪");
           });
         }
 
-        var audioToggleBtn = document.getElementById("audioToggleBtn");
-        if (audioToggleBtn) {
-          audioToggleBtn.addEventListener("click", function () {
-            var dedicated = DEDICATED_DATES[state.birthday];
-            toggleMusic(dedicated ? dedicated.soundStyle : "dachshund", dedicated ? dedicated.audioUrl : "");
-          });
-        }
-
-        var pickSongBtn = document.getElementById("pickSongBtn");
-        if (pickSongBtn) {
-          pickSongBtn.addEventListener("click", function () {
-            var picker = document.getElementById("localSongPicker");
-            if (picker) picker.click();
+        var melodyToggleBtn = document.getElementById("melodyToggleBtn");
+        if (melodyToggleBtn) {
+          melodyToggleBtn.addEventListener("click", function () {
+            toggleMelody();
           });
         }
 
@@ -1451,38 +1118,42 @@
                 if (err1) err1.style.display = "block";
                 return;
               }
-              stopMusic();
+              stopMelody();
               state.step = 2;
-              renderView();
+              render();
             } else if (state.step === 2) {
               var err2 = document.getElementById("errStep2");
               if (!state.flowerPref.trim()) {
                 if (err2) err2.style.display = "block";
                 return;
               }
-              state.randomIdx = Math.floor(Math.random() * RANDOM_ENTRIES.length);
               state.step = 3;
-              renderView();
+              render();
             } else if (state.step === 3) {
+              var err3 = document.getElementById("errStep3");
+              if (!state.address.trim()) {
+                if (err3) err3.style.display = "block";
+                return;
+              }
               state.step = 4;
-              renderView();
+              render();
             } else if (state.step === 4) {
               var err4 = document.getElementById("errStep4");
-              if (!state.phone.trim() || !state.address.trim()) {
+              if (!state.backNote.trim()) {
                 if (err4) err4.style.display = "block";
                 return;
               }
+              state.flipped = false;
               state.step = 5;
-              renderView();
+              render();
             }
           });
         }
 
-        document.querySelectorAll("[data-flower-tag]").forEach(function (tagBtn) {
-          tagBtn.addEventListener("click", function () {
-            var val = tagBtn.getAttribute("data-flower-tag") || "";
-            state.flowerPref = val;
-            renderView();
+        document.querySelectorAll("[data-chip]").forEach(function (chipBtn) {
+          chipBtn.addEventListener("click", function () {
+            state.flowerPref = chipBtn.getAttribute("data-chip") || "";
+            render();
           });
         });
 
@@ -1493,21 +1164,6 @@
           });
         }
 
-        var btnShuffleQuote = document.getElementById("btnShuffleQuote");
-        if (btnShuffleQuote) {
-          btnShuffleQuote.addEventListener("click", function () {
-            state.randomIdx = (state.randomIdx + 1) % RANDOM_ENTRIES.length;
-            renderView();
-          });
-        }
-
-        var phoneInput = document.getElementById("phoneInput");
-        if (phoneInput) {
-          phoneInput.addEventListener("input", function (e) {
-            state.phone = e.target.value;
-          });
-        }
-
         var addrInput = document.getElementById("addrInput");
         if (addrInput) {
           addrInput.addEventListener("input", function (e) {
@@ -1515,38 +1171,10 @@
           });
         }
 
-        document.querySelectorAll("[data-rating-key]").forEach(function (cardBtn) {
-          cardBtn.addEventListener("click", function () {
-            state.ratingKey = cardBtn.getAttribute("data-rating-key") || "";
-            renderView();
-          });
-        });
-
-        var customRatingInput = document.getElementById("customRatingInput");
-        if (customRatingInput) {
-          customRatingInput.addEventListener("input", function (e) {
-            state.customRating = e.target.value;
-          });
-        }
-
-        var btnFinish = document.getElementById("btnFinish");
-        if (btnFinish) {
-          btnFinish.addEventListener("click", function () {
-            var err5 = document.getElementById("errStep5");
-            if (!state.ratingKey) {
-              if (err5) err5.style.display = "block";
-              return;
-            }
-            var dedicated = DEDICATED_DATES[state.birthday];
-            if (dedicated) {
-              state.userFinalLine = dedicated.quote;
-            } else {
-              state.userFinalLine = RANDOM_ENTRIES[state.randomIdx % RANDOM_ENTRIES.length].quote;
-            }
-            state.receiptCode = "GU-15" + Math.floor(10 + Math.random() * 89);
-            state.flipped = false;
-            state.step = 6;
-            renderView();
+        var backNoteInput = document.getElementById("backNoteInput");
+        if (backNoteInput) {
+          backNoteInput.addEventListener("input", function (e) {
+            state.backNote = e.target.value;
           });
         }
 
@@ -1558,68 +1186,39 @@
           });
         }
 
-        var finalLineEditor = document.getElementById("finalLineEditor");
-        if (finalLineEditor) {
-          finalLineEditor.addEventListener("input", function (e) {
-            state.userFinalLine = e.target.value;
-            var backLine = document.getElementById("backUserLineText");
-            if (backLine) {
-              backLine.textContent = state.userFinalLine.trim() || "（还没有写下你的那句话）";
+        var liveSyncBackInput = document.getElementById("liveSyncBackInput");
+        if (liveSyncBackInput) {
+          liveSyncBackInput.addEventListener("input", function (e) {
+            state.backNote = e.target.value;
+            var targetText = document.getElementById("syncedBackText");
+            if (targetText) {
+              targetText.textContent = state.backNote.trim() || "（还没有写下留言）";
             }
           });
         }
 
-        var btnResetAll = document.getElementById("btnResetAll");
-        if (btnResetAll) {
-          btnResetAll.addEventListener("click", function () {
-            stopMusic();
+        var btnRestart = document.getElementById("btnRestart");
+        if (btnRestart) {
+          btnRestart.addEventListener("click", function () {
+            stopMelody();
             state.step = 0;
             state.birthday = "";
             state.flowerPref = "";
-            state.phone = "";
             state.address = "";
-            state.ratingKey = "";
-            state.customRating = "";
             state.flipped = false;
-            renderView();
-          });
-        }
-
-        var btnTrackNow = document.getElementById("btnTrackNow");
-        if (btnTrackNow) {
-          btnTrackNow.addEventListener("click", function () {
-            showToast("凭证编号：" + state.receiptCode + " · 斗南花市挑花准备中");
+            render();
           });
         }
       }
 
-      var topMusicChip = document.getElementById("topMusicChip");
-      if (topMusicChip) {
-        topMusicChip.addEventListener("click", function () {
-          var dedicated = DEDICATED_DATES[state.birthday];
-          toggleMusic(dedicated ? dedicated.soundStyle : "dachshund", dedicated ? dedicated.audioUrl : "");
+      var topChip = document.getElementById("topMusicChip");
+      if (topChip) {
+        topChip.addEventListener("click", function () {
+          toggleMelody();
         });
       }
 
-      var songPicker = document.getElementById("localSongPicker");
-      if (songPicker) {
-        songPicker.addEventListener("change", function (e) {
-          var file = e.target.files && e.target.files[0];
-          if (!file) return;
-          if (state.customSongUrl && state.customSongUrl.indexOf("blob:") === 0) {
-            try { URL.revokeObjectURL(state.customSongUrl); } catch (_) {}
-          }
-          var url = URL.createObjectURL(file);
-          state.customSongUrl = url;
-          state.customSongName = file.name.replace(/\.[^/.]+$/, "");
-          var dedicated = DEDICATED_DATES[state.birthday];
-          startMusic(dedicated ? dedicated.soundStyle : "dachshund", url);
-          showToast("已载入歌曲：" + state.customSongName);
-          e.target.value = "";
-        });
-      }
-
-      renderView();
+      render();
     })();
   </script>
 </body>
