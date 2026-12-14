@@ -1679,10 +1679,7 @@
       const cfg = getCloudConfig();
       if (!cfg.webhook) return;
       try {
-        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交
-偏好：${record.flower_style}
-签收：${record.delivery_ready}${record.message ? '
-留言：' + record.message : ''}`;
+        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交\n偏好：${record.flower_style}\n签收：${record.delivery_ready}${record.message ? '\n留言：' + record.message : ''}`;
         await fetch(cfg.webhook, {
           method: 'POST',
           mode: 'no-cors',
