@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>GU · 15 · 从云南寄来的一束花</title>
+  <meta name="description" content="最近一个人在云南，晚上常逛斗南花市。填个地址，挑一束花寄给你。" />
+  <meta property="og:title" content="GU · 15 · 从云南寄来的一束花" />
+  <meta property="og:description" content="这是古的风格，填个收花地址，今晚去斗南花市挑一束寄给你。" />
+  <meta property="og:type" content="website" />
   <style>
     :root {
       --bg-page: #EFECE6;
@@ -15,6 +19,8 @@
       --text-sub: #6E6E73;
       --text-muted: #9A9A9E;
       --accent: #1A1A1A;
+      --ok-green: #15803D;
+      --warn-amber: #B45309;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
@@ -38,7 +44,7 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 18px 14px 36px;
+      padding: 18px 14px 40px;
     }
 
     .app-card {
@@ -271,7 +277,7 @@
     }
 
     .textarea-box {
-      min-height: 92px;
+      min-height: 86px;
       resize: vertical;
       line-height: 1.55;
     }
@@ -280,6 +286,31 @@
       display: grid;
       grid-template-columns: 1fr 1.25fr;
       gap: 10px;
+    }
+
+    /* 签收时间胶囊选择 */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      background: var(--bg-input);
+      color: var(--text-sub);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-pill.selected {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-weight: 600;
+      border-color: var(--accent);
     }
 
     /* 智能识别地址栏 */
@@ -332,7 +363,7 @@
       margin-top: 8px;
     }
 
-    /* 选项卡片 / 标签 */
+    /* 选项卡片 */
     .option-list {
       display: flex;
       flex-direction: column;
@@ -350,6 +381,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .option-item.selected {
@@ -460,7 +492,7 @@
     .flip-egg-card {
       position: relative;
       width: 100%;
-      min-height: 215px;
+      min-height: 220px;
       transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
@@ -526,13 +558,13 @@
       align-items: center;
       font-size: 24px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.5;
       color: var(--text-main);
       padding: 10px 0;
     }
 
     .flip-egg-back-body.long-text {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
     }
 
@@ -570,7 +602,7 @@
       color: var(--text-main);
       background: #FFFFFF;
       border: 1px solid var(--border-light);
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -589,7 +621,12 @@
       transition: opacity 0.18s ease, transform 0.1s ease;
     }
 
-    .btn-primary:active {
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.99);
       opacity: 0.9;
     }
@@ -635,6 +672,7 @@
       border-radius: 8px;
       border: 1px solid var(--border-light);
       background: #FFFFFF;
+      color: var(--text-main);
       font-size: 12px;
       cursor: pointer;
     }
@@ -655,7 +693,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 999;
     }
 
@@ -665,8 +703,8 @@
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
-      max-height: 85vh;
+      max-width: 400px;
+      max-height: 86vh;
       overflow-y: auto;
       background: #FFFFFF;
       border-radius: 24px;
@@ -712,7 +750,7 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       font-size: 13.5px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .copy-full-btn {
@@ -725,6 +763,47 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    /* 后台管理卡片 */
+    .admin-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .admin-order-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .admin-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .admin-tag.shipped {
+      background: #DCFCE7;
+      color: var(--ok-green);
+    }
+
+    .admin-tag.pending {
+      background: #FEF3C7;
+      color: var(--warn-amber);
     }
 
     /* Toast 提示 */
@@ -749,17 +828,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* 后台管理卡片 */
-    .admin-order-item {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      line-height: 1.6;
-    }
   </style>
 </head>
 <body>
@@ -780,7 +848,7 @@
 
       <button class="music-pill" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">
         <span class="music-bars"><span></span><span></span><span></span></span>
-        <span id="musicBtnLabel">彩蛋旋律 · 播放</span>
+        <span id="musicBtnLabel">八音盒 · 静音</span>
       </button>
     </header>
 
@@ -832,25 +900,25 @@
       <p class="step-desc">选一下你的出生年月日，看看对应哪一朵生辰花（说不定藏了专属彩蛋）。</p>
 
       <div class="date-grid">
-        <select class="select-box" id="birthYear" onchange="onBirthdayChange()"></select>
-        <select class="select-box" id="birthMonth" onchange="onBirthdayChange()"></select>
-        <select class="select-box" id="birthDay" onchange="onBirthdayChange()"></select>
+        <select class="select-box" id="birthYear" onchange="onYearOrMonthChange()"></select>
+        <select class="select-box" id="birthMonth" onchange="onYearOrMonthChange()"></select>
+        <select class="select-box" id="birthDay" onchange="onBirthdayChange(true)"></select>
       </div>
 
       <div class="birthday-card" id="birthdayPreviewCard">
         <div class="birthday-card-head">
           <span id="bdayCardBadge">生辰花签</span>
-          <span id="bdayCardDate">2003-10-08</span>
+          <span id="bdayCardDate">2000-01-01</span>
         </div>
 
-        <!-- 专属生日简笔画互动区（默认仅 2004-03-28 腊肠犬显示，后续可在 CONFIG 扩充） -->
+        <!-- 专属生日简笔画互动区（仅匹配到配置表中的特定生日时显示） -->
         <div class="dachshund-stage" id="bdayCustomStage" style="display:none;" onclick="triggerDachshundPlay()">
           <div id="bdayCustomSvgWrap"></div>
-          <div class="dachshund-tip" id="bdayCustomHint">点一下小腊肠，听一段专属旋律 ♫</div>
+          <div class="dachshund-tip" id="bdayCustomHint">点一下小腊肠，听一段专属八音盒 ♫</div>
         </div>
 
-        <div class="flower-sign-title" id="flowerSignTitle">十月 · 桂花与秋英</div>
-        <div class="flower-sign-desc" id="flowerSignDesc">不动声色的清甜，风一吹就让人记住。</div>
+        <div class="flower-sign-title" id="flowerSignTitle">一月 · 腊梅与水仙</div>
+        <div class="flower-sign-desc" id="flowerSignDesc">冷空气里最先醒过来的香气，安静但很有主意。</div>
       </div>
 
       <div class="btn-row">
@@ -898,7 +966,7 @@
 
       <div class="field-group">
         <label class="field-label">有没有特别喜欢或过敏/忌讳的花？（选填）</label>
-        <input type="text" class="input-box" id="flowerNote" placeholder="比如：喜欢香一点的 / 不要百合" />
+        <input type="text" class="input-box" id="flowerNote" oninput="saveDraft()" placeholder="比如：喜欢香一点的 / 不要百合" />
       </div>
 
       <div class="btn-row">
@@ -911,7 +979,7 @@
     <section class="step-view" id="step3">
       <div class="step-code">03 / 05</div>
       <h2 class="step-title">花寄到哪里？</h2>
-      <p class="step-desc">寄出后可在首页凭手机号或专属编号自查单号。信息严格保密，仅用于这次送花，绝不外泄。</p>
+      <p class="step-desc">寄出后可在首页凭手机号或专属编号自查单号。信息加密隔离，仅用于这次送花。</p>
 
       <div class="smart-paste-bar">
         <button type="button" class="smart-paste-btn" onclick="toggleSmartPaste()">粘贴整段地址自动识别</button>
@@ -928,17 +996,26 @@
       <div class="two-col-row field-group">
         <div>
           <label class="field-label">收件人</label>
-          <input type="text" class="input-box" id="receiverName" placeholder="怎么称呼" />
+          <input type="text" class="input-box" id="receiverName" oninput="saveDraft()" placeholder="怎么称呼" />
         </div>
         <div>
           <label class="field-label">手机号</label>
-          <input type="tel" class="input-box" id="receiverPhone" placeholder="11位手机号" maxlength="11" />
+          <input type="tel" class="input-box" id="receiverPhone" oninput="saveDraft()" placeholder="11位手机号" maxlength="11" />
         </div>
       </div>
 
       <div class="field-group">
         <label class="field-label">收花地址</label>
-        <textarea class="textarea-box" id="receiverAddress" placeholder="省市区 + 详细地址（鲜花娇贵，尽量填能及时取件的地址或驿站）"></textarea>
+        <textarea class="textarea-box" id="receiverAddress" oninput="saveDraft()" placeholder="省市区 + 详细地址（鲜花娇贵，尽量填能及时取件的地址或驿站）"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">近期签收方便吗？（鲜花空运约 2–4 天达）</label>
+        <div class="pill-group" id="deliveryReadyGroup">
+          <div class="choice-pill selected" data-val="未来 3–5 天都在，可及时取件" onclick="selectChoicePill(this, 'deliveryReady')">未来 3–5 天都在</div>
+          <div class="choice-pill" data-val="白天不在，放驿站/门卫即可" onclick="selectChoicePill(this, 'deliveryReady')">放驿站/门卫即可</div>
+          <div class="choice-pill" data-val="最近出差/不在，晚几天再寄" onclick="selectChoicePill(this, 'deliveryReady')">晚几天再寄</div>
+        </div>
       </div>
 
       <div class="btn-row">
@@ -961,7 +1038,7 @@
           </div>
           <div class="option-check">✓</div>
         </div>
-        <div class="option-item" data-val="花快点寄出来就行" onclick="selectOption(this, 'rateChoice')">
+        <div class="option-item" data-val="废话少说，花快点寄出来就行" onclick="selectOption(this, 'rateChoice')">
           <div>
             <div class="option-title">废话少说，花快点寄出来就行</div>
             <div class="option-sub">务实派，直接看斗南花市实力</div>
@@ -979,7 +1056,7 @@
 
       <div class="field-group">
         <label class="field-label">想对古说点什么（选填）</label>
-        <input type="text" class="input-box" id="userMessage" placeholder="近况、吐槽、或者想许的愿都行" />
+        <input type="text" class="input-box" id="userMessage" oninput="saveDraft()" placeholder="近况、吐槽、或者想许的愿都行" />
       </div>
 
       <div class="btn-row">
@@ -994,26 +1071,26 @@
       <h2 class="step-title">你的信息已严肃录入</h2>
       <p class="step-desc">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>
 
-      <!-- 3D 反转彩蛋卡片（正面：腊肠犬简笔画；背面：专属一句话） -->
+      <!-- 3D 反转卡片（特定生日展示专属图案与暗号；普通朋友展示生辰花签） -->
       <div class="flip-egg-scene" onclick="toggleEggFlip()">
         <div class="flip-egg-card" id="flipEggCard">
           <!-- 正面 -->
           <div class="flip-egg-face flip-egg-front">
             <div class="flip-egg-header">
-              <span>EASTER EGG · 专属彩蛋</span>
-              <span id="eggTagFront">TO · c</span>
+              <span id="eggHeaderFront">FLOWER CARD · 生辰花签</span>
+              <span id="eggTagFront">TO · 朋友</span>
             </div>
             <div class="flip-egg-front-body">
               <div id="flipFrontSvgSlot"></div>
-              <span class="flip-egg-hint" id="flipFrontHint">点击卡片翻开 · 看看背后写了什么 ↻</span>
+              <span class="flip-egg-hint" id="flipFrontHint">点击卡片翻开 · 查看你的生辰花签 ↻</span>
             </div>
           </div>
 
           <!-- 背面 -->
           <div class="flip-egg-face flip-egg-back">
             <div class="flip-egg-header">
-              <span>EASTER EGG · 专属彩蛋</span>
-              <span id="eggTagBack">TO · c</span>
+              <span id="eggHeaderBack">FLOWER CARD · 生辰花签</span>
+              <span id="eggTagBack">TO · 朋友</span>
             </div>
             <div class="flip-egg-back-body" id="eggBackMessage">你美</div>
             <div class="flip-egg-footer">
@@ -1052,7 +1129,7 @@
           type="text"
           class="input-box"
           id="trackInput"
-          placeholder="手机号 / 专属编号（如 GU-0328）"
+          placeholder="手机号 / 专属编号（如 GU-1008-42）"
           onkeydown="if(event.key==='Enter') handleTrackSearch()"
         />
         <button class="btn-primary" style="width:auto;padding:0 18px;border-radius:14px;white-space:nowrap;" id="trackSearchBtn" onclick="handleTrackSearch()">查询</button>
@@ -1062,7 +1139,7 @@
     </div>
   </div>
 
-  <!-- ==================== 隐藏后台管理弹窗（连点左上角 GU·15 五次或加 ?admin=1 打开） ==================== -->
+  <!-- ==================== 隐藏后台管理弹窗（连点左上角 GU·15 五次或 URL 加 ?admin=1 打开） ==================== -->
   <div class="modal-mask" id="adminModalMask" onclick="closeAdminModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-top">
@@ -1070,20 +1147,15 @@
         <button class="modal-close" onclick="closeAdminModal()">✕</button>
       </div>
       <h3 class="step-title" style="font-size:19px;">收花名单与单号录入</h3>
-      <p class="step-desc" style="margin-bottom:12px;">在这里填入快递单号并保存，朋友就能在首页查到了。</p>
+      <p class="step-desc" style="margin-bottom:12px;">一键复制收件信息去下单，寄出后填入单号保存即可。</p>
 
-      <!-- 可直接在手机上配置 Supabase 连接参数（无需改代码） -->
-      <details style="margin-bottom:14px;background:#F5F3EE;padding:10px 12px;border-radius:12px;font-size:12px;">
-        <summary style="cursor:pointer;font-weight:600;">云端数据库配置（Supabase）</summary>
-        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
-          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseUrl" placeholder="Supabase Project URL (https://xxx.supabase.co)" />
-          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseKey" placeholder="Supabase anon public key" />
-          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseTable" placeholder="表名（默认 flower_orders）" />
-          <button class="btn-mini dark" onclick="saveCloudConfig()">保存云端配置并刷新</button>
-        </div>
-      </details>
+      <!-- 管理暗号验证条 -->
+      <div id="adminAuthBar" style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="password" class="input-box" style="padding:9px 11px;font-size:13px;" id="adminPasscodeInput" placeholder="输入管理暗号（默认 gu2026）" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <button class="btn-mini dark" style="white-space:nowrap;padding:0 14px;" onclick="unlockAdmin()">解锁名单</button>
+      </div>
 
-      <div id="adminOrderList">加载中...</div>
+      <div id="adminOrderList" style="display:none;"></div>
     </div>
   </div>
 
@@ -1092,17 +1164,16 @@
   <script>
     /**
      * =========================================================================
-     * 1. 配置区：后续新增生日彩蛋、或填写你的 Supabase 云端参数，直接改这里即可
+     * 1. 核心配置区（已内置你的 Supabase 连接参数）
      * =========================================================================
      */
     const CLOUD_CONFIG = {
-      // 如果你之前建好了 Supabase，把 URL 和 anon key 填在这里（也可在手机端后台直接填）
-      SUPABASE_URL: '',      // 例如: 'https://abcdefghijklm.supabase.co'
-      SUPABASE_ANON_KEY: '', // 例如: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
-      SUPABASE_TABLE: 'flower_orders'
+      SUPABASE_URL: 'https://gbgkztqhntbktmslgcbe.supabase.co',
+      SUPABASE_ANON_KEY: 'sb_publishable_cqItWRBqinihXtO6yvcOpw_U7IBu4OJ',
+      NOTIFY_WEBHOOK_URL: ''
     };
 
-    // 纯黑线条腊肠犬 SVG（可复用在第 1 页和第 5 页反转卡片正面）
+    // 纯黑线条腊肠犬 SVG（仅用于 2004-03-28 专属彩蛋）
     const DACHSHUND_SVG = `
       <svg class="dachshund-svg" width="144" height="72" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M36 44 C52 42, 92 42, 114 42 C122 42, 127 36, 130 28 C132 22, 138 20, 144 22 C149 24, 152 27, 154 28 C155 29, 153 33, 148 34 C143 35, 138 35, 135 40 C132 46, 128 52, 118 53 L40 53 C32 53, 28 49, 28 45" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1114,30 +1185,34 @@
       </svg>
     `;
 
-    // 专属生日彩蛋配置表（目前先做 2004-03-28 腊肠犬，后续你要补充其他人，直接按同样格式往里加）
+    // 极简线条花束 SVG（用于普通朋友第 5 页卡片正面，避免特定彩蛋串味）
+    const DEFAULT_FLOWER_SVG = `
+      <svg width="88" height="72" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 66 V34" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M48 52 C40 50, 35 44, 36 39 C41 39, 46 44, 48 52 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M48 46 C56 44, 61 38, 60 33 C55 33, 50 38, 48 46 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="48" cy="24" r="5" stroke="#1A1A1A" stroke-width="2"/>
+        <path d="M48 13 C51 16, 51 19, 48 19 C45 19, 45 16, 48 13 Z" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M48 35 C51 32, 51 29, 48 29 C45 29, 45 32, 48 35 Z" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M37 24 C40 21, 43 21, 43 24 C43 27, 40 27, 37 24 Z" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M59 24 C56 21, 53 21, 53 24 C53 27, 56 27, 59 24 Z" stroke="#1A1A1A" stroke-width="1.8"/>
+      </svg>
+    `;
+
+    // 专属生日彩蛋配置表（仅匹配到对应年月日时才触发）
     const BIRTHDAY_EASTER_EGGS = {
       '2004-03-28': {
         toTag: 'TO · c',
         codeHint: 'GU-0328',
         frontSvg: DACHSHUND_SVG,
-        step1Hint: '点一下小腊肠，听一段专属旋律 ♫',
+        step1Hint: '点一下小腊肠，听一段专属八音盒 ♫',
         flipFrontHint: '点击卡片翻开 · 看看背后写了什么 ↻',
         backMessage: '你美',
         isLongMessage: false
       }
-      // 后续扩展示例：
-      // '2003-10-03': {
-      //   toTag: 'TO · 某某',
-      //   codeHint: 'GU-1003',
-      //   frontSvg: '<svg>...</svg>',
-      //   step1Hint: '点击触发专属彩蛋',
-      //   flipFrontHint: '点击卡片翻开 ↻',
-      //   backMessage: '写给 TA 的一句话',
-      //   isLongMessage: false
-      // }
     };
 
-    // 十二月份生辰花签（兜底展示）
+    // 十二月份生辰花签
     const MONTH_FLOWERS = {
       1:  { title: '一月 · 腊梅与水仙', desc: '冷空气里最先醒过来的香气，安静但很有主意。' },
       2:  { title: '二月 · 杏花与郁金香', desc: '春天还没正式报到，你已经先一步好看了。' },
@@ -1155,50 +1230,70 @@
 
     /**
      * =========================================================================
-     * 2. 状态管理与初始化
+     * 2. 状态管理、草稿自动暂存与日期联动
      * =========================================================================
      */
     const state = {
       currentStep: 0,
-      birthday: '2004-03-28',
+      birthday: '2000-01-01',
       flowerStyle: '交给古自由发挥',
+      deliveryReady: '未来 3–5 天都在，可及时取件',
       rateChoice: '有点意思，不愧是古的风格',
       lastOrderCode: '',
       isPlayingMusic: false
     };
 
-    function getActiveCloudConfig() {
-      const saved = JSON.parse(localStorage.getItem('gu_cloud_cfg') || '{}');
+    function getCloudConfig() {
       return {
-        url: (saved.url || CLOUD_CONFIG.SUPABASE_URL || '').replace(/\/$/, ''),
-        key: saved.key || CLOUD_CONFIG.SUPABASE_ANON_KEY || '',
-        table: saved.table || CLOUD_CONFIG.SUPABASE_TABLE || 'flower_orders'
+        url: (CLOUD_CONFIG.SUPABASE_URL || '').trim().replace(/\/$/, ''),
+        key: (CLOUD_CONFIG.SUPABASE_ANON_KEY || '').trim(),
+        webhook: (CLOUD_CONFIG.NOTIFY_WEBHOOK_URL || '').trim()
       };
+    }
+
+    function getDaysInMonth(year, month) {
+      return new Date(Number(year), Number(month), 0).getDate();
+    }
+
+    function rebuildDaySelect(year, month, preferredDay) {
+      const dSel = document.getElementById('birthDay');
+      const maxDays = getDaysInMonth(year, month);
+      const targetDay = Math.min(Number(preferredDay) || 1, maxDays);
+      dSel.innerHTML = '';
+      for (let d = 1; d <= maxDays; d++) {
+        const val = String(d).padStart(2, '0');
+        const opt = new Option(`${d} 日`, val);
+        if (d === targetDay) opt.selected = true;
+        dSel.add(opt);
+      }
     }
 
     function initSelectors() {
       const ySel = document.getElementById('birthYear');
       const mSel = document.getElementById('birthMonth');
-      const dSel = document.getElementById('birthDay');
 
-      for (let y = 2008; y >= 1990; y--) {
+      for (let y = 2008; y >= 1988; y--) {
         const opt = new Option(`${y} 年`, String(y));
-        if (y === 2004) opt.selected = true;
+        if (y === 2000) opt.selected = true;
         ySel.add(opt);
       }
       for (let m = 1; m <= 12; m++) {
         const val = String(m).padStart(2, '0');
         const opt = new Option(`${m} 月`, val);
-        if (m === 3) opt.selected = true;
+        if (m === 1) opt.selected = true;
         mSel.add(opt);
       }
-      for (let d = 1; d <= 31; d++) {
-        const val = String(d).padStart(2, '0');
-        const opt = new Option(`${d} 日`, val);
-        if (d === 28) opt.selected = true;
-        dSel.add(opt);
-      }
+      rebuildDaySelect(2000, 1, 1);
+      restoreDraft();
       onBirthdayChange(false);
+    }
+
+    function onYearOrMonthChange() {
+      const y = document.getElementById('birthYear').value;
+      const m = document.getElementById('birthMonth').value;
+      const currentD = document.getElementById('birthDay').value;
+      rebuildDaySelect(y, m, currentD);
+      onBirthdayChange(true);
     }
 
     function onBirthdayChange(autoPlay = true) {
@@ -1207,6 +1302,7 @@
       const d = document.getElementById('birthDay').value;
       const bday = `${y}-${m}-${d}`;
       state.birthday = bday;
+      saveDraft();
 
       document.getElementById('bdayCardDate').textContent = bday;
       const monthNum = parseInt(m, 10);
@@ -1235,30 +1331,117 @@
       }
     }
 
+    function saveDraft() {
+      try {
+        const draft = {
+          birthday: state.birthday,
+          flowerStyle: state.flowerStyle,
+          deliveryReady: state.deliveryReady,
+          rateChoice: state.rateChoice,
+          flowerNote: document.getElementById('flowerNote')?.value || '',
+          name: document.getElementById('receiverName')?.value || '',
+          phone: document.getElementById('receiverPhone')?.value || '',
+          address: document.getElementById('receiverAddress')?.value || '',
+          message: document.getElementById('userMessage')?.value || ''
+        };
+        sessionStorage.setItem('gu_flower_draft', JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function restoreDraft() {
+      try {
+        const raw = sessionStorage.getItem('gu_flower_draft');
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.birthday && /^\d{4}-\d{2}-\d{2}$/.test(d.birthday)) {
+          const [yy, mm, dd] = d.birthday.split('-');
+          document.getElementById('birthYear').value = yy;
+          document.getElementById('birthMonth').value = mm;
+          rebuildDaySelect(yy, mm, dd);
+          state.birthday = d.birthday;
+        }
+        if (d.flowerStyle) {
+          state.flowerStyle = d.flowerStyle;
+          syncOptionSelection('flowerStyleList', d.flowerStyle);
+        }
+        if (d.deliveryReady) {
+          state.deliveryReady = d.deliveryReady;
+          syncPillSelection('deliveryReadyGroup', d.deliveryReady);
+        }
+        if (d.rateChoice) {
+          state.rateChoice = d.rateChoice;
+          syncOptionSelection('rateList', d.rateChoice);
+        }
+        if (d.flowerNote) document.getElementById('flowerNote').value = d.flowerNote;
+        if (d.name) document.getElementById('receiverName').value = d.name;
+        if (d.phone) document.getElementById('receiverPhone').value = d.phone;
+        if (d.address) document.getElementById('receiverAddress').value = d.address;
+        if (d.message) document.getElementById('userMessage').value = d.message;
+      } catch (e) {}
+    }
+
+    function syncOptionSelection(listId, val) {
+      const list = document.getElementById(listId);
+      if (!list) return;
+      list.querySelectorAll('.option-item').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-val') === val);
+      });
+    }
+
+    function syncPillSelection(groupId, val) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.querySelectorAll('.choice-pill').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-val') === val);
+      });
+    }
+
     /**
      * =========================================================================
-     * 3. 轻量 Web Audio 彩蛋轻音乐合成器（无需外部音频文件，微信内秒响）
+     * 3. 八音盒轻音乐合成器（温暖泛音 + 完整《祝你生日快乐》旋律）
      * =========================================================================
      */
     let audioCtx = null;
     let musicTimer = null;
-    const MELODY_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 1046.50];
+    const BIRTHDAY_MELODY = [
+      [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
+      [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
+      [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 2.0],
+      [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.4]
+    ];
 
-    function playSingleTone(freq, duration = 0.32) {
+    function playMusicBoxNote(freq, durationSec) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
+        const now = audioCtx.currentTime;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
-        osc.connect(gain);
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.setValueAtTime(0.18, now);
+
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + Math.max(durationSec * 1.15, 0.45));
+
+        osc1.connect(gain);
+        osc2.connect(subGain);
+        subGain.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.2);
+        osc2.stop(now + durationSec + 0.2);
       } catch (e) {}
     }
 
@@ -1267,16 +1450,21 @@
       state.isPlayingMusic = true;
       updateMusicUI();
       let idx = 0;
-      playSingleTone(MELODY_NOTES[idx++ % MELODY_NOTES.length]);
-      musicTimer = setInterval(() => {
+      const beatMs = 430;
+
+      const scheduleNext = () => {
         if (!state.isPlayingMusic) return;
-        playSingleTone(MELODY_NOTES[idx++ % MELODY_NOTES.length]);
-      }, 420);
+        const [freq, beats] = BIRTHDAY_MELODY[idx % BIRTHDAY_MELODY.length];
+        idx++;
+        playMusicBoxNote(freq, (beats * beatMs) / 1000);
+        musicTimer = setTimeout(scheduleNext, beats * beatMs);
+      };
+      scheduleNext();
     }
 
     function stopMusic() {
       state.isPlayingMusic = false;
-      if (musicTimer) clearInterval(musicTimer);
+      if (musicTimer) clearTimeout(musicTimer);
       updateMusicUI();
     }
 
@@ -1290,10 +1478,10 @@
       const label = document.getElementById('musicBtnLabel');
       if (state.isPlayingMusic) {
         btn.classList.add('playing');
-        label.textContent = '彩蛋旋律 · 播放中';
+        label.textContent = '八音盒 · 播放中';
       } else {
         btn.classList.remove('playing');
-        label.textContent = '彩蛋旋律 · 已静音';
+        label.textContent = '八音盒 · 静音';
       }
     }
 
@@ -1343,6 +1531,14 @@
       el.parentElement.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
       el.classList.add('selected');
       state[stateKey] = el.getAttribute('data-val');
+      saveDraft();
+    }
+
+    function selectChoicePill(el, stateKey) {
+      el.parentElement.querySelectorAll('.choice-pill').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      state[stateKey] = el.getAttribute('data-val');
+      saveDraft();
     }
 
     function toggleSmartPaste() {
@@ -1355,26 +1551,33 @@
         showToast('先粘贴一段收件信息哦');
         return;
       }
-      const phoneMatch = raw.match(/1[3-9]\d{9}/);
+
+      const normalized = raw.replace(/(1[3-9]\d)[\s-]+(\d{4})[\s-]+(\d{4})/g, '$1$2$3');
+      const phoneMatch = normalized.match(/1[3-9]\d{9}/);
       let phone = '';
-      let rest = raw;
+      let rest = normalized;
       if (phoneMatch) {
         phone = phoneMatch[0];
         rest = rest.replace(phone, ' ');
       }
-      rest = rest.replace(/(收件人|收货人|联系人|电话|手机|地址|所在地区|详细地址)[:：]/g, ' ');
+
+      rest = rest.replace(/(收件人|收货人|联系人|电话|手机号码|手机|地址|所在地区|详细地址)[:：]/g, ' ');
       const parts = rest.split(/[
 ,，;；	]+/).map(s => s.trim()).filter(Boolean);
 
       let name = '';
       let address = '';
       if (parts.length >= 2) {
-        parts.sort((a, b) => a.length - b.length);
-        name = parts[0];
-        address = parts.slice(1).join(' ');
+        const sorted = [...parts].sort((a, b) => a.length - b.length);
+        if (sorted[0].length <= 8 && !/[省市区县路街号楼室]/.test(sorted[0])) {
+          name = sorted[0];
+          address = parts.filter(p => p !== name).join(' ');
+        } else {
+          address = parts.join(' ');
+        }
       } else if (parts.length === 1) {
         const tokens = parts[0].split(/\s+/);
-        if (tokens.length >= 2 && tokens[0].length <= 6) {
+        if (tokens.length >= 2 && tokens[0].length <= 6 && !/[省市区县路街号]/.test(tokens[0])) {
           name = tokens[0];
           address = tokens.slice(1).join(' ');
         } else {
@@ -1386,6 +1589,7 @@
       if (phone) document.getElementById('receiverPhone').value = phone;
       if (address) document.getElementById('receiverAddress').value = address;
 
+      saveDraft();
       document.getElementById('smartPasteDrawer').classList.remove('open');
       showToast('已自动识别并填入');
     }
@@ -1397,21 +1601,44 @@
 
       if (!name) return showToast('还没填收件人哦');
       if (!/^1[3-9]\d{9}$/.test(phone)) return showToast('请填写正确的 11 位手机号');
-      if (address.length < 5) return showToast('收花地址再写详细一点吧');
+      if (address.length < 6) return showToast('收花地址再写详细一点吧');
 
+      saveDraft();
       goStep(4);
     }
 
     /**
      * =========================================================================
-     * 5. 提交数据（生成专属编号 + 同步 Supabase / 本地存储）与第 5 页反转卡片渲染
+     * 5. 提交数据（写入 Supabase）与第 5 页卡片渲染
      * =========================================================================
      */
     function generateOrderCode(birthday, phone) {
       const egg = BIRTHDAY_EASTER_EGGS[birthday];
       if (egg && egg.codeHint) return egg.codeHint;
-      const tail = phone ? phone.slice(-4) : String(Math.floor(1000 + Math.random() * 9000));
-      return `GU-${tail}`;
+      const mmdd = birthday.slice(5).replace('-', '');
+      const tail = phone ? phone.slice(-2) : String(Math.floor(10 + Math.random() * 89));
+      return `GU-${mmdd}-${tail}`;
+    }
+
+    async function sendWebhookNotify(record) {
+      const cfg = getCloudConfig();
+      if (!cfg.webhook) return;
+      try {
+        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交
+偏好：${record.flower_style}
+签收：${record.delivery_ready}${record.message ? '
+留言：' + record.message : ''}`;
+        await fetch(cfg.webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            msg_type: 'text',
+            content: { text },
+            text
+          })
+        });
+      } catch (e) {}
     }
 
     async function submitSurvey() {
@@ -1435,25 +1662,23 @@
         name: name,
         phone: phone,
         address: address,
+        delivery_ready: state.deliveryReady,
         rate_choice: state.rateChoice,
-        message: userMessage,
-        tracking_no: '',
-        express_company: '',
-        created_at: new Date().toISOString()
+        message: userMessage
       };
 
-      // 1. 始终写入本地备份，保证当前手机 100% 可查
-      const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
-      const existIdx = localList.findIndex(item => item.phone === phone);
-      if (existIdx >= 0) localList[existIdx] = { ...localList[existIdx], ...record };
-      else localList.unshift(record);
-      localStorage.setItem('gu_flower_orders', JSON.stringify(localList));
+      try {
+        const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+        localList.unshift({ ...record, tracking_no: '', express_company: '', created_at: new Date().toISOString() });
+        localStorage.setItem('gu_flower_orders', JSON.stringify(localList.slice(0, 20)));
+        localStorage.setItem('gu_last_query_key', orderCode);
+      } catch (e) {}
 
-      // 2. 若已配置 Supabase，同步写入云端
-      const cfg = getActiveCloudConfig();
+      const cfg = getCloudConfig();
+      let cloudOk = false;
       if (cfg.url && cfg.key) {
         try {
-          await fetch(`${cfg.url}/rest/v1/${cfg.table}`, {
+          const res = await fetch(`${cfg.url}/rest/v1/flower_orders`, {
             method: 'POST',
             headers: {
               'apikey': cfg.key,
@@ -1463,9 +1688,20 @@
             },
             body: JSON.stringify(record)
           });
+          cloudOk = res.ok;
+          if (!res.ok) {
+            console.error('Supabase insert error:', res.status, await res.text());
+          }
         } catch (err) {
-          console.warn('Supabase sync warning:', err);
+          console.error('Supabase network error:', err);
         }
+      }
+
+      if (cloudOk) {
+        sendWebhookNotify(record);
+        try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
+      } else {
+        showToast('网络波动，已暂存本地，请截图编号发给古');
       }
 
       renderStep5Card(name, orderCode);
@@ -1476,12 +1712,14 @@
 
     function renderStep5Card(name, orderCode) {
       const card = document.getElementById('flipEggCard');
-      card.classList.remove('is-flipped'); // 每次进入第 5 页默认先展示正面
+      card.classList.remove('is-flipped');
 
       const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
       const monthNum = parseInt(state.birthday.split('-')[1], 10);
       const flower = MONTH_FLOWERS[monthNum] || MONTH_FLOWERS[1];
 
+      const hFront = document.getElementById('eggHeaderFront');
+      const hBack = document.getElementById('eggHeaderBack');
       const tagFront = document.getElementById('eggTagFront');
       const tagBack = document.getElementById('eggTagBack');
       const frontSlot = document.getElementById('flipFrontSvgSlot');
@@ -1489,6 +1727,8 @@
       const backMsg = document.getElementById('eggBackMessage');
 
       if (egg) {
+        hFront.textContent = 'EASTER EGG · 专属彩蛋';
+        hBack.textContent = 'EASTER EGG · 专属彩蛋';
         tagFront.textContent = egg.toTag;
         tagBack.textContent = egg.toTag;
         frontSlot.innerHTML = egg.frontSvg;
@@ -1497,9 +1737,11 @@
         backMsg.classList.toggle('long-text', !!egg.isLongMessage);
       } else {
         const displayTo = `TO · ${name || '朋友'}`;
+        hFront.textContent = 'FLOWER CARD · 生辰花签';
+        hBack.textContent = 'FLOWER CARD · 生辰花签';
         tagFront.textContent = displayTo;
         tagBack.textContent = displayTo;
-        frontSlot.innerHTML = DACHSHUND_SVG;
+        frontSlot.innerHTML = DEFAULT_FLOWER_SVG;
         frontHint.textContent = '点击卡片翻开 · 查看你的生辰花签 ↻';
         backMsg.textContent = `${flower.title}：${flower.desc}`;
         backMsg.classList.add('long-text');
@@ -1509,8 +1751,7 @@
     }
 
     function toggleEggFlip() {
-      const card = document.getElementById('flipEggCard');
-      card.classList.toggle('is-flipped');
+      document.getElementById('flipEggCard').classList.toggle('is-flipped');
     }
 
     function copyOrderCode() {
@@ -1519,6 +1760,7 @@
     }
 
     function resetAndRestart() {
+      try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
       document.getElementById('receiverName').value = '';
       document.getElementById('receiverPhone').value = '';
       document.getElementById('receiverAddress').value = '';
@@ -1529,20 +1771,31 @@
 
     /**
      * =========================================================================
-     * 6. 首页快递单号自查（支持手机号或专属编号）
+     * 6. 首页快递单号自查（调用脱敏安全 RPC 函数）
      * =========================================================================
      */
     function openTrackModal() {
       document.getElementById('trackModalMask').classList.add('open');
-      document.getElementById('trackResultBox').style.display = 'none';
-      setTimeout(() => document.getElementById('trackInput').focus(), 100);
+      const input = document.getElementById('trackInput');
+      const box = document.getElementById('trackResultBox');
+      box.style.display = 'none';
+
+      const remembered = localStorage.getItem('gu_last_query_key') || '';
+      if (remembered && !input.value) {
+        input.value = remembered;
+      }
+      if (input.value.trim()) {
+        handleTrackSearch();
+      } else {
+        setTimeout(() => input.focus(), 100);
+      }
     }
 
     function closeTrackModal() {
       document.getElementById('trackModalMask').classList.remove('open');
     }
 
-    function maskPhone(phone) {
+    function maskPhoneLocal(phone) {
       if (!phone || phone.length < 7) return phone || '';
       return phone.replace(/(\d{3})\d{4}(\d+)/, '$1****$2');
     }
@@ -1563,34 +1816,40 @@
 
       let found = null;
       const upper = raw.toUpperCase();
-      const cfg = getActiveCloudConfig();
+      const cfg = getCloudConfig();
 
-      // 1. 优先从 Supabase 云端查询最新物流单号
       if (cfg.url && cfg.key) {
         try {
-          const queryFilter = encodeURIComponent(`(phone.eq.${raw},order_code.ilike.${upper})`);
-          const res = await fetch(`${cfg.url}/rest/v1/${cfg.table}?or=${queryFilter}&order=created_at.desc&limit=1`, {
+          const res = await fetch(`${cfg.url}/rest/v1/rpc/track_flower_order`, {
+            method: 'POST',
             headers: {
               'apikey': cfg.key,
-              'Authorization': `Bearer ${cfg.key}`
-            }
+              'Authorization': `Bearer ${cfg.key}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ p_query: raw })
           });
           if (res.ok) {
-            const rows = await res.json();
-            if (rows && rows.length > 0) found = rows[0];
+            const data = await res.json();
+            if (data) found = data;
           }
         } catch (e) {
-          console.warn('Cloud query error:', e);
+          console.warn('Cloud track query error:', e);
         }
       }
 
-      // 2. 兜底从本地记录查询
       if (!found) {
         const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
-        found = localList.find(item =>
+        const hit = localList.find(item =>
           (item.phone && item.phone.trim() === raw) ||
           (item.order_code && item.order_code.toUpperCase() === upper)
-        ) || null;
+        );
+        if (hit) {
+          found = {
+            ...hit,
+            phone: maskPhoneLocal(hit.phone)
+          };
+        }
       }
 
       btn.disabled = false;
@@ -1607,17 +1866,19 @@
 
       if (trackingNo) {
         box.innerHTML = `
-          <div>收件人：<b>${found.name || '朋友'}</b>（${maskPhone(found.phone)}）</div>
+          <div>收件人：<b>${found.name || '朋友'}</b>（${found.phone || ''}）</div>
           <div>专属编号：<b>${found.order_code || '-'}</b></div>
-          <div>当前状态：<span style="color:#15803D;font-weight:600;">已从云南寄出</span></div>
+          <div>花束方向：<b>${found.flower_style || '-'}</b></div>
+          <div>当前状态：<span style="color:var(--ok-green);font-weight:600;">已从云南寄出</span></div>
           <div>快递单号：<b>${company} · ${trackingNo}</b></div>
           <button class="copy-full-btn" onclick="copyText('${trackingNo}', '快递单号已复制：${trackingNo}')">一键复制快递单号</button>
         `;
       } else {
         box.innerHTML = `
-          <div>收件人：<b>${found.name || '朋友'}</b>（${maskPhone(found.phone)}）</div>
+          <div>收件人：<b>${found.name || '朋友'}</b>（${found.phone || ''}）</div>
           <div>专属编号：<b>${found.order_code || '-'}</b></div>
-          <div>当前状态：<span style="color:#B45309;font-weight:600;">已严肃录入 · 待斗南花市挑花寄出</span></div>
+          <div>花束方向：<b>${found.flower_style || '-'}</b></div>
+          <div>当前状态：<span style="color:var(--warn-amber);font-weight:600;">已严肃录入 · 待斗南花市挑花寄出</span></div>
           <div style="font-size:12px;color:#6E6E73;margin-top:4px;">挑好花寄出后单号会直接同步在这里，过阵子再来查就行。</div>
         `;
       }
@@ -1625,11 +1886,12 @@
 
     /**
      * =========================================================================
-     * 7. 内置手机端后台管理（方便你随时填快递单号）
+     * 7. 手机端后台管理（需管理暗号解锁，支持一键复制地址与单号保存）
      * =========================================================================
      */
     let brandTapCount = 0;
     let brandTapTimer = null;
+    let cachedAdminOrders = [];
 
     function handleBrandTap() {
       brandTapCount++;
@@ -1641,102 +1903,149 @@
       }
     }
 
-    function saveCloudConfig() {
-      const url = document.getElementById('cfgSupabaseUrl').value.trim();
-      const key = document.getElementById('cfgSupabaseKey').value.trim();
-      const table = document.getElementById('cfgSupabaseTable').value.trim() || 'flower_orders';
-      localStorage.setItem('gu_cloud_cfg', JSON.stringify({ url, key, table }));
-      showToast('云端配置已保存');
-      loadAdminOrders();
-    }
-
-    async function openAdminModal() {
-      const cfg = getActiveCloudConfig();
-      document.getElementById('cfgSupabaseUrl').value = cfg.url;
-      document.getElementById('cfgSupabaseKey').value = cfg.key;
-      document.getElementById('cfgSupabaseTable').value = cfg.table;
+    function openAdminModal() {
       document.getElementById('adminModalMask').classList.add('open');
-      await loadAdminOrders();
+      const savedPass = sessionStorage.getItem('gu_admin_pass') || '';
+      if (savedPass) {
+        document.getElementById('adminPasscodeInput').value = savedPass;
+        unlockAdmin();
+      }
     }
 
     function closeAdminModal() {
       document.getElementById('adminModalMask').classList.remove('open');
     }
 
-    async function loadAdminOrders() {
-      const container = document.getElementById('adminOrderList');
-      container.innerHTML = '正在读取名单...';
-      const cfg = getActiveCloudConfig();
-      let orders = [];
-
-      if (cfg.url && cfg.key) {
-        try {
-          const res = await fetch(`${cfg.url}/rest/v1/${cfg.table}?select=*&order=created_at.desc`, {
-            headers: {
-              'apikey': cfg.key,
-              'Authorization': `Bearer ${cfg.key}`
-            }
-          });
-          if (res.ok) orders = await res.json();
-        } catch (e) {}
-      }
-
-      if (!orders.length) {
-        orders = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
-      }
-
-      if (!orders.length) {
-        container.innerHTML = '<div style="color:#6E6E73;font-size:13px;">暂时还没有收到填写记录。</div>';
+    async function unlockAdmin() {
+      const pass = document.getElementById('adminPasscodeInput').value.trim();
+      if (!pass) {
+        showToast('请输入管理暗号');
         return;
       }
 
-      container.innerHTML = orders.map((o, idx) => `
-        <div class="admin-order-item">
-          <div style="display:flex;justify-content:space-between;">
-            <b>${o.name || '未填'} · ${o.phone || ''}</b>
-            <span style="font-family:var(--mono);">${o.order_code || ''}</span>
-          </div>
-          <div>生日：${o.birthday || '-'} ｜ 偏好：${o.flower_style || '-'} ${o.flower_note ? '(' + o.flower_note + ')' : ''}</div>
-          <div>地址：${o.address || '-'}</div>
-          ${o.message ? `<div>留言：${o.message}</div>` : ''}
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${o.express_company || '顺丰鲜花'}" placeholder="快递公司" />
-            <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_no_${idx}" value="${o.tracking_no || ''}" placeholder="输入快递单号" />
-            <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${o.phone}', '${o.id || ''}', ${idx})">保存</button>
-          </div>
-        </div>
-      `).join('');
-    }
+      const cfg = getCloudConfig();
+      const listEl = document.getElementById('adminOrderList');
+      listEl.style.display = 'block';
+      listEl.innerHTML = '正在验证并读取名单...';
 
-    async function updateOrderTracking(phone, rowId, idx) {
-      const comp = document.getElementById(`adm_comp_${idx}`).value.trim();
-      const no = document.getElementById(`adm_no_${idx}`).value.trim();
-
-      // 更新本地
-      const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
-      const target = localList.find(item => item.phone === phone);
-      if (target) {
-        target.express_company = comp;
-        target.tracking_no = no;
-        localStorage.setItem('gu_flower_orders', JSON.stringify(localList));
-      }
-
-      // 更新 Supabase
-      const cfg = getActiveCloudConfig();
-      if (cfg.url && cfg.key) {
-        const filter = rowId ? `id=eq.${rowId}` : `phone=eq.${phone}`;
-        await fetch(`${cfg.url}/rest/v1/${cfg.table}?${filter}`, {
-          method: 'PATCH',
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/rpc/admin_list_orders`, {
+          method: 'POST',
           headers: {
             'apikey': cfg.key,
             'Authorization': `Bearer ${cfg.key}`,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ express_company: comp, tracking_no: no })
+          body: JSON.stringify({ p_admin_code: pass })
         });
+
+        if (!res.ok) {
+          sessionStorage.removeItem('gu_admin_pass');
+          listEl.innerHTML = '<div style="color:#DC2626;font-size:13px;">管理暗号错误，无法读取名单。</div>';
+          return;
+        }
+
+        sessionStorage.setItem('gu_admin_pass', pass);
+        document.getElementById('adminAuthBar').style.display = 'none';
+        const orders = await res.json();
+        cachedAdminOrders = Array.isArray(orders) ? orders : [];
+        renderAdminOrders(cachedAdminOrders);
+      } catch (e) {
+        listEl.innerHTML = '<div style="color:#DC2626;font-size:13px;">网络请求失败，请稍后重试。</div>';
+      }
+    }
+
+    function renderAdminOrders(orders) {
+      const container = document.getElementById('adminOrderList');
+      if (!orders.length) {
+        container.innerHTML = '<div style="color:#6E6E73;font-size:13px;">暂时还没有收到填写记录。</div>';
+        return;
       }
 
-      showToast('单号已更新，朋友现在可以查到了');
+      const shippedCount = orders.filter(o => (o.tracking_no || '').trim()).length;
+      const statsHtml = `
+        <div class="admin-stats-bar">
+          <span>共 <b>${orders.length}</b> 份 ｜ 已寄出 <b>${shippedCount}</b> 份</span>
+          <button class="btn-mini" onclick="unlockAdmin()">刷新</button>
+        </div>
+      `;
+
+      const itemsHtml = orders.map((o, idx) => {
+        const isShipped = !!(o.tracking_no || '').trim();
+        return `
+          <div class="admin-order-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div>
+                <b>${escapeHtml(o.name)}</b> · ${escapeHtml(o.phone)}
+                <span class="admin-tag ${isShipped ? 'shipped' : 'pending'}">${isShipped ? '已寄出' : '待挑花'}</span>
+              </div>
+              <span style="font-family:var(--mono);font-size:11.5px;">${escapeHtml(o.order_code)}</span>
+            </div>
+            <div>生日：${escapeHtml(o.birthday || '-')} ｜ 签收：${escapeHtml(o.delivery_ready || '-')}</div>
+            <div>偏好：<b>${escapeHtml(o.flower_style || '-')}</b> ${o.flower_note ? '（' + escapeHtml(o.flower_note) + '）' : ''}</div>
+            <div>地址：${escapeHtml(o.address || '-')}</div>
+            ${o.message ? `<div>留言：${escapeHtml(o.message)}</div>` : ''}
+            <div style="margin-top:6px;">
+              <button class="btn-mini" onclick="copyFullReceiverInfo(${idx})">一键复制收件信息（顺丰/菜鸟下单）</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${escapeHtml(o.express_company || '顺丰鲜花')}" placeholder="快递公司" />
+              <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_no_${idx}" value="${escapeHtml(o.tracking_no || '')}" placeholder="输入快递单号" />
+              <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${o.id}', ${idx})">保存</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = statsHtml + itemsHtml;
+    }
+
+    function copyFullReceiverInfo(idx) {
+      const o = cachedAdminOrders[idx];
+      if (!o) return;
+      const text = `${o.name} ${o.phone} ${o.address}`;
+      copyText(text, `已复制 ${o.name} 的收件信息`);
+    }
+
+    async function updateOrderTracking(rowId, idx) {
+      const pass = sessionStorage.getItem('gu_admin_pass') || '';
+      const comp = document.getElementById(`adm_comp_${idx}`).value.trim();
+      const no = document.getElementById(`adm_no_${idx}`).value.trim();
+      const cfg = getCloudConfig();
+
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/rpc/admin_update_tracking`, {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${cfg.key}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            p_admin_code: pass,
+            p_id: rowId,
+            p_express_company: comp,
+            p_tracking_no: no
+          })
+        });
+
+        if (res.ok) {
+          showToast('单号已保存，朋友现在可以查到了');
+          unlockAdmin();
+        } else {
+          showToast('保存失败，请检查管理暗号或网络');
+        }
+      } catch (e) {
+        showToast('保存出错，请重试');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function copyText(text, toastMsg) {
@@ -1759,7 +2068,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
     // 启动初始化
