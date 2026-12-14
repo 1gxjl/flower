@@ -1099,7 +1099,7 @@
             </div>
             <div class="flip-egg-back-body" id="eggBackMessage">你美</div>
             <div class="flip-egg-footer">
-              <span class="flip-egg-hint">点击翻回正面 ↺</span>
+              <span class="flip-egg-hint" id="flipBackHint">点击翻回正面 ↺</span>
               <span>—— 古</span>
             </div>
           </div>
@@ -1206,6 +1206,21 @@
 
     // 专属生日彩蛋配置表（仅匹配到对应年月日时才触发）
     const BIRTHDAY_EASTER_EGGS = {
+      '2003-10-03': {
+        toTag: 'TO · 专属彩蛋',
+        backMessage: '祝福你在尘世中幸福修行',
+        isLongMessage: true
+      },
+      '2004-10-03': {
+        toTag: 'TO · 专属彩蛋',
+        backMessage: '祝福你在尘世中幸福修行',
+        isLongMessage: true
+      },
+      '2003-12-21': {
+        toTag: 'TO · 专属彩蛋',
+        backMessage: '兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么',
+        isLongMessage: true
+      },
       '2004-03-28': {
         toTag: 'TO · c',
         codeHint: 'GU-0328',
@@ -1214,6 +1229,41 @@
         flipFrontHint: '点击卡片翻开 · 看看背后写了什么 ↻',
         backMessage: '你美',
         isLongMessage: false
+      },
+      '2004-08-29': {
+        toTag: 'TO · 专属彩蛋',
+        backMessage: '兄弟，别开那么快',
+        isLongMessage: false
+      },
+      '2001-12-14': {
+        toTag: 'TO · 水牛',
+        backMessage: '水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念',
+        isLongMessage: true
+      },
+      '2003-08-22': {
+        toTag: 'TO · 狗熊',
+        backMessage: '狗熊，我们啥时候能再聚呀？',
+        isLongMessage: true
+      },
+      '2003-12-28': {
+        toTag: 'TO · 锟',
+        backMessage: '锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。',
+        isLongMessage: true
+      },
+      '2002-08-27': {
+        toTag: 'TO · 专属彩蛋',
+        backMessage: 'As we make our nirvana, sacred, so pure.',
+        isLongMessage: true
+      },
+      '2004-05-19': {
+        toTag: 'TO · 阿争',
+        backMessage: '阿争，你应该收不了花，但是如果你填了，我希望你看见这些，希望等你回来的时候，我们可以亲自去接你给你花。',
+        isLongMessage: true
+      },
+      '2004-02-10': {
+        toTag: 'TO · 弟弟',
+        backMessage: '弟弟，以后我们都要发财，一定',
+        isLongMessage: true
       }
     };
 
@@ -1245,7 +1295,8 @@
       deliveryReady: '未来 3–5 天都在，可及时取件',
       rateChoice: '有点意思，不愧是古的风格',
       lastOrderCode: '',
-      isPlayingMusic: false
+      isPlayingMusic: false,
+      cardPhase: 0 // 0: 正面植物标本; 1: 生辰花签; 2: 专属彩蛋祝福语（仅匹配特定生日时启用）
     };
 
     function getCloudConfig() {
@@ -1322,11 +1373,11 @@
 
       if (egg) {
         badge.textContent = 'EASTER EGG · 专属生日彩蛋';
-        toText.textContent = egg.toTag;
+        toText.textContent = egg.toTag || 'TO · 专属彩蛋';
         stage.style.display = 'flex';
-        document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg;
-        document.getElementById('bdayCustomHint').textContent = egg.step1Hint;
-        if (autoPlay && state.currentStep === 1) {
+        document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg || DEFAULT_FLOWER_SVG;
+        document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '专属彩蛋已解锁，翻到最后页可连续翻转查看 ♫';
+        if (autoPlay && state.currentStep === 1 && egg.frontSvg) {
           triggerDachshundPlay();
         }
       } else {
@@ -1526,7 +1577,7 @@
         }
       }
 
-      if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]) {
+      if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]?.frontSvg) {
         triggerDachshundPlay();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1567,7 +1618,8 @@
       }
 
       rest = rest.replace(/(收件人|收货人|联系人|电话|手机号码|手机|地址|所在地区|详细地址)[:：]/g, ' ');
-      const parts = rest.split(/[\n,，;；\t]+/).map(s => s.trim()).filter(Boolean);
+      const parts = rest.split(/[
+,，;；	]+/).map(s => s.trim()).filter(Boolean);
 
       let name = '';
       let address = '';
@@ -1628,7 +1680,10 @@
       const cfg = getCloudConfig();
       if (!cfg.webhook) return;
       try {
-        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交\n偏好：${record.flower_style}\n签收：${record.delivery_ready}${record.message ? '\n留言：' + record.message : ''}`;
+        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交
+偏好：${record.flower_style}
+签收：${record.delivery_ready}${record.message ? '
+留言：' + record.message : ''}`;
         await fetch(cfg.webhook, {
           method: 'POST',
           mode: 'no-cors',
@@ -1711,13 +1766,12 @@
       goStep(5);
     }
 
-    function renderStep5Card(name, orderCode) {
-      const card = document.getElementById('flipEggCard');
-      card.classList.remove('is-flipped');
-
+    function applyCardFaceContent(phase) {
+      const name = document.getElementById('receiverName')?.value.trim() || '朋友';
       const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
       const monthNum = parseInt(state.birthday.split('-')[1], 10);
       const flower = MONTH_FLOWERS[monthNum] || MONTH_FLOWERS[1];
+      const displayTo = egg?.toTag || `TO · ${name}`;
 
       const hFront = document.getElementById('eggHeaderFront');
       const hBack = document.getElementById('eggHeaderBack');
@@ -1726,33 +1780,76 @@
       const frontSlot = document.getElementById('flipFrontSvgSlot');
       const frontHint = document.getElementById('flipFrontHint');
       const backMsg = document.getElementById('eggBackMessage');
+      const backHint = document.getElementById('flipBackHint');
 
-      if (egg) {
-        hFront.textContent = 'EASTER EGG · 专属彩蛋';
-        hBack.textContent = 'EASTER EGG · 专属彩蛋';
-        tagFront.textContent = egg.toTag;
-        tagBack.textContent = egg.toTag;
-        frontSlot.innerHTML = egg.frontSvg;
-        frontHint.textContent = egg.flipFrontHint;
-        backMsg.textContent = egg.backMessage;
-        backMsg.classList.toggle('long-text', !!egg.isLongMessage);
-      } else {
-        const displayTo = `TO · ${name || '朋友'}`;
+      frontSlot.innerHTML = (egg && egg.frontSvg) ? egg.frontSvg : DEFAULT_FLOWER_SVG;
+      tagFront.textContent = displayTo;
+      tagBack.textContent = displayTo;
+
+      if (!egg) {
+        // 无专属彩蛋：正反两面切换（0: 正面植物标本, 1: 背面生辰花签）
         hFront.textContent = 'FLOWER CARD · 生辰花签';
         hBack.textContent = 'FLOWER CARD · 生辰花签';
-        tagFront.textContent = displayTo;
-        tagBack.textContent = displayTo;
-        frontSlot.innerHTML = DEFAULT_FLOWER_SVG;
         frontHint.textContent = '点击卡片翻开 · 查看你的生辰花签 ↻';
         backMsg.textContent = `${flower.title}：${flower.desc}`;
         backMsg.classList.add('long-text');
+        backHint.textContent = '点击翻回正面 ↺';
+        return;
       }
 
+      // 有专属彩蛋：多面循环切换（0: 正面植物标本 -> 1: 生辰花签 -> 2: 专属彩蛋祝福语 -> 0...）
+      if (phase === 0) {
+        hFront.textContent = 'FLOWER CARD · 正面植物';
+        frontHint.textContent = egg.flipFrontHint || '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻';
+      } else if (phase === 1) {
+        hBack.textContent = 'FLOWER CARD · 生辰花签';
+        backMsg.textContent = `${flower.title}：${flower.desc}`;
+        backMsg.classList.add('long-text');
+        backHint.textContent = '点击继续翻转 · 查看专属彩蛋 ↻';
+      } else if (phase === 2) {
+        hFront.textContent = 'EASTER EGG · 专属彩蛋';
+        frontSlot.innerHTML = '';
+        frontSlot.className = 'flip-egg-back-body' + (egg.isLongMessage ? ' long-text' : '');
+        frontSlot.textContent = egg.backMessage;
+        frontHint.textContent = '点击翻回正面植物 ↺';
+      }
+    }
+
+    function renderStep5Card(name, orderCode) {
+      const card = document.getElementById('flipEggCard');
+      const frontSlot = document.getElementById('flipFrontSvgSlot');
+      frontSlot.className = '';
+      state.cardPhase = 0;
+      card.classList.remove('is-flipped');
+      applyCardFaceContent(0);
       document.getElementById('finalOrderCodeChip').textContent = `编号 ${orderCode}`;
     }
 
     function toggleEggFlip() {
-      document.getElementById('flipEggCard').classList.toggle('is-flipped');
+      const card = document.getElementById('flipEggCard');
+      const frontSlot = document.getElementById('flipFrontSvgSlot');
+      const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
+
+      if (!egg) {
+        state.cardPhase = state.cardPhase === 0 ? 1 : 0;
+        applyCardFaceContent(state.cardPhase);
+        card.classList.toggle('is-flipped', state.cardPhase === 1);
+        return;
+      }
+
+      // 有专属彩蛋时，按 0 -> 1 -> 2 -> 0 连续翻转
+      const nextPhase = (state.cardPhase + 1) % 3;
+      const toBack = nextPhase === 1;
+
+      if (toBack) {
+        applyCardFaceContent(1);
+        card.classList.add('is-flipped');
+      } else {
+        frontSlot.className = '';
+        applyCardFaceContent(nextPhase);
+        card.classList.remove('is-flipped');
+      }
+      state.cardPhase = nextPhase;
     }
 
     function copyOrderCode() {
