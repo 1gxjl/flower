@@ -555,7 +555,6 @@
       }, 2200);
     }
 
-    // 快捷花材标签点选联动
     document.querySelectorAll("#flower-tags .tag-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const input = document.getElementById("flower");
@@ -573,7 +572,6 @@
       });
     });
 
-    // 提交表单到 Supabase
     document.getElementById("flower-form").addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = document.getElementById("submit-btn");
