@@ -80,51 +80,6 @@
       user-select: none;
     }
 
-    .music-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-subtle);
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .music-pill.playing {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .music-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 10px;
-    }
-
-    .music-bars span {
-      display: block;
-      width: 2px;
-      height: 4px;
-      background: currentColor;
-      border-radius: 1px;
-    }
-
-    .music-pill.playing .music-bars span:nth-child(1) { animation: eq 0.8s infinite ease-in-out; }
-    .music-pill.playing .music-bars span:nth-child(2) { animation: eq 0.6s infinite 0.2s ease-in-out; }
-    .music-pill.playing .music-bars span:nth-child(3) { animation: eq 0.7s infinite 0.4s ease-in-out; }
-
-    @keyframes eq {
-      0%, 100% { height: 3px; }
-      50% { height: 10px; }
-    }
-
     /* 进度条区域 */
     .progress-wrap {
       margin-bottom: 18px;
@@ -203,11 +158,6 @@
       line-height: 1.85;
       color: #2C2C2E;
       margin: 0 0 14px;
-    }
-
-    .cover-copy.bold-line {
-      font-weight: 600;
-      color: var(--text-main);
     }
 
     .cover-sign {
@@ -369,7 +319,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .option-item {
@@ -421,7 +371,55 @@
       color: #FFFFFF;
     }
 
-    /* 第 1 页生日预览卡 */
+    /* 评价彩蛋反馈气泡 */
+    .rate-egg-box {
+      background: #FAF9F6;
+      border: 1px dashed #D6D2C8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .rate-egg-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .rate-egg-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .rate-custom-wrap {
+      margin-top: 10px;
+    }
+
+    .rate-custom-wrap .input-box {
+      background: #FFFFFF;
+      border-color: #DCD9D0;
+      font-size: 13.5px;
+      padding: 10px 12px;
+    }
+
+    .rate-custom-wrap .input-box:focus {
+      border-color: var(--accent);
+    }
+
+    .rate-custom-reply {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ok-green);
+      font-weight: 500;
+    }
+
+    /* 第 1 页生日预览卡 & 音符特效 */
     .birthday-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
@@ -443,13 +441,46 @@
     }
 
     .dachshund-stage {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px 0 12px;
+      padding: 10px 0 12px;
       border-bottom: 1px dashed #E2DFD7;
       margin-bottom: 12px;
       cursor: pointer;
+      user-select: none;
+    }
+
+    .note-burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .floating-note {
+      position: absolute;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      opacity: 0;
+      pointer-events: none;
+      animation: noteFloatUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes noteFloatUp {
+      0% {
+        opacity: 0;
+        transform: translate(0, 4px) scale(0.75) rotate(-8deg);
+      }
+      22% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 14px), -34px) scale(1.12) rotate(12deg);
+      }
     }
 
     .egg-art-svg.wagging .dog-tail {
@@ -462,13 +493,22 @@
       animation: hornPulse 0.28s ease-in-out 4;
     }
 
-    .egg-art-svg.wagging .lillard-arm {
-      transform-origin: 86px 28px;
-      animation: armTap 0.24s ease-in-out 4;
+    .egg-art-svg.wagging .bball-arc {
+      animation: arcPulse 0.45s ease-in-out 2;
     }
 
     .egg-art-svg.wagging .f1-car-group {
       animation: f1Rev 0.45s ease-in-out 2;
+    }
+
+    .egg-art-svg.wagging .salute-arm {
+      transform-origin: 82px 44px;
+      animation: saluteLift 0.4s ease-in-out 2;
+    }
+
+    .egg-art-svg.wagging .couple-heart {
+      transform-origin: 75px 18px;
+      animation: heartBeat 0.38s ease-in-out 3;
     }
 
     @keyframes tailWag {
@@ -481,14 +521,24 @@
       50% { transform: scale(1.08); }
     }
 
-    @keyframes armTap {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(10deg); }
+    @keyframes arcPulse {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.55; transform: translateY(-2px); }
     }
 
     @keyframes f1Rev {
       0%, 100% { transform: translateX(0); }
       50% { transform: translateX(4px); }
+    }
+
+    @keyframes saluteLift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
     }
 
     .dachshund-tip {
@@ -509,7 +559,7 @@
       color: var(--text-sub);
     }
 
-    /* 第 5 页 3D 反转卡片 */
+    /* 第 4 页 3D 反转卡片 */
     .flip-egg-scene {
       width: 100%;
       perspective: 1000px;
@@ -517,6 +567,7 @@
       margin: 18px 0 14px;
       cursor: pointer;
       user-select: none;
+      position: relative;
     }
 
     .flip-egg-card {
@@ -863,7 +914,7 @@
 <body>
 
   <main class="app-card">
-    <!-- 顶部栏 -->
+    <!-- 顶部栏（已移除右上角音乐盒按钮） -->
     <header class="top-bar">
       <div class="brand-tag" onclick="handleBrandTap()" title="GU">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -875,11 +926,6 @@
         </svg>
         <span>GU</span>
       </div>
-
-      <button class="music-pill" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">
-        <span class="music-bars"><span></span><span></span><span></span></span>
-        <span id="musicBtnLabel">八音盒 · 静音</span>
-      </button>
     </header>
 
     <!-- 进度条（封面页隐藏，01~05 显示） -->
@@ -902,17 +948,13 @@
       <div class="cover-hero">
         <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜、微笑的人物形象">
           <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- 反戴的棒球帽帽冠（帽檐朝右后方伸出） -->
             <path d="M11 15a8 8 0 0 1 16 0" />
             <path d="M11 15h16" />
             <path d="M26.5 14.5h6.5c0.4 1.8-1.8 3.2-6 3.2" />
-            <!-- 脸部轮廓 -->
             <path d="M12 15v5.5a7 7 0 0 0 14 0V15" />
-            <!-- 眼镜 -->
             <rect x="13" y="17.2" width="4.5" height="3.2" rx="1" />
             <rect x="19.5" y="17.2" width="4.5" height="3.2" rx="1" />
             <path d="M17.5 18.8h2" />
-            <!-- 微笑 -->
             <path d="M16 24.2c1.2 1.6 4.2 1.6 5.4 0" />
           </svg>
         </div>
@@ -949,8 +991,9 @@
 
         <!-- 专属生日简笔画互动区（仅匹配到配置表中的特定生日时显示） -->
         <div class="dachshund-stage" id="bdayCustomStage" style="display:none;" onclick="triggerCustomEggPlay()">
+          <div class="note-burst-layer" id="step1NoteLayer"></div>
           <div id="bdayCustomSvgWrap"></div>
-          <div class="dachshund-tip" id="bdayCustomHint">点一下小简笔画，听一段专属旋律 ♫</div>
+          <div class="dachshund-tip" id="bdayCustomHint">点一下小简笔画，听一段专属音效 ♪</div>
         </div>
 
         <div class="flower-sign-title" id="flowerSignTitle">一月 · 腊梅与水仙</div>
@@ -1056,59 +1099,19 @@
 
       <div class="btn-row">
         <button class="btn-back" onclick="goStep(2)">上一步</button>
-        <button class="btn-primary" onclick="validateAndNextFromAddress()">下一步</button>
+        <button class="btn-primary" id="submitAddressBtn" onclick="validateAndSubmitAddress()">提交信息</button>
       </div>
     </section>
 
-    <!-- ==================== 04 / 05 链接评价与留言 ==================== -->
+    <!-- ==================== 04 / 05 信息已录入与反转卡片 ==================== -->
     <section class="step-view" id="step4">
       <div class="step-code">04 / 05</div>
-      <h2 class="step-title">这个小网页怎么样？</h2>
-      <p class="step-desc">随手选个评价，顺便留句话给我。</p>
-
-      <div class="option-list" id="rateList">
-        <div class="option-item selected" data-val="有点意思，不愧是古的风格" onclick="selectOption(this, 'rateChoice')">
-          <div>
-            <div class="option-title">有点意思，不愧是古的风格</div>
-            <div class="option-sub">审美在线，坐等收花</div>
-          </div>
-          <div class="option-check">✓</div>
-        </div>
-        <div class="option-item" data-val="废话少说，花快点寄出来就行" onclick="selectOption(this, 'rateChoice')">
-          <div>
-            <div class="option-title">废话少说，花快点寄出来就行</div>
-            <div class="option-sub">务实派，直接看斗南花市实力</div>
-          </div>
-          <div class="option-check">✓</div>
-        </div>
-        <div class="option-item" data-val="一般般吧，勉强给个面子" onclick="selectOption(this, 'rateChoice')">
-          <div>
-            <div class="option-title">一般般吧，勉强给个面子</div>
-            <div class="option-sub">嘴硬心软型选手</div>
-          </div>
-          <div class="option-check">✓</div>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">想对古说点什么（选填）</label>
-        <input type="text" class="input-box" id="userMessage" oninput="saveDraft()" placeholder="近况、吐槽、或者想许的愿都行" />
-      </div>
-
-      <div class="btn-row">
-        <button class="btn-back" onclick="goStep(3)">上一步</button>
-        <button class="btn-primary" id="submitBtn" onclick="submitSurvey()">提交信息</button>
-      </div>
-    </section>
-
-    <!-- ==================== 05 / 05 最终确认与反转卡片 ==================== -->
-    <section class="step-view" id="step5">
-      <div class="step-code">05 / 05</div>
       <h2 class="step-title">你的信息已严肃录入</h2>
       <p class="step-desc">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>
 
       <!-- 3D 反转卡片 -->
       <div class="flip-egg-scene" onclick="toggleEggFlip()">
+        <div class="note-burst-layer" id="step4NoteLayer"></div>
         <div class="flip-egg-card" id="flipEggCard">
           <!-- 正面 -->
           <div class="flip-egg-face flip-egg-front">
@@ -1144,8 +1147,68 @@
       </div>
 
       <div class="btn-row">
+        <button class="btn-back" onclick="goStep(3)">上一步</button>
+        <button class="btn-primary" onclick="goStep(5)">下一步</button>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / 05 链接评价与留言 ==================== -->
+    <section class="step-view" id="step5">
+      <div class="step-code">05 / 05</div>
+      <h2 class="step-title">这个链接做的怎么样？</h2>
+      <p class="step-desc">随手选个评价，顺便留句话给我。</p>
+
+      <div class="option-list" id="rateList">
+        <div class="option-item" data-key="A" data-val="A. 拉完了" onclick="selectRateOption(this)">
+          <div>
+            <div class="option-title">A. 拉完了</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-key="B" data-val="B. 一般" onclick="selectRateOption(this)">
+          <div>
+            <div class="option-title">B. 一般</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item selected" data-key="C" data-val="C. 很好" onclick="selectRateOption(this)">
+          <div>
+            <div class="option-title">C. 很好</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-key="D" data-val="D. 自己答" onclick="selectRateOption(this)">
+          <div>
+            <div class="option-title">D. 自己答</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+      </div>
+
+      <!-- 评价选项即时彩蛋气泡 -->
+      <div class="rate-egg-box" id="rateEggBox">
+        <div class="rate-egg-tag">GU · 彩蛋回应</div>
+        <div class="rate-egg-text" id="rateEggText">有品味，这是古严肃使用ai制作的第一个产品</div>
+        <div class="rate-custom-wrap" id="rateCustomWrap" style="display:none;">
+          <input
+            type="text"
+            class="input-box"
+            id="rateCustomInput"
+            oninput="onCustomRateInput()"
+            placeholder="输入你的专属评价..."
+          />
+          <div class="rate-custom-reply" id="rateCustomReply" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">想对古说点什么（选填）</label>
+        <input type="text" class="input-box" id="userMessage" oninput="saveDraft()" placeholder="近况、吐槽、或者想许的愿都行" />
+      </div>
+
+      <div class="btn-row">
         <button class="btn-back" onclick="goStep(4)">上一步</button>
-        <button class="btn-primary" onclick="resetAndRestart()">再填一份</button>
+        <button class="btn-primary" id="finishBtn" onclick="submitFeedbackAndFinish()">完成并保存评价</button>
       </div>
     </section>
   </main>
@@ -1199,7 +1262,7 @@
   <script>
     /**
      * =========================================================================
-     * 1. 核心配置区（已内置你的 Supabase 连接参数）
+     * 1. 核心配置区（Supabase 连接参数）
      * =========================================================================
      */
     const CLOUD_CONFIG = {
@@ -1227,7 +1290,7 @@
           <path d="M36 33 H52 L98 17 V63 L52 47 H36 Z" fill="#FDE68A" stroke="#C69214" stroke-width="2.3" stroke-linejoin="round"/>
           <path d="M52 30 V50" stroke="#9A6B0A" stroke-width="2" stroke-linecap="round"/>
           <path d="M98 17 C106 25, 106 55, 98 63" stroke="#C69214" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M42 47 L46 65 H55 L51 47" fill="#FCD34D" stroke="#C69214" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M42 47 L46 65 H55 L51 47" fill="#FCD34D" stroke="#C69214" stroke-width="2.3" stroke-linejoin="round"/>
         </g>
         <path d="M113 28 C118 33, 118 47, 113 52" stroke="#C69214" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M121 21 C129 31, 129 49, 121 59" stroke="#C69214" stroke-width="2.2" stroke-linecap="round"/>
@@ -1235,42 +1298,42 @@
       </svg>
     `;
 
-    // 利拉德名场面（Dame Time 看表指手腕）简笔画 SVG（2003-12-21）
+    // DAME TIME 利拉德投超远三分（含球员发带跳投 + 超远抛物线 + 篮板篮筐）简笔画 SVG（2003-12-21）
     const LILLARD_TIME_SVG = `
-      <svg class="egg-art-svg" width="136" height="76" viewBox="0 0 150 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 头部与发带 -->
-        <circle cx="72" cy="18" r="9.5" stroke="#1A1A1A" stroke-width="2.2"/>
-        <path d="M62.5 16.5 H81.5" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="69" cy="19.5" r="1.2" fill="#1A1A1A"/>
-        <circle cx="75.5" cy="19.5" r="1.2" fill="#1A1A1A"/>
-        <path d="M69.5 23.5 C71 25, 73.5 25, 75 23.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- 球衣与双腿站姿 -->
-        <path d="M58 31 H86 L82 54 H62 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M65 54 L59 75 M79 54 L85 75" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
-        <path d="M55 75 H62 M82 75 H89" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- 左手抬腕看表 + 右手食指指表 -->
-        <path d="M60 35 L48 44 L64 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="65" cy="46" r="3.5" stroke="#1A1A1A" stroke-width="2"/>
-        <g class="lillard-arm">
-          <path d="M84 35 L95 45 L72 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M72 46 L68.5 46" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+      <svg class="egg-art-svg" width="164" height="76" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 左侧利拉德发带跳投轮廓 -->
+        <circle cx="30" cy="28" r="6.5" stroke="#1A1A1A" stroke-width="2.1"/>
+        <path d="M23.5 26.5 H36.5" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M23 38 H37 L35 55 H25 Z" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M27 55 L23 73 M33 55 L38 72" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 投篮出手手臂 -->
+        <path d="M35 40 L44 26 L49 21" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 40 L34 30 L44 25" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- 超远三分高抛物线与篮球 -->
+        <g class="bball-arc">
+          <path d="M53 19 Q 96 2, 141 28" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>
+          <circle cx="96" cy="11" r="4.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+          <path d="M92 11 H100 M96 7 V15" stroke="#1A1A1A" stroke-width="1.2"/>
         </g>
+        <!-- 右侧篮板、篮筐与篮网 -->
+        <path d="M156 14 V40" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M156 28 H164 V74" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="146" cy="31" rx="9" ry="2.4" stroke="#1A1A1A" stroke-width="2"/>
+        <path d="M139 32 L142 42 H150 L153 32" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M142 36 H150" stroke="#1A1A1A" stroke-width="1.3"/>
       </svg>
     `;
 
     // 消防员简笔画 SVG（2004-08-29）
     const FIREFIGHTER_SVG = `
       <svg class="egg-art-svg" width="136" height="76" viewBox="0 0 150 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 消防头盔 -->
         <path d="M46 24 C46 13, 74 13, 74 24 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M39 24 H81" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M57 14.5 L60 19 L63 14.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
-        <!-- 面部与救援服 -->
         <path d="M49 24 V33 C49 38, 71 38, 71 33 V24" stroke="#1A1A1A" stroke-width="2.1"/>
         <path d="M45 41 H75 L78 60 H42 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M44 52 H76" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 3"/>
         <path d="M52 60 L50 75 M68 60 L70 75" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
-        <!-- 水枪与喷水弧线 -->
         <path d="M75 45 L98 43 L103 40 V48 L98 45 L75 47" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
         <path d="M107 41 C116 36, 125 35, 134 38" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
         <path d="M107 46 C116 50, 125 51, 134 49" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
@@ -1280,16 +1343,12 @@
     // 水牛吃草简笔画 SVG（2001-12-14）
     const BUFFALO_GRAZING_SVG = `
       <svg class="egg-art-svg" width="144" height="74" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 水牛身躯、牛角与低头吃草姿势 -->
         <path d="M36 42 C38 28, 76 26, 98 35 C108 39, 114 48, 118 56 L128 58 C129 62, 124 65, 116 64 L104 61 L96 55 L42 55 C35 55, 34 48, 36 42 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- 弯角与耳朵 -->
         <path d="M104 42 C98 33, 104 25, 112 29" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M111 45 L117 41" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
         <circle cx="116" cy="51" r="1.4" fill="#1A1A1A"/>
-        <!-- 四肢与尾巴 -->
         <path d="M44 55 L42 68 M54 55 L55 68 M88 55 L87 68 M97 55 L99 68" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M36 45 C27 46, 23 53, 24 60" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-        <!-- 草丛 -->
         <path d="M112 68 L109 59 M118 68 L118 57 M124 68 L127 58 M132 68 L130 60 M138 68 L141 61" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
         <path d="M18 68 H144" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
@@ -1298,10 +1357,8 @@
     // 黄毛小狗熊简笔画 SVG（2003-08-22）
     const YELLOW_BEAR_SVG = `
       <svg class="egg-art-svg" width="128" height="76" viewBox="0 0 140 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 圆耳朵 -->
         <circle cx="51" cy="21" r="7.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
         <circle cx="89" cy="21" r="7.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
-        <!-- 脑袋与黄毛短线 -->
         <circle cx="70" cy="34" r="17.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
         <path d="M66 17 L68 21 M71 17 L71 21 M75 18 L73 21" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
         <circle cx="63.5" cy="32" r="1.6" fill="#1A1A1A"/>
@@ -1309,7 +1366,6 @@
         <ellipse cx="70" cy="37.5" rx="4.5" ry="3.2" fill="#FEF9C3" stroke="#1A1A1A" stroke-width="1.6"/>
         <circle cx="70" cy="36.5" r="1.5" fill="#1A1A1A"/>
         <path d="M67 39.5 C68.5 41.5, 71.5 41.5, 73 39.5" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/>
-        <!-- 身体与四肢 -->
         <ellipse cx="70" cy="60" rx="15" ry="14.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2.2"/>
         <path d="M55 53 L45 61 M85 53 L95 61" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
         <ellipse cx="59" cy="74" rx="5.5" ry="3.5" fill="#FDE047" stroke="#1A1A1A" stroke-width="2"/>
@@ -1321,26 +1377,90 @@
     const F1_CAR_SVG = `
       <svg class="egg-art-svg" width="148" height="72" viewBox="0 0 164 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="f1-car-group">
-          <!-- 尾翼与进气口 -->
           <path d="M24 27 H38 L42 42 H28 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M22 27 H40" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- 流线型车身与座舱 -->
           <path d="M36 42 L68 38 L94 37 L138 44 L138 49 L92 51 L40 50 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M74 38 C79 31, 91 31, 96 37" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- 前翼 -->
           <path d="M132 48 H146 L142 53 H130" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
-          <!-- 车轮 -->
           <circle cx="52" cy="52" r="10.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.4"/>
           <circle cx="52" cy="52" r="4" stroke="#1A1A1A" stroke-width="1.8"/>
           <circle cx="122" cy="52" r="10.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.4"/>
           <circle cx="122" cy="52" r="4" stroke="#1A1A1A" stroke-width="1.8"/>
         </g>
-        <!-- 尾流速度线 -->
         <path d="M10 35 H20 M8 43 H22 M12 51 H24" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
     `;
 
-    // 极简线条花束 SVG（普通朋友第 5 页卡片正面）
+    // 考拉抱树干简笔画 SVG（2002-08-27）
+    const KOALA_SVG = `
+      <svg class="egg-art-svg" width="132" height="76" viewBox="0 0 144 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 尤加利树干与树叶 -->
+        <path d="M88 12 V74 M97 12 V74" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M97 22 C106 18, 112 21, 110 26 C105 28, 100 26, 97 22 Z" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M88 17 C79 13, 74 16, 76 21 C80 23, 85 21, 88 17 Z" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- 考拉大圆耳朵 -->
+        <circle cx="46" cy="29" r="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1"/>
+        <circle cx="77" cy="27" r="7.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1"/>
+        <!-- 考拉脑袋与大黑鼻子 -->
+        <circle cx="62" cy="34" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.2"/>
+        <ellipse cx="66" cy="36" rx="3.4" ry="4.5" fill="#1A1A1A"/>
+        <path d="M55 32 C56.5 30.8, 58.5 30.8, 60 32" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M70 31.5 C71.2 30.5, 72.8 30.5, 74 31.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 考拉身体与抱树手臂 -->
+        <path d="M53 46 C44 52, 45 67, 57 70 C67 72, 77 68, 82 61" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M72 47 L93 47 C96 47, 96 52, 92 52 L75 52" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M74 62 L92 62 C95 62, 95 67, 91 67 L73 67" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    // 军人敬礼简笔画 SVG（2004-05-19）
+    const SOLDIER_SALUTE_SVG = `
+      <svg class="egg-art-svg" width="132" height="76" viewBox="0 0 144 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 军帽与帽檐 -->
+        <path d="M53 20 L57 12 H83 L87 20 Z" stroke="#1A1A1A" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M49 20 H91" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="70" cy="16" r="1.6" fill="#1A1A1A"/>
+        <!-- 脸部轮廓 -->
+        <path d="M58 20 V29 C58 35.5, 82 35.5, 82 29 V20" stroke="#1A1A1A" stroke-width="2.1"/>
+        <circle cx="65" cy="25.5" r="1.3" fill="#1A1A1A"/>
+        <circle cx="75" cy="25.5" r="1.3" fill="#1A1A1A"/>
+        <path d="M67 30.5 H73" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 军装肩章与上身 -->
+        <path d="M51 39 H89 L86 68 H54 Z" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M65 39 L70 45 L75 39" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M70 45 V68" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M54 57 H86" stroke="#1A1A1A" stroke-width="2"/>
+        <!-- 左手自然垂放，右手标准敬礼 -->
+        <path d="M51 41 L46 63" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="salute-arm">
+          <path d="M89 41 L103 33 L88 21" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    `;
+
+    // 情侣画像简笔画 SVG（2004-02-10）
+    const COUPLE_PORTRAIT_SVG = `
+      <svg class="egg-art-svg" width="144" height="76" viewBox="0 0 156 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 中间小爱心 -->
+        <path class="couple-heart" d="M78 23 C78 23, 71 17.5, 71 13.5 C71 11, 73 9.5, 75.2 9.5 C76.7 9.5, 77.6 10.4, 78 11.4 C78.4 10.4, 79.3 9.5, 80.8 9.5 C83 9.5, 85 11, 85 13.5 C85 17.5, 78 23, 78 23 Z" fill="#FECDD3" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- 左侧男生 -->
+        <circle cx="52" cy="36" r="12" stroke="#1A1A1A" stroke-width="2.1"/>
+        <path d="M41 33 C43 24, 59 22, 63 31" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="48" cy="35.5" r="1.3" fill="#1A1A1A"/>
+        <circle cx="56" cy="35.5" r="1.3" fill="#1A1A1A"/>
+        <path d="M49 40.5 C50.5 42.2, 53.5 42.2, 55 40.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M35 69 C36 56, 44 51, 52 51 C60 51, 67 56, 69 69" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 右侧女生 -->
+        <circle cx="104" cy="36" r="11.5" stroke="#1A1A1A" stroke-width="2.1"/>
+        <path d="M92 37 C91 25, 100 22, 104 22 C109 22, 117 25, 116 37 L118 49 M92 37 L90 49" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="100" cy="35.5" r="1.3" fill="#1A1A1A"/>
+        <circle cx="108" cy="35.5" r="1.3" fill="#1A1A1A"/>
+        <path d="M101 40.5 C102.5 42.2, 105.5 42.2, 107 40.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M87 69 C89 56, 96 51, 104 51 C112 51, 120 56, 121 69" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // 极简线条花束 SVG（普通朋友第 4 页卡片正面）
     const DEFAULT_FLOWER_SVG = `
       <svg class="egg-art-svg" width="88" height="72" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 66 V34" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
@@ -1354,34 +1474,34 @@
       </svg>
     `;
 
-    // 专属生日彩蛋配置表（musicStyle: 'musicbox' | 'upbeat' | 'hype' | 'siren'）
+    // 专属生日彩蛋配置表（配置对应简笔画、卡片名称与拟真音效）
     const BIRTHDAY_EASTER_EGGS = {
       '2003-10-03': {
         toTag: 'TO · 专属彩蛋',
+        cardTitle: '金喇叭',
         frontSvg: GOLDEN_HORN_SVG,
-        musicStyle: 'upbeat',
-        musicLabel: '欢快曲',
-        step1Hint: '点一下金喇叭，听一段欢快的旋律 ♫',
+        sfxType: 'horn',
+        step1Hint: '点一下金喇叭，听一声清亮号角 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '祝福你在尘世中幸福修行',
         isLongMessage: true
       },
       '2004-10-03': {
         toTag: 'TO · 专属彩蛋',
+        cardTitle: '金喇叭',
         frontSvg: GOLDEN_HORN_SVG,
-        musicStyle: 'upbeat',
-        musicLabel: '欢快曲',
-        step1Hint: '点一下金喇叭，听一段欢快的旋律 ♫',
+        sfxType: 'horn',
+        step1Hint: '点一下金喇叭，听一声清亮号角 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '祝福你在尘世中幸福修行',
         isLongMessage: true
       },
       '2003-12-21': {
-        toTag: 'TO · 专属彩蛋',
+        toTag: 'TO · DAME TIME',
+        cardTitle: 'DAME TIME',
         frontSvg: LILLARD_TIME_SVG,
-        musicStyle: 'hype',
-        musicLabel: '高燃曲',
-        step1Hint: '点一下利拉德看表，来一段高燃节奏 ♫',
+        sfxType: 'dame',
+        step1Hint: '点一下超远三分，听空心刷网声 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么',
         isLongMessage: true
@@ -1389,77 +1509,107 @@
       '2004-03-28': {
         toTag: 'TO · c',
         codeHint: 'GU-0328',
+        cardTitle: '腊肠犬',
         frontSvg: DACHSHUND_SVG,
-        musicStyle: 'musicbox',
-        musicLabel: '八音盒',
-        step1Hint: '点一下小腊肠，听一段专属八音盒 ♫',
+        sfxType: 'bark',
+        step1Hint: '点一下小腊肠，听两声汪汪叫 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '你美',
         isLongMessage: false
       },
       '2004-08-29': {
         toTag: 'TO · 专属彩蛋',
+        cardTitle: '消防员',
         frontSvg: FIREFIGHTER_SVG,
-        musicStyle: 'siren',
-        musicLabel: '消防旋律',
-        step1Hint: '点一下消防员，听一段消防警报与出动旋律 ♫',
+        sfxType: 'siren',
+        step1Hint: '点一下消防员，听一声消防警笛 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '兄弟，别开那么快',
         isLongMessage: false
       },
       '2001-12-14': {
         toTag: 'TO · 水牛',
+        cardTitle: '水牛',
         frontSvg: BUFFALO_GRAZING_SVG,
-        musicStyle: 'upbeat',
-        musicLabel: '欢快曲',
-        step1Hint: '点一下吃草的水牛，听一段欢快旋律 ♫',
+        sfxType: 'buffalo',
+        step1Hint: '点一下吃草的水牛，听一声哞叫 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念',
         isLongMessage: true
       },
       '2003-08-22': {
         toTag: 'TO · 狗熊',
+        cardTitle: '小狗熊',
         frontSvg: YELLOW_BEAR_SVG,
-        musicStyle: 'upbeat',
-        musicLabel: '欢快曲',
-        step1Hint: '点一下黄毛小狗熊，听一段欢快旋律 ♫',
+        sfxType: 'bear',
+        step1Hint: '点一下黄毛小狗熊，听一声嗷呜 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '狗熊，我们啥时候能再聚呀？',
         isLongMessage: true
       },
       '2003-12-28': {
         toTag: 'TO · 锟',
+        cardTitle: 'F1赛车',
         frontSvg: F1_CAR_SVG,
-        musicStyle: 'hype',
-        musicLabel: '高燃曲',
-        step1Hint: '点一下 F1 赛车，听一段高燃引擎节奏 ♫',
+        sfxType: 'f1',
+        step1Hint: '点一下 F1 赛车，听引擎轰鸣启动 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。',
         isLongMessage: true
       },
       '2002-08-27': {
         toTag: 'TO · 专属彩蛋',
-        musicStyle: 'musicbox',
-        musicLabel: '八音盒',
+        cardTitle: '考拉',
+        frontSvg: KOALA_SVG,
+        sfxType: 'koala',
+        step1Hint: '点一下小考拉，听森林风铃音符 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: 'As we make our nirvana, sacred, so pure.',
         isLongMessage: true
       },
       '2004-05-19': {
         toTag: 'TO · 阿争',
-        musicStyle: 'musicbox',
-        musicLabel: '八音盒',
+        cardTitle: '军人敬礼',
+        frontSvg: SOLDIER_SALUTE_SVG,
+        sfxType: 'salute',
+        step1Hint: '点一下敬礼简笔画，听一段冲锋号角 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '阿争，你应该收不了花，但是如果你填了，我希望你看见这些，希望等你回来的时候，我们可以亲自去接你给你花。',
         isLongMessage: true
       },
       '2004-02-10': {
         toTag: 'TO · 弟弟',
-        musicStyle: 'musicbox',
-        musicLabel: '八音盒',
+        cardTitle: '情侣画像',
+        frontSvg: COUPLE_PORTRAIT_SVG,
+        sfxType: 'couple',
+        step1Hint: '点一下情侣画像，听一段心动音符 ♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '弟弟，以后我们都要发财，一定',
         isLongMessage: true
+      }
+    };
+
+    // 评价选项彩蛋文案
+    const RATE_EGG_CONFIG = {
+      A: {
+        choiceText: 'A. 拉完了',
+        reply: '这可不是问卷星做的低端货，怎么能说拉完了',
+        isCustom: false
+      },
+      B: {
+        choiceText: 'B. 一般',
+        reply: '一般不就是拉完了——不过看在你没直接点 A 的份上，花还是认真挑。',
+        isCustom: false
+      },
+      C: {
+        choiceText: 'C. 很好',
+        reply: '有品味，这是古严肃使用ai制作的第一个产品',
+        isCustom: false
+      },
+      D: {
+        choiceText: 'D. 自己答',
+        reply: '行，麦克风递给你，请开始你的锐评（夸我也行）。话筒给你，不过先说好，差评会影响今晚去斗南花市挑花的手速。',
+        isCustom: true
       }
     };
 
@@ -1481,7 +1631,7 @@
 
     /**
      * =========================================================================
-     * 2. 状态管理与日期联动（每次刷新/重新进入保持干净默认状态，不残留彩蛋）
+     * 2. 状态管理与日期联动
      * =========================================================================
      */
     const state = {
@@ -1489,11 +1639,9 @@
       birthday: '2000-01-01',
       flowerStyle: '交给古自由发挥',
       deliveryReady: '未来 3–5 天都在，可及时取件',
-      rateChoice: '有点意思，不愧是古的风格',
+      rateKey: 'C',
+      rateChoice: 'C. 很好',
       lastOrderCode: '',
-      isPlayingMusic: false,
-      activeMusicStyle: 'musicbox',
-      activeMusicLabel: '八音盒',
       cardPhase: 0
     };
 
@@ -1539,9 +1687,7 @@
       }
       rebuildDaySelect(2000, 1, 1);
 
-      // 每次刷新或重新打开均从干净的封面页开始，且清除上次残留草稿与音乐状态
       try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
-      stopMusic();
       onBirthdayChange(false);
     }
 
@@ -1553,7 +1699,7 @@
       onBirthdayChange(true);
     }
 
-    function onBirthdayChange(shouldPlayEggMusic = true) {
+    function onBirthdayChange(shouldPlayEggSfx = true) {
       const y = document.getElementById('birthYear').value;
       const m = document.getElementById('birthMonth').value;
       const d = document.getElementById('birthDay').value;
@@ -1573,31 +1719,25 @@
       const toText = document.getElementById('progressToText');
 
       if (!egg) {
-        // 没选到特殊生日：隐藏彩蛋卡片，保留右上角音乐按钮及当前播放/静音状态，不自动触发彩蛋音乐
         badge.textContent = '生辰花签';
         toText.textContent = 'TO · 朋友';
         stage.style.display = 'none';
-        updateMusicUI();
         return;
       }
 
-      badge.textContent = 'EASTER EGG · 专属生日彩蛋';
+      badge.textContent = `EASTER EGG · ${egg.cardTitle}`;
       toText.textContent = egg.toTag || 'TO · 专属彩蛋';
-      state.activeMusicStyle = egg.musicStyle || 'musicbox';
-      state.activeMusicLabel = egg.musicLabel || '八音盒';
 
       if (egg.frontSvg) {
         stage.style.display = 'flex';
         document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg;
-        document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '点一下简笔画，听一段专属旋律 ♫';
+        document.getElementById('bdayCustomHint').textContent = egg.step1Hint || '点一下简笔画，听一段专属音效 ♪';
       } else {
         stage.style.display = 'none';
       }
 
-      if (shouldPlayEggMusic && state.currentStep === 1) {
+      if (shouldPlayEggSfx && state.currentStep === 1) {
         triggerCustomEggPlay();
-      } else {
-        updateMusicUI();
       }
     }
 
@@ -1607,11 +1747,13 @@
           birthday: state.birthday,
           flowerStyle: state.flowerStyle,
           deliveryReady: state.deliveryReady,
+          rateKey: state.rateKey,
           rateChoice: state.rateChoice,
           flowerNote: document.getElementById('flowerNote')?.value || '',
           name: document.getElementById('receiverName')?.value || '',
           phone: document.getElementById('receiverPhone')?.value || '',
           address: document.getElementById('receiverAddress')?.value || '',
+          customRate: document.getElementById('rateCustomInput')?.value || '',
           message: document.getElementById('userMessage')?.value || ''
         };
         sessionStorage.setItem('gu_flower_draft', JSON.stringify(draft));
@@ -1620,156 +1762,335 @@
 
     /**
      * =========================================================================
-     * 3. 柔和原声质感旋律合成器（低通滤波 + 温暖正弦/三角波 + 柔和平滑包络）
+     * 3. 彩蛋专属拟真音效合成器 + 音符飘动粒子（无全局背景音乐）
      * =========================================================================
      */
     let audioCtx = null;
-    let musicTimer = null;
 
-    // 中低音区与柔和滤波，避免高频刺耳
-    const MELODY_TRACKS = {
-      musicbox: {
-        beatMs: 460,
-        wave: 'sine',
-        cutoffHz: 1100,
-        notes: [
-          [293.66, 0.75], [293.66, 0.25], [329.63, 1.0], [293.66, 1.0], [392.00, 1.0], [369.99, 2.0],
-          [293.66, 0.75], [293.66, 0.25], [329.63, 1.0], [293.66, 1.0], [440.00, 1.0], [392.00, 2.0],
-          [293.66, 0.75], [293.66, 0.25], [587.33, 1.0], [493.88, 1.0], [392.00, 1.0], [369.99, 1.0], [329.63, 2.0],
-          [523.25, 0.75], [523.25, 0.25], [493.88, 1.0], [392.00, 1.0], [440.00, 1.0], [392.00, 2.4]
-        ]
-      },
-      upbeat: {
-        beatMs: 280,
-        wave: 'triangle',
-        cutoffHz: 1250,
-        notes: [
-          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [329.63, 0.5],
-          [440.00, 0.75], [392.00, 0.25], [329.63, 1.0],
-          [293.66, 0.5], [349.23, 0.5], [440.00, 0.5], [392.00, 0.5],
-          [329.63, 0.75], [293.66, 0.25], [261.63, 1.0],
-          [261.63, 0.5], [392.00, 0.5], [523.25, 0.75], [440.00, 0.25],
-          [392.00, 1.0], [329.63, 0.5], [392.00, 0.5], [261.63, 1.5]
-        ]
-      },
-      hype: {
-        beatMs: 210,
-        wave: 'triangle',
-        cutoffHz: 1150,
-        notes: [
-          [220.00, 0.5], [220.00, 0.5], [329.63, 0.5], [293.66, 0.5],
-          [261.63, 0.5], [293.66, 0.5], [329.63, 1.0],
-          [440.00, 0.5], [440.00, 0.5], [392.00, 0.5], [329.63, 0.5],
-          [293.66, 0.75], [329.63, 0.25], [440.00, 1.0],
-          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [440.00, 0.5],
-          [523.25, 1.0], [440.00, 1.0]
-        ]
-      },
-      siren: {
-        beatMs: 250,
-        wave: 'sine',
-        cutoffHz: 1000,
-        notes: [
-          [329.63, 0.7], [440.00, 0.7], [329.63, 0.7], [440.00, 0.7],
-          [261.63, 0.5], [329.63, 0.5], [392.00, 0.5], [523.25, 1.0],
-          [440.00, 0.5], [392.00, 0.5], [329.63, 1.0]
-        ]
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
       }
-    };
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
 
-    function playMelodyNote(freq, durationSec, styleName = 'musicbox') {
+    function spawnFloatingNotes(containerId) {
+      const layer = document.getElementById(containerId);
+      if (!layer) return;
+      const symbols = ['♪', '♫', '♬', '♪'];
+      const offsets = [
+        { left: '26%', top: '42%', dx: '-18px', delay: 0 },
+        { left: '72%', top: '38%', dx: '18px', delay: 90 },
+        { left: '38%', top: '24%', dx: '-10px', delay: 180 },
+        { left: '62%', top: '26%', dx: '14px', delay: 260 }
+      ];
+
+      offsets.forEach((cfg, idx) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'floating-note';
+          span.textContent = symbols[idx % symbols.length];
+          span.style.left = cfg.left;
+          span.style.top = cfg.top;
+          span.style.setProperty('--dx', cfg.dx);
+          layer.appendChild(span);
+          setTimeout(() => {
+            if (span.parentNode) span.parentNode.removeChild(span);
+          }, 1450);
+        }, cfg.delay);
+      });
+    }
+
+    function playEggSoundEffect(sfxType) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const track = MELODY_TRACKS[styleName] || MELODY_TRACKS.musicbox;
-        const now = audioCtx.currentTime;
+        if (sfxType === 'bark') {
+          // 腊肠犬：两声清脆拟真“汪、汪！”
+          [0, 0.28].forEach((offset, idx) => {
+            const t = now + offset;
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            const baseF = idx === 0 ? 310 : 340;
+            osc.frequency.setValueAtTime(baseF * 0.75, t);
+            osc.frequency.exponentialRampToValueAtTime(baseF * 1.45, t + 0.045);
+            osc.frequency.exponentialRampToValueAtTime(baseF * 0.65, t + 0.16);
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(track.cutoffHz || 1150, now);
-        filter.Q.setValueAtTime(0.65, now);
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(780, t);
+            filter.Q.setValueAtTime(2.2, t);
 
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const subGain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.22, t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
 
-        osc1.type = track.wave;
-        osc1.frequency.setValueAtTime(freq, now);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.19);
+          });
+        } else if (sfxType === 'f1') {
+          // F1 赛车：低频点火轰鸣 + 升档拉高呼啸
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
 
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(styleName === 'siren' ? freq * 1.5 : freq * 2, now);
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(75, now);
+          osc1.frequency.exponentialRampToValueAtTime(195, now + 0.35);
+          osc1.frequency.setValueAtTime(145, now + 0.37);
+          osc1.frequency.exponentialRampToValueAtTime(340, now + 0.85);
+          osc1.frequency.exponentialRampToValueAtTime(160, now + 1.15);
 
-        const peakGain = 0.052;
-        subGain.gain.setValueAtTime(0.07, now);
+          osc2.frequency.setValueAtTime(150, now);
+          osc2.frequency.exponentialRampToValueAtTime(390, now + 0.35);
+          osc2.frequency.setValueAtTime(290, now + 0.37);
+          osc2.frequency.exponentialRampToValueAtTime(680, now + 0.85);
+          osc2.frequency.exponentialRampToValueAtTime(320, now + 1.15);
 
-        gain.gain.setValueAtTime(0.0005, now);
-        gain.gain.linearRampToValueAtTime(peakGain, now + 0.045);
-        gain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(durationSec * 1.2, 0.38));
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1100, now);
 
-        osc1.connect(gain);
-        osc2.connect(subGain);
-        subGain.connect(gain);
-        gain.connect(filter);
-        filter.connect(audioCtx.destination);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now + 0.8);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.18);
 
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + durationSec + 0.22);
-        osc2.stop(now + durationSec + 0.22);
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 1.2);
+          osc2.stop(now + 1.2);
+        } else if (sfxType === 'horn') {
+          // 金喇叭：明亮的小号铜管三连音号角
+          const notes = [
+            { f: 392.00, t: 0, d: 0.16 },
+            { f: 493.88, t: 0.18, d: 0.16 },
+            { f: 587.33, t: 0.36, d: 0.42 }
+          ];
+          notes.forEach(n => {
+            const t = now + n.t;
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(n.f, t);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1500, t);
+
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.12, t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + n.d);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + n.d + 0.03);
+          });
+        } else if (sfxType === 'dame') {
+          // DAME TIME：超远三分出手弧线音 + 篮球空心刷网声
+          const arcOsc = ctx.createOscillator();
+          const arcGain = ctx.createGain();
+          arcOsc.type = 'sine';
+          arcOsc.frequency.setValueAtTime(320, now);
+          arcOsc.frequency.exponentialRampToValueAtTime(640, now + 0.25);
+          arcOsc.frequency.exponentialRampToValueAtTime(420, now + 0.48);
+          arcGain.gain.setValueAtTime(0.001, now);
+          arcGain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+          arcGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          arcOsc.connect(arcGain);
+          arcGain.connect(ctx.destination);
+          arcOsc.start(now);
+          arcOsc.stop(now + 0.52);
+
+          // 空心刷网白噪声（t = 0.46s）
+          const swishStart = now + 0.46;
+          const bufferSize = Math.floor(ctx.sampleRate * 0.32);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.11));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.setValueAtTime(2400, swishStart);
+          bandpass.Q.setValueAtTime(1.4, swishStart);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, swishStart);
+          nGain.gain.linearRampToValueAtTime(0.26, swishStart + 0.03);
+          nGain.gain.exponentialRampToValueAtTime(0.001, swishStart + 0.3);
+          noise.connect(bandpass);
+          bandpass.connect(nGain);
+          nGain.connect(ctx.destination);
+          noise.start(swishStart);
+        } else if (sfxType === 'siren') {
+          // 消防员：经典双音消防警笛（呜——哇——）
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.linearRampToValueAtTime(760, now + 0.32);
+          osc.frequency.linearRampToValueAtTime(500, now + 0.68);
+          osc.frequency.linearRampToValueAtTime(740, now + 1.0);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1300, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.06);
+          gain.gain.setValueAtTime(0.1, now + 0.85);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.08);
+        } else if (sfxType === 'buffalo') {
+          // 水牛：低沉浑厚的“哞——”声
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+
+          osc1.frequency.setValueAtTime(105, now);
+          osc1.frequency.linearRampToValueAtTime(128, now + 0.25);
+          osc1.frequency.exponentialRampToValueAtTime(88, now + 0.95);
+
+          osc2.frequency.setValueAtTime(210, now);
+          osc2.frequency.linearRampToValueAtTime(256, now + 0.25);
+          osc2.frequency.exponentialRampToValueAtTime(176, now + 0.95);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now + 0.65);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.98);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 1.0);
+          osc2.stop(now + 1.0);
+        } else if (sfxType === 'bear') {
+          // 小狗熊：憨厚可爱的“嗷呜~”低吼
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.exponentialRampToValueAtTime(245, now + 0.18);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 0.62);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(620, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.68);
+        } else if (sfxType === 'koala') {
+          // 考拉：清幽森林风铃三音符
+          const chimes = [
+            { f: 523.25, t: 0, d: 0.45 },
+            { f: 659.25, t: 0.18, d: 0.45 },
+            { f: 783.99, t: 0.36, d: 0.6 }
+          ];
+          chimes.forEach(c => {
+            const t = now + c.t;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(c.f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + c.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + c.d + 0.03);
+          });
+        } else if (sfxType === 'salute') {
+          // 军人敬礼：清亮庄严的小军号四音敬礼号
+          const bugle = [
+            { f: 392.00, t: 0, d: 0.13 },
+            { f: 523.25, t: 0.15, d: 0.13 },
+            { f: 659.25, t: 0.30, d: 0.15 },
+            { f: 783.99, t: 0.47, d: 0.45 }
+          ];
+          bugle.forEach(b => {
+            const t = now + b.t;
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(b.f, t);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1600, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.13, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + b.d);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + b.d + 0.03);
+          });
+        } else if (sfxType === 'couple') {
+          // 情侣画像：温暖心动的双音八音盒琶音
+          const notes = [
+            { f: 440.00, t: 0, d: 0.35 },
+            { f: 554.37, t: 0.16, d: 0.35 },
+            { f: 659.25, t: 0.32, d: 0.45 },
+            { f: 880.00, t: 0.48, d: 0.65 }
+          ];
+          notes.forEach(n => {
+            const t = now + n.t;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.09, t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + n.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + n.d + 0.03);
+          });
+        }
       } catch (e) {}
-    }
-
-    function startMusic(styleName = state.activeMusicStyle, labelText = state.activeMusicLabel) {
-      state.activeMusicStyle = styleName || 'musicbox';
-      state.activeMusicLabel = labelText || '八音盒';
-      if (musicTimer) clearTimeout(musicTimer);
-      state.isPlayingMusic = true;
-      updateMusicUI();
-
-      const track = MELODY_TRACKS[state.activeMusicStyle] || MELODY_TRACKS.musicbox;
-      let idx = 0;
-
-      const scheduleNext = () => {
-        if (!state.isPlayingMusic) return;
-        const [freq, beats] = track.notes[idx % track.notes.length];
-        idx++;
-        playMelodyNote(freq, (beats * track.beatMs) / 1000, state.activeMusicStyle);
-        musicTimer = setTimeout(scheduleNext, beats * track.beatMs);
-      };
-      scheduleNext();
-    }
-
-    function stopMusic() {
-      state.isPlayingMusic = false;
-      if (musicTimer) {
-        clearTimeout(musicTimer);
-        musicTimer = null;
-      }
-      updateMusicUI();
-    }
-
-    function toggleMusic() {
-      if (state.isPlayingMusic) stopMusic();
-      else startMusic();
-    }
-
-    function updateMusicUI() {
-      const btn = document.getElementById('musicToggleBtn');
-      const label = document.getElementById('musicBtnLabel');
-      if (state.currentStep === 0) {
-        btn.style.display = 'none';
-      } else {
-        btn.style.display = 'inline-flex';
-      }
-      const prefix = state.activeMusicLabel || '八音盒';
-      if (state.isPlayingMusic) {
-        btn.classList.add('playing');
-        label.textContent = `${prefix} · 播放中`;
-      } else {
-        btn.classList.remove('playing');
-        label.textContent = `${prefix} · 静音`;
-      }
     }
 
     function triggerCustomEggPlay() {
@@ -1780,7 +2101,10 @@
         svg.classList.add('wagging');
       }
       const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
-      startMusic(egg?.musicStyle || 'musicbox', egg?.musicLabel || '八音盒');
+      if (egg) {
+        spawnFloatingNotes('step1NoteLayer');
+        playEggSoundEffect(egg.sfxType);
+      }
     }
 
     /**
@@ -1795,14 +2119,10 @@
       });
 
       const progressWrap = document.getElementById('progressWrap');
-      const musicBtn = document.getElementById('musicToggleBtn');
-
       if (stepNum === 0) {
         progressWrap.style.display = 'none';
-        musicBtn.style.display = 'none';
       } else {
         progressWrap.style.display = 'block';
-        musicBtn.style.display = 'inline-flex';
         document.getElementById('progressStepText').textContent = `0${stepNum} / 05`;
         for (let i = 1; i <= 5; i++) {
           document.getElementById(`seg${i}`).classList.toggle('active', i <= stepNum);
@@ -1811,8 +2131,6 @@
 
       if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]) {
         triggerCustomEggPlay();
-      } else {
-        updateMusicUI();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1828,6 +2146,52 @@
       el.parentElement.querySelectorAll('.choice-pill').forEach(item => item.classList.remove('selected'));
       el.classList.add('selected');
       state[stateKey] = el.getAttribute('data-val');
+      saveDraft();
+    }
+
+    function selectRateOption(el) {
+      el.parentElement.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+
+      const key = el.getAttribute('data-key') || 'C';
+      const cfg = RATE_EGG_CONFIG[key] || RATE_EGG_CONFIG.C;
+      state.rateKey = key;
+
+      const textEl = document.getElementById('rateEggText');
+      const customWrap = document.getElementById('rateCustomWrap');
+      const customInput = document.getElementById('rateCustomInput');
+      const customReply = document.getElementById('rateCustomReply');
+
+      textEl.textContent = cfg.reply;
+
+      if (cfg.isCustom) {
+        customWrap.style.display = 'block';
+        const val = customInput.value.trim();
+        state.rateChoice = val ? `D. 自己答：${val}` : 'D. 自己答';
+        if (val) {
+          customReply.style.display = 'block';
+          customReply.textContent = '不愧是自己人，连评价都要搞定制版，说吧，古听着呢。已严肃收录你的锐评，看在这么认真的份上，花给你挑大束点的。';
+        } else {
+          customReply.style.display = 'none';
+        }
+        setTimeout(() => customInput.focus(), 60);
+      } else {
+        customWrap.style.display = 'none';
+        state.rateChoice = cfg.choiceText;
+      }
+      saveDraft();
+    }
+
+    function onCustomRateInput() {
+      const val = document.getElementById('rateCustomInput').value.trim();
+      const customReply = document.getElementById('rateCustomReply');
+      state.rateChoice = val ? `D. 自己答：${val}` : 'D. 自己答';
+      if (val) {
+        customReply.style.display = 'block';
+        customReply.textContent = '不愧是自己人，连评价都要搞定制版，说吧，古听着呢。已严肃收录你的锐评，看在这么认真的份上，花给你挑大束点的。';
+      } else {
+        customReply.style.display = 'none';
+      }
       saveDraft();
     }
 
@@ -1852,7 +2216,8 @@
       }
 
       rest = rest.replace(/(收件人|收货人|联系人|电话|手机号码|手机|地址|所在地区|详细地址)[:：]/g, ' ');
-      const parts = rest.split(/[\n,，;；\t]+/).map(s => s.trim()).filter(Boolean);
+      const parts = rest.split(/[
+,，;；	]+/).map(s => s.trim()).filter(Boolean);
 
       let name = '';
       let address = '';
@@ -1883,22 +2248,9 @@
       showToast('已自动识别并填入');
     }
 
-    function validateAndNextFromAddress() {
-      const name = document.getElementById('receiverName').value.trim();
-      const phone = document.getElementById('receiverPhone').value.trim();
-      const address = document.getElementById('receiverAddress').value.trim();
-
-      if (!name) return showToast('还没填收件人哦');
-      if (!/^1[3-9]\d{9}$/.test(phone)) return showToast('请填写正确的 11 位手机号');
-      if (address.length < 6) return showToast('收花地址再写详细一点吧');
-
-      saveDraft();
-      goStep(4);
-    }
-
     /**
      * =========================================================================
-     * 5. 提交数据（写入 Supabase）与第 5 页卡片渲染
+     * 5. 第 3 步提交地址 -> 第 4 步卡片展示 -> 第 5 步评价保存
      * =========================================================================
      */
     function generateOrderCode(birthday, phone) {
@@ -1913,7 +2265,10 @@
       const cfg = getCloudConfig();
       if (!cfg.webhook) return;
       try {
-        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交\n偏好：${record.flower_style}\n签收：${record.delivery_ready}${record.message ? '\n留言：' + record.message : ''}`;
+        const text = `【云南寄花新订单】${record.name}（${record.order_code}）已提交
+偏好：${record.flower_style}
+签收：${record.delivery_ready}${record.message ? '
+留言：' + record.message : ''}`;
         await fetch(cfg.webhook, {
           method: 'POST',
           mode: 'no-cors',
@@ -1927,17 +2282,22 @@
       } catch (e) {}
     }
 
-    async function submitSurvey() {
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = '严肃录入中...';
-
+    async function validateAndSubmitAddress() {
       const name = document.getElementById('receiverName').value.trim();
       const phone = document.getElementById('receiverPhone').value.trim();
       const address = document.getElementById('receiverAddress').value.trim();
+
+      if (!name) return showToast('还没填收件人哦');
+      if (!/^1[3-9]\d{9}$/.test(phone)) return showToast('请填写正确的 11 位手机号');
+      if (address.length < 6) return showToast('收花地址再写详细一点吧');
+
+      const btn = document.getElementById('submitAddressBtn');
+      btn.disabled = true;
+      btn.textContent = '严肃录入中...';
+
       const flowerNote = document.getElementById('flowerNote').value.trim();
-      const userMessage = document.getElementById('userMessage').value.trim();
-      const orderCode = generateOrderCode(state.birthday, phone);
+      const userMessage = document.getElementById('userMessage')?.value.trim() || '';
+      const orderCode = state.lastOrderCode || generateOrderCode(state.birthday, phone);
       state.lastOrderCode = orderCode;
 
       const record = {
@@ -1955,7 +2315,12 @@
 
       try {
         const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
-        localList.unshift({ ...record, tracking_no: '', express_company: '', created_at: new Date().toISOString() });
+        const existIdx = localList.findIndex(item => item.order_code === orderCode && item.phone === phone);
+        if (existIdx >= 0) {
+          localList[existIdx] = { ...localList[existIdx], ...record };
+        } else {
+          localList.unshift({ ...record, tracking_no: '', express_company: '', created_at: new Date().toISOString() });
+        }
         localStorage.setItem('gu_flower_orders', JSON.stringify(localList.slice(0, 20)));
         localStorage.setItem('gu_last_query_key', orderCode);
       } catch (e) {}
@@ -1985,15 +2350,66 @@
 
       if (cloudOk) {
         sendWebhookNotify(record);
-        try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
       } else {
         showToast('网络波动，已暂存本地，请截图编号发给古');
       }
 
-      renderStep5Card(name, orderCode);
+      renderStep4Card(name, orderCode);
       btn.disabled = false;
       btn.textContent = '提交信息';
-      goStep(5);
+      goStep(4);
+    }
+
+    async function submitFeedbackAndFinish() {
+      const btn = document.getElementById('finishBtn');
+      btn.disabled = true;
+      btn.textContent = '保存中...';
+
+      const userMessage = document.getElementById('userMessage').value.trim();
+      const phone = document.getElementById('receiverPhone').value.trim();
+      const orderCode = state.lastOrderCode;
+
+      if (state.rateKey === 'D') {
+        const customVal = document.getElementById('rateCustomInput').value.trim();
+        state.rateChoice = customVal ? `D. 自己答：${customVal}` : 'D. 自己答';
+      }
+
+      // 同步更新本地缓存
+      try {
+        const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+        const hit = localList.find(item => item.order_code === orderCode || (phone && item.phone === phone));
+        if (hit) {
+          hit.rate_choice = state.rateChoice;
+          hit.message = userMessage;
+          localStorage.setItem('gu_flower_orders', JSON.stringify(localList));
+        }
+      } catch (e) {}
+
+      // 同步补充更新云端该条订单的评价与留言
+      const cfg = getCloudConfig();
+      if (cfg.url && cfg.key && orderCode) {
+        try {
+          await fetch(`${cfg.url}/rest/v1/rpc/update_order_feedback`, {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': `Bearer ${cfg.key}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_order_code: orderCode,
+              p_phone: phone,
+              p_rate_choice: state.rateChoice,
+              p_message: userMessage
+            })
+          });
+        } catch (e) {}
+      }
+
+      try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
+      btn.disabled = false;
+      btn.textContent = '完成并保存评价';
+      showToast('评价与留言已保存，坐等收花吧 💐');
     }
 
     function applyCardFaceContent(phase) {
@@ -2026,8 +2442,10 @@
         return;
       }
 
+      const cardTitle = egg.cardTitle || '专属彩蛋';
+
       if (phase === 0) {
-        hFront.textContent = 'FLOWER CARD · 正面植物';
+        hFront.textContent = `FLOWER CARD · ${cardTitle}`;
         frontHint.textContent = egg.flipFrontHint || '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻';
       } else if (phase === 1) {
         hBack.textContent = 'FLOWER CARD · 生辰花签';
@@ -2039,11 +2457,11 @@
         frontSlot.innerHTML = '';
         frontSlot.className = 'flip-egg-back-body' + (egg.isLongMessage ? ' long-text' : '');
         frontSlot.textContent = egg.backMessage;
-        frontHint.textContent = '点击翻回正面植物 ↺';
+        frontHint.textContent = `点击翻回${cardTitle} ↺`;
       }
     }
 
-    function renderStep5Card(name, orderCode) {
+    function renderStep4Card(name, orderCode) {
       const card = document.getElementById('flipEggCard');
       const frontSlot = document.getElementById('flipFrontSvgSlot');
       frontSlot.className = '';
@@ -2065,6 +2483,9 @@
         return;
       }
 
+      spawnFloatingNotes('step4NoteLayer');
+      playEggSoundEffect(egg.sfxType);
+
       const nextPhase = (state.cardPhase + 1) % 3;
       const toBack = nextPhase === 1;
 
@@ -2082,21 +2503,6 @@
     function copyOrderCode() {
       if (!state.lastOrderCode) return;
       copyText(state.lastOrderCode, `已复制专属编号：${state.lastOrderCode}`);
-    }
-
-    function resetAndRestart() {
-      try { sessionStorage.removeItem('gu_flower_draft'); } catch (e) {}
-      stopMusic();
-      document.getElementById('receiverName').value = '';
-      document.getElementById('receiverPhone').value = '';
-      document.getElementById('receiverAddress').value = '';
-      document.getElementById('flowerNote').value = '';
-      document.getElementById('userMessage').value = '';
-      document.getElementById('birthYear').value = '2000';
-      document.getElementById('birthMonth').value = '01';
-      rebuildDaySelect(2000, 1, 1);
-      onBirthdayChange(false);
-      goStep(0);
     }
 
     /**
@@ -2216,7 +2622,7 @@
 
     /**
      * =========================================================================
-     * 7. 手机端后台管理（需管理暗号解锁，支持一键复制地址与单号保存）
+     * 7. 手机端后台管理（需管理暗号解锁，支持一键复制地址、单号保存与删除）
      * =========================================================================
      */
     let brandTapCount = 0;
@@ -2314,15 +2720,16 @@
             <div>生日：${escapeHtml(o.birthday || '-')} ｜ 签收：${escapeHtml(o.delivery_ready || '-')}</div>
             <div>偏好：<b>${escapeHtml(o.flower_style || '-')}</b> ${o.flower_note ? '（' + escapeHtml(o.flower_note) + '）' : ''}</div>
             <div>地址：${escapeHtml(o.address || '-')}</div>
+            ${o.rate_choice ? `<div>评价：<b>${escapeHtml(o.rate_choice)}</b></div>` : ''}
             ${o.message ? `<div>留言：${escapeHtml(o.message)}</div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
               <button class="btn-mini" onclick="copyFullReceiverInfo(${idx})">一键复制收件信息（顺丰/菜鸟下单）</button>
-              <button class="btn-mini" style="color:#DC2626;border-color:#FECACA;background:#FEF2F2;" onclick="deleteOrder('${escapeHtml(String(o.id))}', ${idx})">删除</button>
+              <button class="btn-mini" style="color:#DC2626;border-color:#FECACA;background:#FEF2F2;" onclick="deleteOrder(${idx})">删除</button>
             </div>
             <div style="display:flex;gap:6px;margin-top:8px;">
               <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${escapeHtml(o.express_company || '顺丰鲜花')}" placeholder="快递公司" />
               <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_no_${idx}" value="${escapeHtml(o.tracking_no || '')}" placeholder="输入快递单号" />
-              <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${escapeHtml(String(o.id))}', ${idx})">保存</button>
+              <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking(${idx})">保存</button>
             </div>
           </div>
         `;
@@ -2331,16 +2738,21 @@
       container.innerHTML = statsHtml + itemsHtml;
     }
 
-    async function deleteOrder(rowId, idx) {
+    async function deleteOrder(idx) {
       const o = cachedAdminOrders[idx];
-      const label = o ? `${o.name}（${o.order_code || rowId}）` : String(rowId);
+      if (!o) return;
+      const label = `${o.name}（${o.order_code || o.id}）`;
       if (!confirm(`确定要删除这条记录吗？\n${label}`)) return;
 
       const pass = sessionStorage.getItem('gu_admin_pass') || '';
       const cfg = getCloudConfig();
+      const normalizedId = typeof o.id === 'number'
+        ? o.id
+        : (/^\d+$/.test(String(o.id)) ? Number(o.id) : String(o.id));
 
       try {
         let ok = false;
+        let errHint = '';
         if (cfg.url && cfg.key) {
           const res = await fetch(`${cfg.url}/rest/v1/rpc/admin_delete_order`, {
             method: 'POST',
@@ -2351,31 +2763,38 @@
             },
             body: JSON.stringify({
               p_admin_code: pass,
-              p_id: rowId
+              p_id: normalizedId
             })
           });
           ok = res.ok;
+          if (!res.ok) {
+            const errBody = await res.text();
+            console.error('Supabase delete error:', res.status, errBody);
+            errHint = res.status === 404
+              ? '（云端尚未执行建删表 SQL）'
+              : `（错误码 ${res.status}）`;
+          }
         }
 
-        // 同步清理本地缓存中的匹配项（即使云端 RPC 尚未建好，也能清理本地记录并给出明确提示）
+        // 同步清理本地缓存
         try {
           const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
           const filtered = localList.filter(item => {
-            const sameId = rowId !== undefined && rowId !== null && String(item.id) === String(rowId);
-            const sameCodeAndPhone = o && item.order_code === o.order_code && item.phone === o.phone;
+            const sameId = item.id !== undefined && item.id !== null && String(item.id) === String(o.id);
+            const sameCodeAndPhone = item.order_code === o.order_code && item.phone === o.phone;
             return !sameId && !sameCodeAndPhone;
           });
           localStorage.setItem('gu_flower_orders', JSON.stringify(filtered));
         } catch (e) {}
 
         if (ok) {
-          showToast('已删除该条记录');
+          showToast('已从云端删除该条记录');
           unlockAdmin();
         } else {
-          showToast('云端删除未成功（请确认 Supabase 已创建 admin_delete_order 函数）');
+          showToast(`云端删除未成功${errHint}`);
         }
       } catch (e) {
-        showToast('删除出错，请稍后重试');
+        showToast('删除出错，请检查网络后重试');
       }
     }
 
@@ -2386,11 +2805,16 @@
       copyText(text, `已复制 ${o.name} 的收件信息`);
     }
 
-    async function updateOrderTracking(rowId, idx) {
+    async function updateOrderTracking(idx) {
+      const o = cachedAdminOrders[idx];
+      if (!o) return;
       const pass = sessionStorage.getItem('gu_admin_pass') || '';
       const comp = document.getElementById(`adm_comp_${idx}`).value.trim();
       const no = document.getElementById(`adm_no_${idx}`).value.trim();
       const cfg = getCloudConfig();
+      const normalizedId = typeof o.id === 'number'
+        ? o.id
+        : (/^\d+$/.test(String(o.id)) ? Number(o.id) : String(o.id));
 
       try {
         const res = await fetch(`${cfg.url}/rest/v1/rpc/admin_update_tracking`, {
@@ -2402,7 +2826,7 @@
           },
           body: JSON.stringify({
             p_admin_code: pass,
-            p_id: rowId,
+            p_id: normalizedId,
             p_express_company: comp,
             p_tracking_no: no
           })
