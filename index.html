@@ -356,7 +356,6 @@
       word-break: break-word;
     }
 
-    /* 独立三段式年/月/日选择器：彻底避免 iOS 选完年月自动确认 */
     .ymd-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr 1fr;
@@ -475,7 +474,7 @@
     }
 
     .info-box {
-      margin-top: 14px;
+      margin-top: 12px;
       background: var(--bg-soft);
       border: 1px solid var(--line);
       border-radius: var(--radius-inner);
@@ -619,13 +618,14 @@
       line-height: 1.6;
     }
 
+    /* 03.28 腊肠犬彩蛋卡片 */
     .easter-stage {
       position: relative;
       margin-top: 14px;
-      background: var(--bg-paper);
+      background: var(--bg-card);
       border: 1.5px solid var(--line-strong);
-      border-radius: var(--radius-inner);
-      padding: 16px;
+      border-radius: 22px;
+      padding: 14px;
       overflow: hidden;
       animation: easterIn 0.45s var(--ease-tactile);
     }
@@ -644,7 +644,7 @@
       margin-left: -18px;
       margin-top: -18px;
       border-radius: 50%;
-      border: 2px solid rgba(27, 27, 29, 0.32);
+      border: 2px solid rgba(27, 27, 29, 0.28);
       pointer-events: none;
       animation: ringExpand 0.9s var(--ease-tactile) forwards;
     }
@@ -657,47 +657,64 @@
     .easter-top {
       position: relative;
       z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 10px;
     }
 
-    .easter-badge {
+    .easter-pill-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 8px 12px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--ink-primary);
-      background: rgba(200, 150, 46, 0.18);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
+      line-height: 1.35;
+      text-align: center;
     }
 
-    .easter-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
+    .easter-pill-music {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      cursor: pointer;
     }
 
     .art-canvas {
       position: relative;
       z-index: 1;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 12px 10px;
+      background: var(--bg-soft);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.2s var(--ease-tactile), border-color 0.2s;
+      transition: transform 0.2s var(--ease-tactile);
     }
 
-    .art-canvas:hover {
-      border-color: var(--line-strong);
+    .art-canvas:active {
+      transform: scale(0.985);
     }
 
     .art-canvas.pluck {
@@ -706,22 +723,22 @@
 
     @keyframes artPluck {
       0% { transform: scale(1); }
-      38% { transform: scale(1.045) translateY(-2px); }
+      38% { transform: scale(1.03) translateY(-2px); }
       100% { transform: scale(1) translateY(0); }
     }
 
     .dachshund-tail {
-      transform-origin: 42px 48px;
+      transform-origin: 42px 52px;
       animation: tailGentle 1.3s ease-in-out infinite alternate;
     }
 
     .art-canvas.pluck .dachshund-tail {
-      animation: tailBrisk 0.2s ease-in-out infinite alternate;
+      animation: tailBrisk 0.18s ease-in-out infinite alternate;
     }
 
     @keyframes tailGentle {
-      0% { transform: rotate(-7deg); }
-      100% { transform: rotate(9deg); }
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(8deg); }
     }
 
     @keyframes tailBrisk {
@@ -729,75 +746,50 @@
       100% { transform: rotate(24deg); }
     }
 
-    .art-caption {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-align: center;
-    }
-
-    .sound-controls {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-pill-dark {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .beat-dots {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      height: 14px;
+      margin-top: 8px;
+      margin-bottom: 6px;
     }
 
-    .beat-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-      padding: 0 4px;
-    }
-
-    .beat-bars span {
+    .beat-dots span {
       display: block;
-      width: 3px;
-      height: 4px;
-      border-radius: 2px;
+      width: 3.5px;
+      border-radius: 999px;
       background: var(--ink-primary);
-      opacity: 0.3;
-      transition: height 0.18s ease, opacity 0.18s ease;
+      opacity: 0.75;
+      transition: height 0.18s ease;
     }
 
-    .beat-bars.active span {
-      opacity: 1;
-      animation: beatPulse 0.72s ease-in-out infinite;
+    .beat-dots span:nth-child(1) { height: 12px; }
+    .beat-dots span:nth-child(2) { height: 5px; }
+    .beat-dots span:nth-child(3) { height: 5px; }
+    .beat-dots span:nth-child(4) { height: 5px; }
+    .beat-dots span:nth-child(5) { height: 12px; }
+    .beat-dots span:nth-child(6) { height: 5px; }
+    .beat-dots span:nth-child(7) { height: 7px; }
+
+    .beat-dots.active span:nth-child(1) { animation: dotPulse 0.65s ease-in-out infinite; }
+    .beat-dots.active span:nth-child(2) { animation: dotPulse 0.55s ease-in-out 0.1s infinite; }
+    .beat-dots.active span:nth-child(3) { animation: dotPulse 0.70s ease-in-out 0.2s infinite; }
+    .beat-dots.active span:nth-child(4) { animation: dotPulse 0.50s ease-in-out 0.3s infinite; }
+    .beat-dots.active span:nth-child(5) { animation: dotPulse 0.65s ease-in-out 0.15s infinite; }
+    .beat-dots.active span:nth-child(6) { animation: dotPulse 0.58s ease-in-out 0.25s infinite; }
+    .beat-dots.active span:nth-child(7) { animation: dotPulse 0.62s ease-in-out 0.35s infinite; }
+
+    @keyframes dotPulse {
+      0%, 100% { height: 4px; opacity: 0.45; }
+      50% { height: 14px; opacity: 1; }
     }
 
-    .beat-bars.active span:nth-child(2) { animation-delay: 0.14s; }
-    .beat-bars.active span:nth-child(3) { animation-delay: 0.28s; }
-    .beat-bars.active span:nth-child(4) { animation-delay: 0.42s; }
-
-    @keyframes beatPulse {
-      0%, 100% { height: 4px; }
-      50% { height: 16px; }
-    }
-
-    .sound-label {
-      position: relative;
-      z-index: 1;
+    .art-caption {
       font-size: 11.5px;
       color: var(--ink-muted);
-      margin-top: 6px;
+      text-align: center;
+      line-height: 1.5;
     }
 
     .chips-wrap {
@@ -824,104 +816,54 @@
       color: #FFFFFF;
     }
 
-    .flip-scene {
-      perspective: 1200px;
-      -webkit-perspective: 1200px;
-      margin: 14px 0 18px;
-    }
-
-    .flip-box {
-      position: relative;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transition: transform 0.65s var(--ease-tactile);
-      cursor: pointer;
-    }
-
-    .flip-box.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
+    /* 第 5 步：信息已严肃录入 + 专属生日彩蛋祝福 */
+    .recorded-card {
       background: var(--bg-paper);
       border: 1.5px solid var(--line-strong);
-      border-radius: 20px;
-      padding: 18px 18px 16px;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin: 10px 0 14px;
+      animation: easterIn 0.4s var(--ease-tactile);
     }
 
-    .card-face-back {
-      position: absolute;
-      inset: 0;
-      transform: rotateY(180deg) translateZ(0);
-      -webkit-transform: rotateY(180deg) translateZ(0);
-      background: var(--bg-paper);
-      overflow-y: auto;
-    }
-
-    .note-header {
+    .recorded-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-body);
+      justify-content: space-between;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .note-header .mono-mark {
+    .recorded-tag {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+    }
+
+    .recorded-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--ink-muted);
     }
 
-    .note-to {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .blessing-quote {
+      font-size: 17px;
       font-weight: 700;
       color: var(--ink-primary);
-      margin-bottom: 8px;
-    }
-
-    .note-meta-box {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: var(--ink-body);
-      line-height: 1.65;
-    }
-
-    .note-meta-box div + div {
-      margin-top: 3px;
-    }
-
-    .note-paragraph {
-      font-size: 13.5px;
-      color: var(--ink-body);
       line-height: 1.75;
+      letter-spacing: 0.01em;
+      padding: 4px 0;
     }
 
-    .flip-footer-hint {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 500;
+    .blessing-from {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink-muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .sync-status-line {
@@ -933,7 +875,7 @@
       color: var(--ink-muted);
       background: var(--bg-soft);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       margin-bottom: 14px;
     }
 
@@ -1354,9 +1296,22 @@
       var EMBEDDED_CLOUD_API_KEY = "";
 
       var EGG_DATE = "2004-03-28";
-      var DRAFT_KEY = "gu15_flower_draft_v3_1";
+      var DRAFT_KEY = "gu15_flower_draft_v4_0";
       var SUBMISSIONS_KEY = "gu15_flower_submissions_v1";
       var CLOUD_CFG_KEY = "gu15_cloud_cfg_v1";
+
+      // 8组专属生日彩蛋祝福语（严格匹配日期）
+      var BIRTHDAY_EGG_BLESSINGS = {
+        "2003-10-03": "祝福你在尘世中幸福修行",
+        "2004-10-03": "祝福你在尘世中幸福修行",
+        "2003-12-21": "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
+        "2004-03-28": "你美",
+        "2004-08-29": "兄弟，别开那么快",
+        "2001-12-14": "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
+        "2003-08-22": "狗熊，我们啥时候能再聚呀？",
+        "2003-12-28": "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
+        "2002-08-27": "As we make our nirvana, sacred, so pure."
+      };
 
       var MONTH_FLOWERS = {
         1:  { name: "冬梅", desc: "寒风里安静绽放的一枝清香——属于越冷越有劲的类型。" },
@@ -1409,7 +1364,7 @@
           label: "自己答",
           badge: "CUSTOM · 自由发挥",
           reply: "把话筒交给你——夸奖不限字数，意见建议委婉点，毕竟花还没寄出。",
-          sub: "写下的内容会直接印在下一步的卡片背面。"
+          sub: "写下的内容会直接同步到后台清单。"
         }
       ];
 
@@ -1429,7 +1384,6 @@
         friendNote: "",
         showSmartPaste: false,
         smartPasteRaw: "",
-        flipped: false,
         isPlaying: false,
         pluckTick: 0,
         playRippleOnce: false,
@@ -1445,6 +1399,11 @@
           return state.bYear + "-" + state.bMonth + "-" + state.bDay;
         }
         return "";
+      }
+
+      function getBirthdayEggBlessing() {
+        var b = getFullBirthday();
+        return BIRTHDAY_EGG_BLESSINGS[b] || "";
       }
 
       function getDaysInMonth(yearStr, monthStr) {
@@ -1480,14 +1439,14 @@
 
       function getCustomRatingFeedback(text) {
         var t = (text || "").trim();
-        if (!t) return "写完后点下方生成卡片，会同步印在背面。";
+        if (!t) return "写完后点下方完成录入，会同步记录到后台。";
         if (/帅|牛|厉害|好看|高级|用心|棒|强|赞|喜欢|不错|666|绝/.test(t)) {
           return "收到，这段夸奖已存档。";
         }
         if (/丑|差|烂|拉|一般|凑合|不行|简陋|土/.test(t)) {
           return "收到，已记入古的第一个产品改进清单。";
         }
-        return "已记录，生成卡片后会同步印在背面。";
+        return "已记录，点下方完成录入即可。";
       }
 
       function getRatingDisplaySummary() {
@@ -1682,9 +1641,9 @@
         var isEgg = state.mode === "form" && getFullBirthday() === EGG_DATE;
         var chip = document.getElementById("topMusicChip");
         var chipLabel = document.getElementById("topMusicLabel");
-        var toggleBtn = document.getElementById("melodyToggleBtn");
-        var beatBars = document.getElementById("beatBars");
-        var statusEl = document.getElementById("soundStatusText");
+        var stageMusicBtn = document.getElementById("stageMusicBtn");
+        var stageMusicText = document.getElementById("stageMusicText");
+        var beatDots = document.getElementById("beatDots");
 
         if (chip) {
           chip.classList.toggle("show", isEgg);
@@ -1693,16 +1652,17 @@
         if (chipLabel) {
           chipLabel.textContent = state.isPlaying ? "彩蛋旋律 · 播放中" : "点此播放彩蛋旋律 ♪";
         }
-        if (toggleBtn) {
-          toggleBtn.textContent = state.isPlaying ? "❚❚ 暂停旋律" : "▶ 播放旋律";
+        if (stageMusicBtn) {
+          var iconSpan = stageMusicBtn.querySelector(".stage-music-icon");
+          if (iconSpan) iconSpan.textContent = state.isPlaying ? "❚❚" : "▶";
         }
-        if (beatBars) {
-          beatBars.classList.toggle("active", state.isPlaying);
+        if (stageMusicText) {
+          stageMusicText.innerHTML = state.isPlaying
+            ? "内置轻音乐 ·<br/>03.28 · 播放中"
+            : "内置轻音乐 ·<br/>03.28 · 点此播放";
         }
-        if (statusEl) {
-          statusEl.textContent = state.isPlaying
-            ? "轻柔八音盒循环中 · 点小狗可弹奏音符"
-            : "点上方「▶ 播放旋律」或小狗即可出声";
+        if (beatDots) {
+          beatDots.classList.toggle("active", state.isPlaying);
         }
       }
 
@@ -1924,9 +1884,9 @@
         } else if (state.cloudSyncState === "ok") {
           el.textContent = "✅ 已同步到古的收花清单";
         } else if (state.cloudSyncState === "error") {
-          el.textContent = "⚠️ 网络波动，可点右侧复制发给古";
+          el.textContent = "⚠️ 本地已保存（云端网络波动）";
         } else {
-          el.textContent = "📋 收花卡片已生成，可复制发给古";
+          el.textContent = "✅ 信息已严肃录入";
         }
       }
 
@@ -1949,7 +1909,7 @@
           id: state.currentOrderId,
           nickname: state.nickname.trim(),
           birthday: fullBday,
-          isEgg: fullBday === EGG_DATE,
+          isEgg: Boolean(BIRTHDAY_EGG_BLESSINGS[fullBday]),
           flowerPref: state.flowerPref.trim(),
           recipientName: state.recipientName.trim(),
           phone: state.phone.trim(),
@@ -2192,41 +2152,47 @@
       function renderBirthdayStep() {
         var fullDate = getFullBirthday();
         var isEgg = fullDate === EGG_DATE;
-        var dateBlock = "";
+        var eggBlock = "";
+        var flowerBlock = "";
 
         if (isEgg) {
           var ringHtml = state.playRippleOnce ? '<span class="ring-wave"></span>' : "";
-          dateBlock = '<div class="easter-stage" id="easterStage">' +
+          eggBlock = '<div class="easter-stage" id="easterStage">' +
             ringHtml +
             '<div class="easter-top">' +
-            '<span class="easter-badge">03.28 · 专属音感</span>' +
-            '<span class="easter-sub">腊肠犬</span>' +
+            '<div class="easter-pill-left">EASTER EGG<br/>· 03.28</div>' +
+            '<button type="button" class="easter-pill-music" id="stageMusicBtn">' +
+            '<span class="stage-music-icon">' + (state.isPlaying ? "❚❚" : "▶") + '</span>' +
+            '<span id="stageMusicText">' + (state.isPlaying ? "内置轻音乐 ·<br/>03.28 · 播放中" : "内置轻音乐 ·<br/>03.28 · 点此播放") + '</span>' +
+            '</button>' +
             '</div>' +
             '<div class="art-canvas" id="dachshundCanvas">' +
-            '<svg width="184" height="86" viewBox="0 0 184 86" fill="none" stroke="#1B1B1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path class="dachshund-tail" d="M40 50 C25 43 22 32 28 26"/>' +
-            '<rect x="42" y="38" width="76" height="20" rx="10" fill="#D59A6A" fill-opacity="0.35"/>' +
-            '<path d="M114 40 C130 32 142 36 146 44 C149 50 142 55 120 55 Z" fill="#D59A6A" fill-opacity="0.35"/>' +
-            '<path d="M122 41 C117 51 123 58 128 58" fill="#A66A3E" fill-opacity="0.45"/>' +
-            '<circle cx="136" cy="43" r="1.8" fill="#1B1B1D" stroke="none"/>' +
-            '<circle cx="146" cy="44" r="2" fill="#1B1B1D" stroke="none"/>' +
-            '<path d="M52 58 L52 71 M64 58 L64 71 M102 58 L102 71 M113 58 L113 71"/>' +
-            '<text x="155" y="25" fill="#1B1B1D" stroke="none" font-size="14" font-weight="bold">♪</text>' +
+            '<svg width="196" height="86" viewBox="0 0 196 86" fill="none">' +
+            '<line x1="36" y1="79" x2="140" y2="79" stroke="#D4D4D8" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path class="dachshund-tail" d="M42 52 Q27 46 22 31" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<line x1="42" y1="52" x2="122" y2="52" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<path d="M49 52 L48 74 L55 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M61 52 L60 74 L67 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M111 52 L110 74 L117 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M123 52 L122 74 L129 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M122 52 C127 52 130 47 132 41 C135 33 144 31 153 33 C161 35 166 40 165 45 C164 50 156 52 146 52 L137 52" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M140 34 C133 34 130 44 131 55 C132 63 137 66 141 62 C144 58 144 48 142 41" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<circle cx="148" cy="39" r="2.2" fill="#1B1B1D"/>' +
+            '<circle cx="164.5" cy="41.5" r="2.1" fill="#1B1B1D"/>' +
             '</svg>' +
-            '<div class="art-caption">点一下腊肠犬，弹奏一个音符</div>' +
+            '<div class="beat-dots ' + (state.isPlaying ? "active" : "") + '" id="beatDots" aria-hidden="true">' +
+            '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>' +
             '</div>' +
-            '<div class="sound-controls">' +
-            '<button type="button" class="btn-pill-dark" id="melodyToggleBtn">' + (state.isPlaying ? "❚❚ 暂停旋律" : "▶ 播放旋律") + '</button>' +
-            '<div class="beat-bars ' + (state.isPlaying ? "active" : "") + '" id="beatBars" aria-hidden="true">' +
-            '<span></span><span></span><span></span><span></span>' +
+            '<div class="art-caption">彩蛋已敲响 · 点一下腊肠犬弹奏音符并加速摇尾巴</div>' +
             '</div>' +
-            '</div>' +
-            '<div class="sound-label" id="soundStatusText">' + (state.isPlaying ? "轻柔八音盒循环中 · 点小狗可弹奏音符" : "点上方「▶ 播放旋律」或小狗即可出声") + '</div>' +
             '</div>';
-        } else if (fullDate) {
+        }
+
+        // 只要选了完整生日（包括 03.28 彩蛋日），都保留展示对应月份的花与花语
+        if (fullDate) {
           var m = parseInt(state.bMonth, 10);
           var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
-          dateBlock = '<div class="info-box">' +
+          flowerBlock = '<div class="info-box">' +
             '<div class="info-tag">月份花签 · ' + m + '月</div>' +
             '<div class="info-flower-name">' + escapeHtml(fl.name) + '</div>' +
             '<div class="info-flower-desc">' + escapeHtml(fl.desc) + '</div>' +
@@ -2271,7 +2237,8 @@
           '<div class="select-wrap"><select class="select-control' + (state.bMonth ? "" : " is-empty") + '" id="bMonthSelect">' + monthOpts + '</select><span class="select-arrow">▾</span></div>' +
           '<div class="select-wrap"><select class="select-control' + (state.bDay ? "" : " is-empty") + '" id="bDaySelect">' + dayOpts + '</select><span class="select-arrow">▾</span></div>' +
           '</div></div>' +
-          dateBlock +
+          eggBlock +
+          flowerBlock +
           '<div class="err-text" id="errStep1">先填个称呼，并把年、月、日选完整</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">返回</button>' +
           '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
@@ -2374,45 +2341,47 @@
           eggBoxHtml +
           '<div class="err-text" id="errStep4">先选一个选项（A / B / C / D），选 D 的话记得写两句再继续</div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">生成卡片</button></div>' +
+          '<button type="button" class="btn-dark-main" id="btnNext">完成录入</button></div>' +
           '</div>';
       }
 
-      function renderFinalCardStep() {
+      function renderFinalStep() {
         var toName = state.nickname.trim() || "FRIEND";
-        var flippedCls = state.flipped ? " is-flipped" : "";
         var orderLabel = state.currentOrderId || "GU · 15";
-        var ratingText = getRatingDisplaySummary() || "（未评价）";
-        var backCombinedText = "【对链接的评价】" + ratingText +
-          (state.friendNote.trim() && state.linkRating !== "D" ? "\n\n【补充留言】" + state.friendNote.trim() : "");
+        var specialBlessing = getBirthdayEggBlessing();
+        var m = parseInt(state.bMonth, 10);
+        var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
+
+        var cardContentHtml = "";
+        if (specialBlessing) {
+          cardContentHtml = '<div class="recorded-card">' +
+            '<div class="recorded-header">' +
+            '<span class="recorded-tag">EASTER EGG · 专属彩蛋</span>' +
+            '<span class="recorded-id">TO · ' + escapeHtml(toName) + '</span>' +
+            '</div>' +
+            '<div class="blessing-quote">' + escapeHtml(specialBlessing) + '</div>' +
+            '<div class="blessing-from">—— 古</div>' +
+            '</div>';
+        } else {
+          cardContentHtml = '<div class="recorded-card">' +
+            '<div class="recorded-header">' +
+            '<span class="recorded-tag">' + m + '月花签 · ' + escapeHtml(fl.name) + '</span>' +
+            '<span class="recorded-id">' + escapeHtml(orderLabel) + '</span>' +
+            '</div>' +
+            '<div class="blessing-quote" style="font-size:15.5px;font-weight:600;">' + escapeHtml(fl.desc) + '</div>' +
+            '<div class="blessing-from">—— 古</div>' +
+            '</div>';
+        }
 
         return '<div>' +
           '<div class="step-kicker">05 / 05</div>' +
-          '<h2 class="step-title">你的花束手记已生成</h2>' +
-          '<p class="step-subtitle">点一下卡片可以翻面，查看你刚才的评价与留言。</p>' +
-          '<div class="flip-scene">' +
-          '<div class="flip-box' + flippedCls + '" id="flipBox">' +
-          '<div class="card-face"><div>' +
-          '<div class="note-header"><span>古的手记</span><span class="mono-mark">' + escapeHtml(orderLabel) + '</span></div>' +
-          '<div class="note-to">TO · ' + escapeHtml(toName) + '</div>' +
-          '<div class="note-meta-box">' +
-          '<div><strong>偏好花材：</strong>' + escapeHtml(state.flowerPref || "随缘挑花") + '</div>' +
-          '<div><strong>收件信息：</strong>' + escapeHtml(state.recipientName) + ' · ' + escapeHtml(state.phone) + '</div>' +
-          '<div><strong>收花地址：</strong>' + escapeHtml(state.address || "待补充") + '</div>' +
-          '</div>' +
-          '<p class="note-paragraph">地址收到啦。等晚上去斗南挑好花寄出，单号会再发给你。</p>' +
-          '</div><div class="flip-footer-hint">↻ 点卡片翻面看你的评价与留言</div></div>' +
-          '<div class="card-face card-face-back"><div>' +
-          '<div class="note-header"><span>' + escapeHtml(toName) + ' 的评价与留言</span><span class="mono-mark">' + escapeHtml(orderLabel) + '</span></div>' +
-          '<p class="note-paragraph" id="syncedBackText" style="white-space: pre-wrap; word-break: break-word;">' + escapeHtml(backCombinedText) + '</p>' +
-          '</div><div class="flip-footer-hint">↻ 再点一下翻回正面</div></div>' +
-          '</div></div>' +
+          '<h2 class="step-title">你的信息已严肃录入</h2>' +
+          '<p class="step-subtitle">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>' +
+          cardContentHtml +
           '<div class="sync-status-line">' +
-          '<span id="step5CloudStatus">⏳ 正在同步…</span>' +
-          '<button type="button" class="mini-link-btn" id="btnCopyReceipt">复制回执发给古</button>' +
+          '<span id="step5CloudStatus">⏳ 正在同步给古…</span>' +
+          '<span style="font-family:var(--font-mono);font-size:11px;">' + escapeHtml(orderLabel) + '</span>' +
           '</div>' +
-          '<div class="field-group"><label class="field-label" for="liveSyncBackInput"><span>补充 / 修改背面留言（实时同步）</span></label>' +
-          '<div class="field-shell"><textarea class="textarea-control" id="liveSyncBackInput" rows="2" placeholder="还有什么想顺带跟在云南的古说的，写这里会实时印到背面…">' + escapeHtml(state.friendNote) + '</textarea></div></div>' +
           '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
           '<button type="button" class="btn-dark-main" id="btnRestart">再填一份</button></div>' +
           '</div>';
@@ -2469,7 +2438,7 @@
             var isShipped = item.status === "shipped";
             var statusCls = isShipped ? "status-badge status-shipped" : "status-badge status-pending";
             var statusTxt = isShipped ? "已寄出" : "待挑花";
-            var eggBadge = item.isEgg ? '<span class="egg-mini-tag">🎂 03.28 彩蛋</span>' : "";
+            var eggBadge = item.isEgg ? '<span class="egg-mini-tag">🎂 专属彩蛋</span>' : "";
 
             return '<div class="order-card">' +
               '<div class="order-top">' +
@@ -2574,7 +2543,7 @@
         else if (state.step === 2) html = renderFlowerStep();
         else if (state.step === 3) html = renderAddressStep();
         else if (state.step === 4) html = renderLinkQuizStep();
-        else html = renderFinalCardStep();
+        else html = renderFinalStep();
 
         container.innerHTML = html;
         bindEvents();
@@ -2674,7 +2643,7 @@
               showToast("当前没有可导出的记录");
               return;
             }
-            var headers = ["编号", "提交时间", "状态", "朋友称呼", "生日", "花材偏好", "收件人", "手机号", "收花地址", "链接评价", "背面留言", "快递单号"];
+            var headers = ["编号", "提交时间", "状态", "朋友称呼", "生日", "花材偏好", "收件人", "手机号", "收花地址", "链接评价", "留言", "快递单号"];
             var escCsv = function (v) {
               return '"' + String(v || "").replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
             };
@@ -2782,8 +2751,6 @@
         }
       }
 
-      var noteSyncTimer = null;
-
       function bindEvents() {
         var btnStart = document.getElementById("btnStart");
         if (btnStart) {
@@ -2799,7 +2766,6 @@
         if (btnPrev) {
           btnPrev.addEventListener("click", function () {
             state.step = Math.max(0, state.step - 1);
-            state.flipped = false;
             saveDraft();
             render();
           });
@@ -2865,9 +2831,9 @@
           });
         }
 
-        var melodyToggleBtn = document.getElementById("melodyToggleBtn");
-        if (melodyToggleBtn) {
-          melodyToggleBtn.addEventListener("click", function () {
+        var stageMusicBtn = document.getElementById("stageMusicBtn");
+        if (stageMusicBtn) {
+          stageMusicBtn.addEventListener("click", function () {
             toggleMelody();
           });
         }
@@ -3032,53 +2998,11 @@
                 if (err4) err4.style.display = "block";
                 return;
               }
-              state.flipped = false;
               state.step = 5;
               saveDraft();
               render();
               persistCurrentSubmission();
             }
-          });
-        }
-
-        var flipBox = document.getElementById("flipBox");
-        if (flipBox) {
-          flipBox.addEventListener("click", function () {
-            state.flipped = !state.flipped;
-            flipBox.classList.toggle("is-flipped", state.flipped);
-          });
-        }
-
-        var btnCopyReceipt = document.getElementById("btnCopyReceipt");
-        if (btnCopyReceipt) {
-          btnCopyReceipt.addEventListener("click", function () {
-            var summary = [
-              "💐 GU·15 收花回执（" + (state.currentOrderId || "待编号") + "）",
-              "朋友：" + state.nickname.trim() + "（生日 " + getFullBirthday() + "）",
-              "花材：" + state.flowerPref.trim(),
-              "收件：" + state.recipientName.trim() + " " + state.phone.trim() + " " + state.address.trim(),
-              "评价：" + getRatingDisplaySummary(),
-              state.friendNote.trim() && state.linkRating !== "D" ? "留言：" + state.friendNote.trim() : ""
-            ].filter(Boolean).join("\n");
-            copyToClipboard(summary, "已复制收花回执，可直接发微信给古");
-          });
-        }
-
-        var liveSyncBackInput = document.getElementById("liveSyncBackInput");
-        if (liveSyncBackInput) {
-          liveSyncBackInput.addEventListener("input", function (e) {
-            state.friendNote = e.target.value;
-            saveDraft();
-            var targetText = document.getElementById("syncedBackText");
-            if (targetText) {
-              var ratingText = getRatingDisplaySummary() || "（未评价）";
-              targetText.textContent = "【对链接的评价】" + ratingText +
-                (state.friendNote.trim() && state.linkRating !== "D" ? "\n\n【补充留言】" + state.friendNote.trim() : "");
-            }
-            clearTimeout(noteSyncTimer);
-            noteSyncTimer = setTimeout(function () {
-              persistCurrentSubmission();
-            }, 1000);
           });
         }
 
@@ -3101,7 +3025,6 @@
             state.friendNote = "";
             state.showSmartPaste = false;
             state.smartPasteRaw = "";
-            state.flipped = false;
             state.playRippleOnce = false;
             render();
           });
