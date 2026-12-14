@@ -2,51 +2,35 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>GU · 15 · 从云南寄来的一束花</title>
   <style>
     :root {
-      --bg-canvas: #ECECEE;
+      --bg-page: #EFECE6;
       --bg-card: #FFFFFF;
-      --bg-paper: #FAF9F6;
-      --bg-soft: #F3F2F0;
-      --ink-primary: #1B1B1D;
-      --ink-body: #323236;
-      --ink-muted: #7C7C82;
-      --ink-faint: #A8A8B0;
-      --line: rgba(27, 27, 29, 0.08);
-      --line-strong: rgba(27, 27, 29, 0.16);
-      --accent: #1B1B1D;
-      --accent-soft: rgba(27, 27, 29, 0.06);
-      --danger: #C92A2A;
-      --danger-soft: rgba(201, 42, 42, 0.08);
-      --success: #1E7E48;
-      --success-soft: rgba(30, 126, 72, 0.1);
-      --amber: #9A6700;
-      --amber-soft: rgba(212, 160, 23, 0.14);
-      --radius-card: 26px;
-      --radius-inner: 18px;
-      --radius-input: 14px;
-      --radius-pill: 999px;
-      --shadow-card: 0 18px 46px rgba(18, 18, 22, 0.06), 0 2px 8px rgba(18, 18, 22, 0.03);
-      --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg-subtle: #F5F3EE;
+      --bg-input: #F4F2ED;
+      --border-light: #E6E3DC;
+      --text-main: #1A1A1A;
+      --text-sub: #6E6E73;
+      --text-muted: #9A9A9E;
+      --accent: #1A1A1A;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       min-height: 100%;
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: var(--font-ui);
-      line-height: 1.7;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -54,52 +38,26 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 20px 14px 56px;
+      padding: 18px 14px 36px;
     }
 
-    .shell {
+    .app-card {
       width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .shell.admin-wide {
-      max-width: 560px;
-    }
-
-    .main-card {
-      position: relative;
+      max-width: 420px;
       background: var(--bg-card);
-      border-radius: var(--radius-card);
-      border: 1px solid var(--line);
-      padding: 22px 22px 28px;
-      box-shadow: var(--shadow-card);
+      border-radius: 28px;
+      padding: 22px 22px 26px;
+      box-shadow: 0 12px 36px rgba(26, 26, 26, 0.06);
+      position: relative;
       overflow: hidden;
-      transition: transform 0.35s var(--ease-tactile);
     }
 
-    @media (min-width: 480px) {
-      .main-card {
-        padding: 24px 26px 32px;
-      }
-    }
-
-    .main-card.pulse-hit {
-      animation: cardHit 0.55s var(--ease-tactile);
-    }
-
-    @keyframes cardHit {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.988); }
-      70% { transform: scale(1.012); }
-      100% { transform: scale(1); }
-    }
-
-    .top-header {
+    /* 顶部栏 */
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      min-height: 30px;
       margin-bottom: 14px;
     }
 
@@ -107,185 +65,180 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      user-select: none;
-      -webkit-user-select: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
       cursor: pointer;
-      padding: 6px 10px 6px 2px;
-      border-radius: var(--radius-pill);
-      transition: opacity 0.15s, transform 0.15s;
+      user-select: none;
     }
 
-    .brand-tag:active {
-      opacity: 0.55;
-      transform: scale(0.96);
-    }
-
-    .music-chip {
-      display: none;
+    .music-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
-      max-width: 195px;
+      transition: all 0.2s ease;
     }
 
-    .music-chip.show {
-      display: inline-flex;
+    .music-pill.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
 
-    .music-chip span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .eq-mini {
+    .music-bars {
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
       height: 10px;
-      flex-shrink: 0;
     }
 
-    .eq-mini i {
+    .music-bars span {
       display: block;
       width: 2px;
-      height: 3px;
+      height: 4px;
       background: currentColor;
       border-radius: 1px;
     }
 
-    .music-chip.playing .eq-mini i:nth-child(1) { animation: eqMini 0.5s ease-in-out infinite; }
-    .music-chip.playing .eq-mini i:nth-child(2) { animation: eqMini 0.38s ease-in-out 0.12s infinite; }
-    .music-chip.playing .eq-mini i:nth-child(3) { animation: eqMini 0.62s ease-in-out 0.22s infinite; }
+    .music-pill.playing .music-bars span:nth-child(1) { animation: eq 0.8s infinite ease-in-out; }
+    .music-pill.playing .music-bars span:nth-child(2) { animation: eq 0.6s infinite 0.2s ease-in-out; }
+    .music-pill.playing .music-bars span:nth-child(3) { animation: eq 0.7s infinite 0.4s ease-in-out; }
 
-    @keyframes eqMini {
+    @keyframes eq {
       0%, 100% { height: 3px; }
       50% { height: 10px; }
     }
 
+    /* 进度条区域 */
     .progress-wrap {
-      display: none;
-      margin-bottom: 20px;
-    }
-
-    .progress-wrap.show {
-      display: block;
+      margin-bottom: 18px;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
       margin-bottom: 8px;
     }
 
-    .progress-bars {
+    .progress-segments {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .progress-seg {
       height: 2.5px;
-      border-radius: 999px;
-      background: rgba(27, 27, 29, 0.14);
-      transition: background-color 0.3s var(--ease-tactile);
+      border-radius: 2px;
+      background: var(--border-light);
+      transition: background 0.25s ease;
     }
 
     .progress-seg.active {
-      background: var(--ink-primary);
+      background: var(--accent);
     }
 
-    .cover-wrap {
-      text-align: center;
-      padding-top: 4px;
-      padding-bottom: 6px;
+    /* 视图切换 */
+    .step-view {
+      display: none;
+      animation: fadeSlide 0.28s ease;
     }
 
-    .cover-avatar {
-      display: inline-flex;
+    .step-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 封面页 */
+    .cover-hero {
+      padding: 12px 2px 6px;
+    }
+
+    .cover-avatar-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--bg-soft);
-      color: var(--ink-primary);
-      margin-bottom: 16px;
+      margin: 8px auto 22px;
     }
 
     .cover-title {
-      font-size: 24px;
+      text-align: center;
+      font-size: 25px;
       font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.3;
-      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+      margin: 0 0 22px;
+      color: var(--text-main);
     }
 
-    .cover-story {
-      text-align: left;
+    .cover-copy {
       font-size: 15px;
-      color: var(--ink-body);
-      line-height: 1.75;
-      padding: 0 4px;
+      line-height: 1.85;
+      color: #2C2C2E;
+      margin: 0 0 14px;
     }
 
-    .cover-story p + p {
-      margin-top: 12px;
-    }
-
-    .cover-story .highlight {
+    .cover-copy.bold-line {
       font-weight: 600;
-      color: var(--ink-primary);
+      color: var(--text-main);
     }
 
     .cover-sign {
       text-align: right;
       font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-top: 12px;
-      margin-bottom: 24px;
+      color: var(--text-sub);
+      margin: 14px 0 26px;
     }
 
-    .step-kicker {
-      font-family: var(--font-mono);
+    /* 通用步骤排版 */
+    .step-code {
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
 
     .step-title {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.35;
-      margin-bottom: 6px;
+      margin: 0 0 8px;
+      letter-spacing: 0.01em;
     }
 
-    .step-subtitle {
+    .step-desc {
       font-size: 13.5px;
-      color: var(--ink-muted);
       line-height: 1.65;
-      margin-bottom: 18px;
+      color: var(--text-sub);
+      margin: 0 0 20px;
+    }
+
+    /* 表单控件 */
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .field-group {
@@ -293,2753 +246,1527 @@
     }
 
     .field-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: block;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
 
-    .field-hint {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-faint);
-    }
-
-    .field-shell {
-      position: relative;
+    .input-box, .select-box, .textarea-box {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: var(--radius-input);
-      background: var(--bg-soft);
-    }
-
-    .input-control,
-    .textarea-control,
-    .select-control {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-      overflow: hidden;
-      background: var(--bg-soft);
-      border: 1.5px solid transparent;
-      border-radius: var(--radius-input);
-      padding: 13px 15px;
+      border: 1px solid transparent;
+      background: var(--bg-input);
+      border-radius: 14px;
+      padding: 13px 14px;
       font-size: 15px;
-      line-height: 1.5;
-      color: var(--ink-primary);
-      font-family: inherit;
+      font-family: var(--sans);
+      color: var(--text-main);
       outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s ease;
     }
 
-    .input-control:focus,
-    .textarea-control:focus,
-    .select-control:focus {
+    .input-box:focus, .select-box:focus, .textarea-box:focus {
       background: #FFFFFF;
-      border-color: var(--ink-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      border-color: var(--accent);
     }
 
-    .textarea-control {
-      min-height: 84px;
+    .textarea-box {
+      min-height: 92px;
       resize: vertical;
-      white-space: pre-wrap;
-      word-break: break-word;
+      line-height: 1.55;
     }
 
-    .ymd-grid {
+    .two-col-row {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .select-wrap {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .select-control {
-      padding: 12px 28px 12px 12px;
-      font-size: 14.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .select-control.is-empty {
-      color: var(--ink-faint);
-      font-weight: 400;
-    }
-
-    .select-arrow {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--ink-muted);
-      font-size: 11px;
-    }
-
-    .year-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .year-pill {
-      background: var(--bg-soft);
-      color: var(--ink-muted);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      padding: 4px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-
-    .year-pill.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border-color: var(--ink-primary);
-    }
-
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 10px;
-      margin-bottom: 14px;
     }
 
+    /* 智能识别地址栏 */
     .smart-paste-bar {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .mini-link-btn {
+    .smart-paste-btn {
       background: none;
       border: none;
-      color: var(--ink-primary);
-      font-size: 11.5px;
-      font-weight: 600;
+      padding: 2px 0;
+      font-size: 12px;
+      color: var(--text-main);
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
     }
 
-    .smart-paste-panel {
+    .smart-paste-drawer {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 10px;
       margin-bottom: 14px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--bg-paper);
-      border: 1px solid var(--line-strong);
     }
 
-    .smart-paste-panel .textarea-control {
+    .smart-paste-drawer.open {
+      display: block;
+    }
+
+    .smart-paste-drawer textarea {
+      width: 100%;
+      border: 1px solid var(--border-light);
       background: #FFFFFF;
-      min-height: 62px;
-      font-size: 13.5px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      min-height: 64px;
+      outline: none;
+      font-family: var(--sans);
     }
 
     .smart-paste-actions {
       display: flex;
       justify-content: flex-end;
+      gap: 8px;
       margin-top: 8px;
     }
 
-    .btn-mini-pill {
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-pill);
-      padding: 5px 12px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .info-box {
-      margin-top: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-inner);
-      padding: 15px 16px;
-      animation: easterIn 0.32s var(--ease-tactile);
-    }
-
-    .info-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .info-flower-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 4px;
-    }
-
-    .info-flower-desc {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-
-    /* 第 4 步：链接评价选项卡片 & 彩蛋回复卡片 */
-    .quiz-options {
+    /* 选项卡片 / 标签 */
+    .option-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .quiz-opt-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      text-align: left;
-      background: var(--bg-soft);
-      color: var(--ink-primary);
-      border: 1.5px solid transparent;
-      border-radius: 16px;
+    .option-item {
       padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1.5px solid transparent;
       cursor: pointer;
-      transition: all 0.2s var(--ease-tactile);
-    }
-
-    .quiz-opt-btn:hover {
-      border-color: var(--line-strong);
-    }
-
-    .quiz-opt-btn.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border-color: var(--ink-primary);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(27, 27, 29, 0.12);
-    }
-
-    .quiz-opt-left {
+      transition: all 0.18s ease;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 11px;
     }
 
-    .quiz-opt-letter {
-      display: inline-flex;
+    .option-item.selected {
+      background: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .option-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .option-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .option-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #C7C7CC;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(27, 27, 29, 0.08);
-      color: var(--ink-primary);
+      font-size: 11px;
+      color: transparent;
       flex-shrink: 0;
     }
 
-    .quiz-opt-btn.active .quiz-opt-letter {
-      background: rgba(255, 255, 255, 0.2);
+    .option-item.selected .option-check {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #FFFFFF;
     }
 
-    .quiz-opt-label {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .roast-egg-card {
-      background: var(--bg-paper);
-      border: 1.5px solid var(--line-strong);
-      border-radius: var(--radius-inner);
-      padding: 15px 16px;
-      margin-top: 4px;
-      animation: easterIn 0.36s var(--ease-tactile);
-    }
-
-    .roast-egg-card.shake-hit {
-      animation: roastShake 0.45s var(--ease-tactile);
-    }
-
-    @keyframes roastShake {
-      0% { transform: translateX(0); }
-      20% { transform: translateX(-5px); }
-      45% { transform: translateX(5px); }
-      70% { transform: translateX(-3px); }
-      100% { transform: translateX(0); }
-    }
-
-    .roast-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--ink-primary);
-      margin-bottom: 8px;
-    }
-
-    .roast-main-text {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.6;
-      margin-bottom: 5px;
-    }
-
-    .roast-sub-text {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-
-    /* 03.28 腊肠犬彩蛋卡片 */
-    .easter-stage {
-      position: relative;
-      margin-top: 14px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 14px;
-      overflow: hidden;
-      animation: easterIn 0.45s var(--ease-tactile);
-    }
-
-    @keyframes easterIn {
-      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .ring-wave {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 36px;
-      height: 36px;
-      margin-left: -18px;
-      margin-top: -18px;
-      border-radius: 50%;
-      border: 2px solid rgba(27, 27, 29, 0.28);
-      pointer-events: none;
-      animation: ringExpand 0.9s var(--ease-tactile) forwards;
-    }
-
-    @keyframes ringExpand {
-      0% { opacity: 0.85; transform: scale(0.6); }
-      100% { opacity: 0; transform: scale(6.8); }
-    }
-
-    .easter-top {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .easter-pill-left {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-soft);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--ink-primary);
-      line-height: 1.35;
-      text-align: center;
-    }
-
-    .easter-pill-music {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.35;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .art-canvas {
-      position: relative;
-      z-index: 1;
-      background: var(--bg-soft);
+    /* 第 1 页生日预览卡 */
+    .birthday-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 16px 14px 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .birthday-card-head {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s var(--ease-tactile);
-    }
-
-    .art-canvas:active {
-      transform: scale(0.985);
-    }
-
-    .art-canvas.pluck {
-      animation: artPluck 0.36s var(--ease-tactile);
-    }
-
-    @keyframes artPluck {
-      0% { transform: scale(1); }
-      38% { transform: scale(1.03) translateY(-2px); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    .dachshund-tail {
-      transform-origin: 42px 52px;
-      animation: tailGentle 1.3s ease-in-out infinite alternate;
-    }
-
-    .art-canvas.pluck .dachshund-tail {
-      animation: tailBrisk 0.18s ease-in-out infinite alternate;
-    }
-
-    @keyframes tailGentle {
-      0% { transform: rotate(-6deg); }
-      100% { transform: rotate(8deg); }
-    }
-
-    @keyframes tailBrisk {
-      0% { transform: rotate(-22deg); }
-      100% { transform: rotate(24deg); }
-    }
-
-    .beat-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 14px;
-      margin-top: 8px;
-      margin-bottom: 6px;
-    }
-
-    .beat-dots span {
-      display: block;
-      width: 3.5px;
-      border-radius: 999px;
-      background: var(--ink-primary);
-      opacity: 0.75;
-      transition: height 0.18s ease;
-    }
-
-    .beat-dots span:nth-child(1) { height: 12px; }
-    .beat-dots span:nth-child(2) { height: 5px; }
-    .beat-dots span:nth-child(3) { height: 5px; }
-    .beat-dots span:nth-child(4) { height: 5px; }
-    .beat-dots span:nth-child(5) { height: 12px; }
-    .beat-dots span:nth-child(6) { height: 5px; }
-    .beat-dots span:nth-child(7) { height: 7px; }
-
-    .beat-dots.active span:nth-child(1) { animation: dotPulse 0.65s ease-in-out infinite; }
-    .beat-dots.active span:nth-child(2) { animation: dotPulse 0.55s ease-in-out 0.1s infinite; }
-    .beat-dots.active span:nth-child(3) { animation: dotPulse 0.70s ease-in-out 0.2s infinite; }
-    .beat-dots.active span:nth-child(4) { animation: dotPulse 0.50s ease-in-out 0.3s infinite; }
-    .beat-dots.active span:nth-child(5) { animation: dotPulse 0.65s ease-in-out 0.15s infinite; }
-    .beat-dots.active span:nth-child(6) { animation: dotPulse 0.58s ease-in-out 0.25s infinite; }
-    .beat-dots.active span:nth-child(7) { animation: dotPulse 0.62s ease-in-out 0.35s infinite; }
-
-    @keyframes dotPulse {
-      0%, 100% { height: 4px; opacity: 0.45; }
-      50% { height: 14px; opacity: 1; }
-    }
-
-    .art-caption {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tag-chip {
-      background: var(--bg-soft);
-      color: var(--ink-body);
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .tag-chip.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-    }
-
-    /* 第 5 步：信息已严肃录入 + 专属生日彩蛋祝福 */
-    .recorded-card {
-      background: var(--bg-paper);
-      border: 1.5px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 20px 18px;
-      margin: 10px 0 14px;
-      animation: easterIn 0.4s var(--ease-tactile);
-    }
-
-    .recorded-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-sub);
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-
-    .recorded-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--ink-primary);
-    }
-
-    .recorded-id {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .blessing-quote {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.75;
-      letter-spacing: 0.01em;
-      padding: 4px 0;
-    }
-
-    .blessing-from {
-      text-align: right;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-top: 12px;
-    }
-
-    .sync-status-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      background: var(--bg-soft);
-      border-radius: 12px;
-      padding: 9px 13px;
-      margin-bottom: 14px;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-soft-half {
-      flex: 0 0 36%;
-      background: var(--bg-soft);
-      color: var(--ink-primary);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 14px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-dark-main {
-      flex: 1;
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-dark-full {
-      width: 100%;
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 14px 18px;
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .err-text {
-      display: none;
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    /* =========================================================
-       后台管理系统样式 (点击左上角 GU · 15 5次进入)
-       ========================================================= */
-    .admin-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border-bottom: 1px solid #EAE7E0;
       margin-bottom: 12px;
     }
 
-    .admin-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .cloud-banner {
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      line-height: 1.6;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-paper);
-    }
-
-    .cloud-banner.is-warn {
-      background: var(--amber-soft);
-      border-color: rgba(154, 103, 0, 0.25);
-      color: var(--ink-body);
-    }
-
-    .cloud-banner.is-ok {
-      background: var(--success-soft);
-      border-color: rgba(30, 126, 72, 0.25);
-      color: var(--ink-body);
-    }
-
-    .admin-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.3;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .admin-toolbar {
+    .dachshund-stage {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .admin-filter-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-    }
-
-    .filter-pill {
-      background: var(--bg-soft);
-      color: var(--ink-muted);
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 8px 0 12px;
+      border-bottom: 1px dashed #E2DFD7;
+      margin-bottom: 12px;
       cursor: pointer;
     }
 
-    .filter-pill.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
+    .dachshund-svg.wagging .dog-tail {
+      transform-origin: 29px 44px;
+      animation: tailWag 0.22s ease-in-out 5;
     }
 
-    .admin-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
     }
 
-    .order-card {
-      background: var(--bg-paper);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 14px 15px;
+    .dachshund-tip {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
     }
 
-    .order-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 10px;
-    }
-
-    .order-id {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .flower-sign-title {
+      font-size: 15px;
       font-weight: 700;
-      color: var(--ink-primary);
+      margin-bottom: 4px;
     }
 
-    .order-time {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-faint);
-      margin-left: 6px;
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-    }
-
-    .status-pending {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .status-shipped {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .egg-mini-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      background: var(--amber-soft);
-      color: var(--amber);
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      margin-left: 4px;
-    }
-
-    .order-grid {
+    .flower-sign-desc {
       font-size: 13px;
-      color: var(--ink-body);
-      line-height: 1.65;
+      line-height: 1.6;
+      color: var(--text-sub);
     }
 
-    .order-grid div + div {
-      margin-top: 4px;
-    }
-
-    .order-note-quote {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--ink-body);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .ship-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .ship-input {
-      flex: 1;
-      min-width: 0;
-      background: #FFFFFF;
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      color: var(--ink-primary);
-      outline: none;
-    }
-
-    .order-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .btn-xs {
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 600;
+    /* 第 5 页 3D 反转卡片 */
+    .flip-egg-scene {
+      width: 100%;
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+      margin: 18px 0 14px;
       cursor: pointer;
+      user-select: none;
     }
 
-    .btn-xs-dark {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+    .flip-egg-card {
+      position: relative;
+      width: 100%;
+      min-height: 215px;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
     }
 
-    .btn-xs-danger {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 6px;
+    .flip-egg-card.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
     }
 
-    .admin-footer-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+    .flip-egg-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #FAF9F6;
+      border: 1px solid #E4E1D9;
+      border-radius: 18px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
-    .admin-export-row {
+    .flip-egg-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: #F5F3EE;
+    }
+
+    .flip-egg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-sub);
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ECE9E2;
+    }
+
+    .flip-egg-front-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .flip-egg-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .flip-egg-back-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+      padding: 10px 0;
+    }
+
+    .flip-egg-back-body.long-text {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .flip-egg-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .status-strip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .code-copy-chip {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* 按钮组 */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+      opacity: 0.9;
+    }
+
+    .btn-secondary-track {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: #3A3A3C;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary-track:active {
+      background: #E8E5DD;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-back {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-mini.dark {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* 弹窗（快递查询 & 后台管理） */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+    }
+
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .track-search-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
-    .cloud-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
+    .track-result-card {
+      margin-top: 14px;
+      padding: 14px 15px;
       border-radius: 16px;
-      padding: 14px;
-      font-size: 12.5px;
-      color: var(--ink-body);
-    }
-
-    .cloud-steps {
-      margin: 8px 0 12px 18px;
-      line-height: 1.7;
-      color: var(--ink-muted);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       font-size: 13.5px;
-      background: var(--bg-soft);
-      border-radius: 16px;
+      line-height: 1.7;
     }
 
-    .toast-banner {
+    .copy-full-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #D6D3CB;
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast 提示 */
+    .toast {
       position: fixed;
+      bottom: 34px;
       left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(12px);
-      background: rgba(27, 27, 29, 0.92);
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(26, 26, 26, 0.92);
       color: #FFFFFF;
       padding: 9px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
+      border-radius: 999px;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.24s var(--ease-tactile);
-      z-index: 120;
+      transition: all 0.25s ease;
+      z-index: 1200;
       white-space: nowrap;
     }
 
-    .toast-banner.show {
+    .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* 后台管理卡片 */
+    .admin-order-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div class="shell" id="appShell">
-    <div class="main-card" id="mainCard">
-      <div class="top-header">
-        <div class="brand-tag" id="brandTag" title="GU · 15">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12 C5 7 9 4 13 4 C17 4 20 7 20 12" />
-            <rect x="6" y="12" width="5" height="4" rx="1" />
-            <rect x="13" y="12" width="5" height="4" rx="1" />
-            <path d="M9 18 Q13 21 17 18" />
+
+  <main class="app-card">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand-tag" onclick="handleBrandTap()" title="GU · 15">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 11a7 7 0 0 1 14 0v2a7 7 0 0 1-14 0v-2z"/>
+          <path d="M4 11h16"/>
+          <rect x="7" y="12" width="4" height="3" rx="1"/>
+          <rect x="13" y="12" width="4" height="3" rx="1"/>
+          <path d="M11 13.5h2"/>
+        </svg>
+        <span>GU &nbsp;·&nbsp; 15</span>
+      </div>
+
+      <button class="music-pill" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">
+        <span class="music-bars"><span></span><span></span><span></span></span>
+        <span id="musicBtnLabel">彩蛋旋律 · 播放</span>
+      </button>
+    </header>
+
+    <!-- 进度条（封面页隐藏，01~05 显示） -->
+    <div class="progress-wrap" id="progressWrap" style="display:none;">
+      <div class="progress-meta">
+        <span id="progressStepText">01 / 05</span>
+        <span id="progressToText">TO · 朋友</span>
+      </div>
+      <div class="progress-segments">
+        <div class="progress-seg active" id="seg1"></div>
+        <div class="progress-seg" id="seg2"></div>
+        <div class="progress-seg" id="seg3"></div>
+        <div class="progress-seg" id="seg4"></div>
+        <div class="progress-seg" id="seg5"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 封面页 ==================== -->
+    <section class="step-view active" id="step0">
+      <div class="cover-hero">
+        <div class="cover-avatar-circle">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11a7 7 0 0 1 14 0v2a7 7 0 0 1-14 0v-2z"/>
+            <path d="M4 11h16"/>
+            <rect x="7" y="12" width="4" height="3" rx="1"/>
+            <rect x="13" y="12" width="4" height="3" rx="1"/>
+            <path d="M11 13.5h2"/>
           </svg>
-          <span>GU · 15</span>
         </div>
 
-        <button type="button" class="music-chip" id="topMusicChip">
-          <span class="eq-mini"><i></i><i></i><i></i></span>
-          <span id="topMusicLabel">彩蛋旋律 · 播放中</span>
-        </button>
+        <h1 class="cover-title">从云南寄来的一束花</h1>
+
+        <p class="cover-copy">最近一个人在云南，晚上常逛斗南花市。</p>
+        <p class="cover-copy">我想做一些让大家开心的事，这样我也会很开心的。</p>
+        <p class="cover-copy bold-line">这是古的风格，一定要填啊。</p>
+
+        <div class="cover-sign">—— 古</div>
+
+        <button class="btn-primary" onclick="goStep(1)">开始填写</button>
+        <button class="btn-secondary-track" onclick="openTrackModal()">已填写，查询快递单号</button>
+      </div>
+    </section>
+
+    <!-- ==================== 01 / 05 生日与彩蛋 ==================== -->
+    <section class="step-view" id="step1">
+      <div class="step-code">01 / 05</div>
+      <h2 class="step-title">先对个生日暗号</h2>
+      <p class="step-desc">选一下你的出生年月日，看看对应哪一朵生辰花（说不定藏了专属彩蛋）。</p>
+
+      <div class="date-grid">
+        <select class="select-box" id="birthYear" onchange="onBirthdayChange()"></select>
+        <select class="select-box" id="birthMonth" onchange="onBirthdayChange()"></select>
+        <select class="select-box" id="birthDay" onchange="onBirthdayChange()"></select>
       </div>
 
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-meta">
-          <span id="progressStepText">01 / 05</span>
-          <span id="progressToText">TO · FRIEND</span>
+      <div class="birthday-card" id="birthdayPreviewCard">
+        <div class="birthday-card-head">
+          <span id="bdayCardBadge">生辰花签</span>
+          <span id="bdayCardDate">2003-10-08</span>
         </div>
-        <div class="progress-bars">
-          <div class="progress-seg" id="seg-1"></div>
-          <div class="progress-seg" id="seg-2"></div>
-          <div class="progress-seg" id="seg-3"></div>
-          <div class="progress-seg" id="seg-4"></div>
-          <div class="progress-seg" id="seg-5"></div>
+
+        <!-- 专属生日简笔画互动区（默认仅 2004-03-28 腊肠犬显示，后续可在 CONFIG 扩充） -->
+        <div class="dachshund-stage" id="bdayCustomStage" style="display:none;" onclick="triggerDachshundPlay()">
+          <div id="bdayCustomSvgWrap"></div>
+          <div class="dachshund-tip" id="bdayCustomHint">点一下小腊肠，听一段专属旋律 ♫</div>
+        </div>
+
+        <div class="flower-sign-title" id="flowerSignTitle">十月 · 桂花与秋英</div>
+        <div class="flower-sign-desc" id="flowerSignDesc">不动声色的清甜，风一吹就让人记住。</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(0)">返回</button>
+        <button class="btn-primary" onclick="goStep(2)">下一步</button>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / 05 花材偏好 ==================== -->
+    <section class="step-view" id="step2">
+      <div class="step-code">02 / 05</div>
+      <h2 class="step-title">想要什么感觉的花？</h2>
+      <p class="step-desc">选一个直觉最喜欢的方向，今晚去斗南花市照着挑。</p>
+
+      <div class="option-list" id="flowerStyleList">
+        <div class="option-item selected" data-val="交给古自由发挥" onclick="selectOption(this, 'flowerStyle')">
+          <div>
+            <div class="option-title">交给古自由发挥</div>
+            <div class="option-sub">看今晚斗南花市哪束状态最好就挑哪束</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-val="干净温柔 · 浅色系" onclick="selectOption(this, 'flowerStyle')">
+          <div>
+            <div class="option-title">干净温柔 · 浅色系</div>
+            <div class="option-sub">白荔枝、洋甘菊、喷泉草、浅香槟色系</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-val="热烈明媚 · 亮色系" onclick="selectOption(this, 'flowerStyle')">
+          <div>
+            <div class="option-title">热烈明媚 · 亮色系</div>
+            <div class="option-sub">向日葵、碎冰蓝、落日珊瑚、小雏菊</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-val="冷淡高级 · 植物感" onclick="selectOption(this, 'flowerStyle')">
+          <div>
+            <div class="option-title">冷淡高级 · 植物感</div>
+            <div class="option-sub">尤加利、马蹄莲、绿绣球、少花多叶</div>
+          </div>
+          <div class="option-check">✓</div>
         </div>
       </div>
 
-      <div id="viewContainer"></div>
+      <div class="field-group">
+        <label class="field-label">有没有特别喜欢或过敏/忌讳的花？（选填）</label>
+        <input type="text" class="input-box" id="flowerNote" placeholder="比如：喜欢香一点的 / 不要百合" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(1)">上一步</button>
+        <button class="btn-primary" onclick="goStep(3)">下一步</button>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / 05 收件地址 ==================== -->
+    <section class="step-view" id="step3">
+      <div class="step-code">03 / 05</div>
+      <h2 class="step-title">花寄到哪里？</h2>
+      <p class="step-desc">寄出后可在首页凭手机号或专属编号自查单号。信息严格保密，仅用于这次送花，绝不外泄。</p>
+
+      <div class="smart-paste-bar">
+        <button type="button" class="smart-paste-btn" onclick="toggleSmartPaste()">粘贴整段地址自动识别</button>
+      </div>
+
+      <div class="smart-paste-drawer" id="smartPasteDrawer">
+        <textarea id="rawAddressInput" placeholder="把微信/淘宝里的完整收货信息粘贴到这里，例如：张三 13800138000 广东省深圳市南山区..."></textarea>
+        <div class="smart-paste-actions">
+          <button type="button" class="btn-mini" onclick="toggleSmartPaste()">收起</button>
+          <button type="button" class="btn-mini dark" onclick="parseSmartAddress()">一键填入</button>
+        </div>
+      </div>
+
+      <div class="two-col-row field-group">
+        <div>
+          <label class="field-label">收件人</label>
+          <input type="text" class="input-box" id="receiverName" placeholder="怎么称呼" />
+        </div>
+        <div>
+          <label class="field-label">手机号</label>
+          <input type="tel" class="input-box" id="receiverPhone" placeholder="11位手机号" maxlength="11" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">收花地址</label>
+        <textarea class="textarea-box" id="receiverAddress" placeholder="省市区 + 详细地址（鲜花娇贵，尽量填能及时取件的地址或驿站）"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(2)">上一步</button>
+        <button class="btn-primary" onclick="validateAndNextFromAddress()">下一步</button>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / 05 链接评价与留言 ==================== -->
+    <section class="step-view" id="step4">
+      <div class="step-code">04 / 05</div>
+      <h2 class="step-title">这个小网页怎么样？</h2>
+      <p class="step-desc">随手选个评价，顺便留句话给我。</p>
+
+      <div class="option-list" id="rateList">
+        <div class="option-item selected" data-val="有点意思，不愧是古的风格" onclick="selectOption(this, 'rateChoice')">
+          <div>
+            <div class="option-title">有点意思，不愧是古的风格</div>
+            <div class="option-sub">审美在线，坐等收花</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-val="花快点寄出来就行" onclick="selectOption(this, 'rateChoice')">
+          <div>
+            <div class="option-title">废话少说，花快点寄出来就行</div>
+            <div class="option-sub">务实派，直接看斗南花市实力</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+        <div class="option-item" data-val="一般般吧，勉强给个面子" onclick="selectOption(this, 'rateChoice')">
+          <div>
+            <div class="option-title">一般般吧，勉强给个面子</div>
+            <div class="option-sub">嘴硬心软型选手</div>
+          </div>
+          <div class="option-check">✓</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">想对古说点什么（选填）</label>
+        <input type="text" class="input-box" id="userMessage" placeholder="近况、吐槽、或者想许的愿都行" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(3)">上一步</button>
+        <button class="btn-primary" id="submitBtn" onclick="submitSurvey()">提交信息</button>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / 05 最终确认与反转卡片 ==================== -->
+    <section class="step-view" id="step5">
+      <div class="step-code">05 / 05</div>
+      <h2 class="step-title">你的信息已严肃录入</h2>
+      <p class="step-desc">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>
+
+      <!-- 3D 反转彩蛋卡片（正面：腊肠犬简笔画；背面：专属一句话） -->
+      <div class="flip-egg-scene" onclick="toggleEggFlip()">
+        <div class="flip-egg-card" id="flipEggCard">
+          <!-- 正面 -->
+          <div class="flip-egg-face flip-egg-front">
+            <div class="flip-egg-header">
+              <span>EASTER EGG · 专属彩蛋</span>
+              <span id="eggTagFront">TO · c</span>
+            </div>
+            <div class="flip-egg-front-body">
+              <div id="flipFrontSvgSlot"></div>
+              <span class="flip-egg-hint" id="flipFrontHint">点击卡片翻开 · 看看背后写了什么 ↻</span>
+            </div>
+          </div>
+
+          <!-- 背面 -->
+          <div class="flip-egg-face flip-egg-back">
+            <div class="flip-egg-header">
+              <span>EASTER EGG · 专属彩蛋</span>
+              <span id="eggTagBack">TO · c</span>
+            </div>
+            <div class="flip-egg-back-body" id="eggBackMessage">你美</div>
+            <div class="flip-egg-footer">
+              <span class="flip-egg-hint">点击翻回正面 ↺</span>
+              <span>—— 古</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 录入状态与专属编号（点击编号可直接复制，回首页查快递用） -->
+      <div class="status-strip">
+        <span class="status-strip-left">✅ 信息已严肃录入</span>
+        <span class="code-copy-chip" id="finalOrderCodeChip" onclick="copyOrderCode()" title="点击复制专属编号">编号 GU-0000</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(4)">上一步</button>
+        <button class="btn-primary" onclick="resetAndRestart()">再填一份</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 快递单号查询弹窗 ==================== -->
+  <div class="modal-mask" id="trackModalMask" onclick="closeTrackModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span class="modal-badge">GU · 15 · 物流查询</span>
+        <button class="modal-close" onclick="closeTrackModal()">✕</button>
+      </div>
+      <h3 class="step-title" style="font-size:20px;">查询我的花束单号</h3>
+      <p class="step-desc" style="margin-bottom:10px;">输入填地址时的手机号，或提交后获得的专属编号即可查询。</p>
+
+      <div class="track-search-row">
+        <input
+          type="text"
+          class="input-box"
+          id="trackInput"
+          placeholder="手机号 / 专属编号（如 GU-0328）"
+          onkeydown="if(event.key==='Enter') handleTrackSearch()"
+        />
+        <button class="btn-primary" style="width:auto;padding:0 18px;border-radius:14px;white-space:nowrap;" id="trackSearchBtn" onclick="handleTrackSearch()">查询</button>
+      </div>
+
+      <div class="track-result-card" id="trackResultBox" style="display:none;"></div>
     </div>
   </div>
 
-  <audio id="eggBgmAudio" loop playsinline webkit-playsinline preload="auto"></audio>
+  <!-- ==================== 隐藏后台管理弹窗（连点左上角 GU·15 五次或加 ?admin=1 打开） ==================== -->
+  <div class="modal-mask" id="adminModalMask" onclick="closeAdminModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span class="modal-badge">GU · ADMIN · 后台管理</span>
+        <button class="modal-close" onclick="closeAdminModal()">✕</button>
+      </div>
+      <h3 class="step-title" style="font-size:19px;">收花名单与单号录入</h3>
+      <p class="step-desc" style="margin-bottom:12px;">在这里填入快递单号并保存，朋友就能在首页查到了。</p>
 
-  <div class="toast-banner" id="toastBanner"></div>
+      <!-- 可直接在手机上配置 Supabase 连接参数（无需改代码） -->
+      <details style="margin-bottom:14px;background:#F5F3EE;padding:10px 12px;border-radius:12px;font-size:12px;">
+        <summary style="cursor:pointer;font-weight:600;">云端数据库配置（Supabase）</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseUrl" placeholder="Supabase Project URL (https://xxx.supabase.co)" />
+          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseKey" placeholder="Supabase anon public key" />
+          <input type="text" class="input-box" style="padding:8px 10px;font-size:12px;" id="cfgSupabaseTable" placeholder="表名（默认 flower_orders）" />
+          <button class="btn-mini dark" onclick="saveCloudConfig()">保存云端配置并刷新</button>
+        </div>
+      </details>
+
+      <div id="adminOrderList">加载中...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
 
   <script>
-    (function () {
-      "use strict";
+    /**
+     * =========================================================================
+     * 1. 配置区：后续新增生日彩蛋、或填写你的 Supabase 云端参数，直接改这里即可
+     * =========================================================================
+     */
+    const CLOUD_CONFIG = {
+      // 如果你之前建好了 Supabase，把 URL 和 anon key 填在这里（也可在手机端后台直接填）
+      SUPABASE_URL: '',      // 例如: 'https://abcdefghijklm.supabase.co'
+      SUPABASE_ANON_KEY: '', // 例如: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+      SUPABASE_TABLE: 'flower_orders'
+    };
 
-      var EMBEDDED_CLOUD_BIN_ID = "";
-      var EMBEDDED_CLOUD_API_KEY = "";
+    // 纯黑线条腊肠犬 SVG（可复用在第 1 页和第 5 页反转卡片正面）
+    const DACHSHUND_SVG = `
+      <svg class="dachshund-svg" width="144" height="72" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M36 44 C52 42, 92 42, 114 42 C122 42, 127 36, 130 28 C132 22, 138 20, 144 22 C149 24, 152 27, 154 28 C155 29, 153 33, 148 34 C143 35, 138 35, 135 40 C132 46, 128 52, 118 53 L40 53 C32 53, 28 49, 28 45" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M133 26 C129 29, 127 36, 130 40 C132 42, 135 39, 136 34" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="143" cy="26" r="1.6" fill="#1A1A1A"/>
+        <circle cx="154" cy="28.5" r="2" fill="#1A1A1A"/>
+        <path class="dog-tail" d="M29 44 C22 39, 18 33, 17 28" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M44 53 L42 63 M54 53 L55 63 M108 53 L107 63 M118 53 L120 63" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    `;
 
-      var EGG_DATE = "2004-03-28";
-      var DRAFT_KEY = "gu15_flower_draft_v4_0";
-      var SUBMISSIONS_KEY = "gu15_flower_submissions_v1";
-      var CLOUD_CFG_KEY = "gu15_cloud_cfg_v1";
+    // 专属生日彩蛋配置表（目前先做 2004-03-28 腊肠犬，后续你要补充其他人，直接按同样格式往里加）
+    const BIRTHDAY_EASTER_EGGS = {
+      '2004-03-28': {
+        toTag: 'TO · c',
+        codeHint: 'GU-0328',
+        frontSvg: DACHSHUND_SVG,
+        step1Hint: '点一下小腊肠，听一段专属旋律 ♫',
+        flipFrontHint: '点击卡片翻开 · 看看背后写了什么 ↻',
+        backMessage: '你美',
+        isLongMessage: false
+      }
+      // 后续扩展示例：
+      // '2003-10-03': {
+      //   toTag: 'TO · 某某',
+      //   codeHint: 'GU-1003',
+      //   frontSvg: '<svg>...</svg>',
+      //   step1Hint: '点击触发专属彩蛋',
+      //   flipFrontHint: '点击卡片翻开 ↻',
+      //   backMessage: '写给 TA 的一句话',
+      //   isLongMessage: false
+      // }
+    };
 
-      // 8组专属生日彩蛋祝福语（严格匹配日期）
-      var BIRTHDAY_EGG_BLESSINGS = {
-        "2003-10-03": "祝福你在尘世中幸福修行",
-        "2004-10-03": "祝福你在尘世中幸福修行",
-        "2003-12-21": "兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么",
-        "2004-03-28": "你美",
-        "2004-08-29": "兄弟，别开那么快",
-        "2001-12-14": "水牛，幸福吧，有些美好时光永远也回不去了，还好我们可以怀念",
-        "2003-08-22": "狗熊，我们啥时候能再聚呀？",
-        "2003-12-28": "锟，我们肯定会找到自己未来的路的，希望我们越来越开心，没那么狼狈，好事迟早到我们头上。",
-        "2002-08-27": "As we make our nirvana, sacred, so pure."
+    // 十二月份生辰花签（兜底展示）
+    const MONTH_FLOWERS = {
+      1:  { title: '一月 · 腊梅与水仙', desc: '冷空气里最先醒过来的香气，安静但很有主意。' },
+      2:  { title: '二月 · 杏花与郁金香', desc: '春天还没正式报到，你已经先一步好看了。' },
+      3:  { title: '三月 · 桃花与白玉兰', desc: '干干净净往上开，不讨好谁也自带春风。' },
+      4:  { title: '四月 · 晚樱与铃兰', desc: '把温柔藏在细节里，靠近了才发现很有力量。' },
+      5:  { title: '五月 · 蔷薇与芍药', desc: '热烈得刚刚好，不张扬却让人移不开眼。' },
+      6:  { title: '六月 · 栀子与绣球', desc: '夏夜风吹过来的时候，最容易想起的那种清爽。' },
+      7:  { title: '七月 · 荷花与向日葵', desc: '晒过太阳之后的坦荡与明朗，自带生命力。' },
+      8:  { title: '八月 · 桂花与晚香玉', desc: '越到夜晚越迷人，不动声色地把周围变温柔。' },
+      9:  { title: '九月 · 彼岸与洋桔梗', desc: '克制又真诚，一旦认定的事就不会轻易改口。' },
+      10: { title: '十月 · 金桂与秋英', desc: '不动声色的清甜，风一吹就让人记住。' },
+      11: { title: '十一月 · 山茶与芙蓉', desc: '天气越凉越有质感，安静地保持自己的节奏。' },
+      12: { title: '十二月 · 冬青与雪柳', desc: '岁末里的一点亮色，让人觉得这一年很值得。' }
+    };
+
+    /**
+     * =========================================================================
+     * 2. 状态管理与初始化
+     * =========================================================================
+     */
+    const state = {
+      currentStep: 0,
+      birthday: '2004-03-28',
+      flowerStyle: '交给古自由发挥',
+      rateChoice: '有点意思，不愧是古的风格',
+      lastOrderCode: '',
+      isPlayingMusic: false
+    };
+
+    function getActiveCloudConfig() {
+      const saved = JSON.parse(localStorage.getItem('gu_cloud_cfg') || '{}');
+      return {
+        url: (saved.url || CLOUD_CONFIG.SUPABASE_URL || '').replace(/\/$/, ''),
+        key: saved.key || CLOUD_CONFIG.SUPABASE_ANON_KEY || '',
+        table: saved.table || CLOUD_CONFIG.SUPABASE_TABLE || 'flower_orders'
       };
+    }
 
-      var MONTH_FLOWERS = {
-        1:  { name: "冬梅", desc: "寒风里安静绽放的一枝清香——属于越冷越有劲的类型。" },
-        2:  { name: "水仙", desc: "素净叶片托起清亮花蕊，温柔克制，自带高级感。" },
-        3:  { name: "洋牡丹", desc: "花瓣一层层慢慢舒展，春风里最有生命力的选手。" },
-        4:  { name: "雏菊", desc: "坦率轻快，像没有负担的笑声，跟谁都能处得来。" },
-        5:  { name: "铃兰", desc: "垂着小小风铃般的白花，安静清甜，运气通常不差。" },
-        6:  { name: "栀子", desc: "绿叶间一朵洁白，傍晚香气清晰，夏天傍晚的代表。" },
-        7:  { name: "绣球", desc: "丰盈团簇，像稳稳接住情绪的拥抱，可靠指数满分。" },
-        8:  { name: "向日葵", desc: "向光而行，坦荡明亮——一看就是精力很旺盛的类型。" },
-        9:  { name: "洋桔梗", desc: "柔和质感，不变的诚意与从容，耐看型天花板。" },
-        10: { name: "大丽花", desc: "层次饱满沉稳，走过的每一步都算数。" },
-        11: { name: "郁金香", desc: "线条利落柔和，微凉天气里的暖意。" },
-        12: { name: "银莲花", desc: "静候春归，冬夜里的安静守望，自带故事感。" }
-      };
+    function initSelectors() {
+      const ySel = document.getElementById('birthYear');
+      const mSel = document.getElementById('birthMonth');
+      const dSel = document.getElementById('birthDay');
 
-      var FLOWER_STYLES = [
-        "白绿清冷系",
-        "明快向日葵",
-        "复古玫瑰系",
-        "春日郁金香 / 洋牡丹",
-        "温柔浅色绣球",
-        "都行，交给古来挑"
-      ];
-
-      var LINK_RATING_OPTIONS = [
-        {
-          code: "A",
-          label: "拉完了",
-          badge: "SYSTEM · 提示",
-          reply: "这可不是问卷星做的低端货，怎么能说拉完了。",
-          sub: "（嘴上这么说，手还是很诚实地填到了第四步。）"
-        },
-        {
-          code: "B",
-          label: "一般",
-          badge: "TRANSLATOR · 翻译",
-          reply: "一般不就是拉完了——在古这里，这俩词基本是一个意思。",
-          sub: "（放心，挑花还是会认真挑的。）"
-        },
-        {
-          code: "C",
-          label: "很好",
-          badge: "CERTIFIED · 认证",
-          reply: "有品味，这是古严肃使用 AI 制作的第一个产品。",
-          sub: "（眼光不错，今晚去斗南优先给你挑最精神的一捆。）"
-        },
-        {
-          code: "D",
-          label: "自己答",
-          badge: "CUSTOM · 自由发挥",
-          reply: "把话筒交给你——夸奖不限字数，意见建议委婉点，毕竟花还没寄出。",
-          sub: "写下的内容会直接同步到后台清单。"
-        }
-      ];
-
-      var state = {
-        mode: "form",
-        step: 0,
-        currentOrderId: "",
-        nickname: "",
-        bYear: "",
-        bMonth: "",
-        bDay: "",
-        flowerPref: "",
-        recipientName: "",
-        phone: "",
-        address: "",
-        linkRating: "",
-        friendNote: "",
-        showSmartPaste: false,
-        smartPasteRaw: "",
-        isPlaying: false,
-        pluckTick: 0,
-        playRippleOnce: false,
-        shakeRoastOnce: false,
-        cloudSyncState: "idle",
-        adminFilter: "all",
-        adminSearch: "",
-        showCloudPanel: true
-      };
-
-      function getFullBirthday() {
-        if (state.bYear && state.bMonth && state.bDay) {
-          return state.bYear + "-" + state.bMonth + "-" + state.bDay;
-        }
-        return "";
+      for (let y = 2008; y >= 1990; y--) {
+        const opt = new Option(`${y} 年`, String(y));
+        if (y === 2004) opt.selected = true;
+        ySel.add(opt);
       }
-
-      function getBirthdayEggBlessing() {
-        var b = getFullBirthday();
-        return BIRTHDAY_EGG_BLESSINGS[b] || "";
+      for (let m = 1; m <= 12; m++) {
+        const val = String(m).padStart(2, '0');
+        const opt = new Option(`${m} 月`, val);
+        if (m === 3) opt.selected = true;
+        mSel.add(opt);
       }
-
-      function getDaysInMonth(yearStr, monthStr) {
-        var y = parseInt(yearStr, 10) || 2004;
-        var m = parseInt(monthStr, 10);
-        if (!m) return 31;
-        return new Date(y, m, 0).getDate();
+      for (let d = 1; d <= 31; d++) {
+        const val = String(d).padStart(2, '0');
+        const opt = new Option(`${d} 日`, val);
+        if (d === 28) opt.selected = true;
+        dSel.add(opt);
       }
+      onBirthdayChange(false);
+    }
 
-      function getFlowerStyleReaction(pref) {
-        var p = (pref || "").trim();
-        if (!p) return "";
-        if (p.indexOf("交给古来挑") !== -1) {
-          return "收到，今晚去斗南挑状态最好的一捆。";
+    function onBirthdayChange(autoPlay = true) {
+      const y = document.getElementById('birthYear').value;
+      const m = document.getElementById('birthMonth').value;
+      const d = document.getElementById('birthDay').value;
+      const bday = `${y}-${m}-${d}`;
+      state.birthday = bday;
+
+      document.getElementById('bdayCardDate').textContent = bday;
+      const monthNum = parseInt(m, 10);
+      const flower = MONTH_FLOWERS[monthNum] || MONTH_FLOWERS[1];
+      document.getElementById('flowerSignTitle').textContent = flower.title;
+      document.getElementById('flowerSignDesc').textContent = flower.desc;
+
+      const egg = BIRTHDAY_EASTER_EGGS[bday];
+      const stage = document.getElementById('bdayCustomStage');
+      const badge = document.getElementById('bdayCardBadge');
+      const toText = document.getElementById('progressToText');
+
+      if (egg) {
+        badge.textContent = 'EASTER EGG · 专属生日彩蛋';
+        toText.textContent = egg.toTag;
+        stage.style.display = 'flex';
+        document.getElementById('bdayCustomSvgWrap').innerHTML = egg.frontSvg;
+        document.getElementById('bdayCustomHint').textContent = egg.step1Hint;
+        if (autoPlay && state.currentStep === 1) {
+          triggerDachshundPlay();
         }
-        if (p.indexOf("白绿") !== -1) {
-          return "白绿配色很耐看，晚上去斗南按这个方向挑。";
-        }
-        if (p.indexOf("向日葵") !== -1) {
-          return "收到，挑几支最精神的向日葵。";
-        }
-        if (p.indexOf("玫瑰") !== -1) {
-          return "经典之选，云南的玫瑰花头很饱满。";
-        }
-        if (p.indexOf("郁金香") !== -1 || p.indexOf("洋牡丹") !== -1) {
-          return "很有春天的质感，晚上去花市留意新鲜刚上的。";
-        }
-        if (p.indexOf("绣球") !== -1) {
-          return "很柔和的色系，收到后记得多给它加水。";
-        }
-        return "记下了，今晚按「" + p + "」这个方向去挑。";
+      } else {
+        badge.textContent = '生辰花签';
+        toText.textContent = 'TO · 朋友';
+        stage.style.display = 'none';
       }
+    }
 
-      function getCustomRatingFeedback(text) {
-        var t = (text || "").trim();
-        if (!t) return "写完后点下方完成录入，会同步记录到后台。";
-        if (/帅|牛|厉害|好看|高级|用心|棒|强|赞|喜欢|不错|666|绝/.test(t)) {
-          return "收到，这段夸奖已存档。";
-        }
-        if (/丑|差|烂|拉|一般|凑合|不行|简陋|土/.test(t)) {
-          return "收到，已记入古的第一个产品改进清单。";
-        }
-        return "已记录，点下方完成录入即可。";
+    /**
+     * =========================================================================
+     * 3. 轻量 Web Audio 彩蛋轻音乐合成器（无需外部音频文件，微信内秒响）
+     * =========================================================================
+     */
+    let audioCtx = null;
+    let musicTimer = null;
+    const MELODY_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 1046.50];
+
+    function playSingleTone(freq, duration = 0.32) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function startMusic() {
+      if (state.isPlayingMusic) return;
+      state.isPlayingMusic = true;
+      updateMusicUI();
+      let idx = 0;
+      playSingleTone(MELODY_NOTES[idx++ % MELODY_NOTES.length]);
+      musicTimer = setInterval(() => {
+        if (!state.isPlayingMusic) return;
+        playSingleTone(MELODY_NOTES[idx++ % MELODY_NOTES.length]);
+      }, 420);
+    }
+
+    function stopMusic() {
+      state.isPlayingMusic = false;
+      if (musicTimer) clearInterval(musicTimer);
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (state.isPlayingMusic) stopMusic();
+      else startMusic();
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById('musicToggleBtn');
+      const label = document.getElementById('musicBtnLabel');
+      if (state.isPlayingMusic) {
+        btn.classList.add('playing');
+        label.textContent = '彩蛋旋律 · 播放中';
+      } else {
+        btn.classList.remove('playing');
+        label.textContent = '彩蛋旋律 · 已静音';
       }
+    }
 
-      function getRatingDisplaySummary() {
-        var opt = LINK_RATING_OPTIONS.filter(function (o) { return o.code === state.linkRating; })[0];
-        if (!opt) return "";
-        if (opt.code === "D") {
-          return "D · 自己答：" + (state.friendNote.trim() || "（未填写）");
-        }
-        var extra = state.friendNote.trim();
-        return opt.code + " · " + opt.label + (extra ? "（补充：" + extra + "）" : "");
+    function triggerDachshundPlay() {
+      const svg = document.querySelector('#bdayCustomSvgWrap .dachshund-svg');
+      if (svg) {
+        svg.classList.remove('wagging');
+        void svg.offsetWidth;
+        svg.classList.add('wagging');
       }
+      startMusic();
+    }
 
-      // =========================================================
-      // 1. 手机端 100% 有声的八音盒 WAV 合成器 + HTML5 Audio 解锁
-      // =========================================================
-      var bgmAudioEl = document.getElementById("eggBgmAudio");
-      var musicBoxWavUrl = null;
-      var silentWavUrl = null;
-      var audioUnlocked = false;
-      var audioCtx = null;
-      var pluckUrls = [];
-
-      function buildWavBlobUrl(sampleRate, totalSamples, renderSampleFn) {
-        var dataBytes = totalSamples * 2;
-        var buffer = new ArrayBuffer(44 + dataBytes);
-        var view = new DataView(buffer);
-
-        function writeStr(offset, str) {
-          for (var i = 0; i < str.length; i++) {
-            view.setUint8(offset + i, str.charCodeAt(i));
-          }
-        }
-
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + dataBytes, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, dataBytes, true);
-
-        var offset = 44;
-        for (var i = 0; i < totalSamples; i++) {
-          var s = renderSampleFn(i, i / sampleRate);
-          if (s > 1) s = 1;
-          if (s < -1) s = -1;
-          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-          offset += 2;
-        }
-
-        var blob = new Blob([buffer], { type: "audio/wav" });
-        return URL.createObjectURL(blob);
-      }
-
-      function initAudioAssets() {
-        if (!silentWavUrl) {
-          silentWavUrl = buildWavBlobUrl(8000, 400, function () { return 0; });
-        }
-        if (!musicBoxWavUrl) {
-          var sr = 22050;
-          var stepDur = 0.48;
-          var notes = [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 440.00, 392.00];
-          var basses = [130.81, 130.81, 164.81, 164.81, 146.83, 146.83, 174.61, 196.00];
-          var totalSec = stepDur * notes.length;
-          var totalSamples = Math.floor(sr * totalSec);
-
-          musicBoxWavUrl = buildWavBlobUrl(sr, totalSamples, function (idx, t) {
-            var stepIdx = Math.min(notes.length - 1, Math.floor(t / stepDur));
-            var localT = t - stepIdx * stepDur;
-            var freq = notes[stepIdx];
-            var bass = basses[stepIdx];
-
-            var env = Math.min(1, localT / 0.014) * Math.exp(-localT * 4.2);
-            var bassEnv = Math.min(1, localT / 0.02) * Math.exp(-localT * 2.6);
-
-            var bell = Math.sin(2 * Math.PI * freq * localT) * 0.34
-                     + Math.sin(2 * Math.PI * (freq * 2) * localT) * 0.10 * Math.exp(-localT * 7.5);
-            var warmPad = Math.sin(2 * Math.PI * bass * localT) * 0.14;
-
-            return bell * env + warmPad * bassEnv;
-          });
-        }
-        if (pluckUrls.length === 0) {
-          var scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
-          var srP = 22050;
-          var durP = 0.45;
-          var sampP = Math.floor(srP * durP);
-          pluckUrls = scale.map(function (f) {
-            return buildWavBlobUrl(srP, sampP, function (idx, t) {
-              var env = Math.min(1, t / 0.01) * Math.exp(-t * 6.5);
-              return (Math.sin(2 * Math.PI * f * t) * 0.42 + Math.sin(2 * Math.PI * f * 2 * t) * 0.14) * env;
-            });
-          });
-        }
-      }
-
-      function unlockMobileAudio() {
-        initAudioAssets();
-        try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) {
-            if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state === "suspended") {
-              audioCtx.resume().catch(function () {});
-            }
-          }
-        } catch (_) {}
-
-        if (audioUnlocked || !bgmAudioEl) return;
-        try {
-          bgmAudioEl.src = silentWavUrl;
-          bgmAudioEl.muted = true;
-          var p = bgmAudioEl.play();
-          if (p && typeof p.then === "function") {
-            p.then(function () {
-              bgmAudioEl.pause();
-              bgmAudioEl.currentTime = 0;
-              bgmAudioEl.muted = false;
-              bgmAudioEl.src = musicBoxWavUrl;
-              audioUnlocked = true;
-            }).catch(function () {
-              bgmAudioEl.muted = false;
-            });
-          }
-        } catch (_) {}
-      }
-
-      ["touchstart", "pointerdown", "click"].forEach(function (evtName) {
-        document.addEventListener(evtName, unlockMobileAudio, { passive: true });
+    /**
+     * =========================================================================
+     * 4. 页面切换、智能地址识别与表单验证
+     * =========================================================================
+     */
+    function goStep(stepNum) {
+      state.currentStep = stepNum;
+      document.querySelectorAll('.step-view').forEach((el, i) => {
+        el.classList.toggle('active', i === stepNum);
       });
 
-      function startMelody() {
-        initAudioAssets();
-        if (!bgmAudioEl) return;
-        try {
-          if (bgmAudioEl.src !== musicBoxWavUrl) {
-            bgmAudioEl.src = musicBoxWavUrl;
-          }
-          bgmAudioEl.muted = false;
-          bgmAudioEl.volume = 0.9;
-          var playPromise = bgmAudioEl.play();
-          if (playPromise && typeof playPromise.then === "function") {
-            playPromise.then(function () {
-              audioUnlocked = true;
-              state.isPlaying = true;
-              syncSoundUI();
-            }).catch(function () {
-              state.isPlaying = false;
-              syncSoundUI();
-            });
-          } else {
-            state.isPlaying = true;
-            syncSoundUI();
-          }
-        } catch (_) {
-          state.isPlaying = false;
-          syncSoundUI();
+      const progressWrap = document.getElementById('progressWrap');
+      const musicBtn = document.getElementById('musicToggleBtn');
+
+      if (stepNum === 0) {
+        progressWrap.style.display = 'none';
+        musicBtn.style.display = 'none';
+      } else {
+        progressWrap.style.display = 'block';
+        musicBtn.style.display = 'inline-flex';
+        document.getElementById('progressStepText').textContent = `0${stepNum} / 05`;
+        for (let i = 1; i <= 5; i++) {
+          document.getElementById(`seg${i}`).classList.toggle('active', i <= stepNum);
         }
       }
 
-      function stopMelody() {
-        state.isPlaying = false;
-        if (bgmAudioEl) {
-          try { bgmAudioEl.pause(); } catch (_) {}
-        }
-        syncSoundUI();
+      if (stepNum === 1 && BIRTHDAY_EASTER_EGGS[state.birthday]) {
+        triggerDachshundPlay();
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      function toggleMelody() {
-        if (state.isPlaying) stopMelody();
-        else startMelody();
+    function selectOption(el, stateKey) {
+      el.parentElement.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      state[stateKey] = el.getAttribute('data-val');
+    }
+
+    function toggleSmartPaste() {
+      document.getElementById('smartPasteDrawer').classList.toggle('open');
+    }
+
+    function parseSmartAddress() {
+      const raw = document.getElementById('rawAddressInput').value.trim();
+      if (!raw) {
+        showToast('先粘贴一段收件信息哦');
+        return;
       }
-
-      function pluckDachshundNote() {
-        initAudioAssets();
-        var url = pluckUrls[state.pluckTick % pluckUrls.length];
-        state.pluckTick += 1;
-        try {
-          var notePlayer = new Audio(url);
-          notePlayer.volume = 0.95;
-          notePlayer.play().catch(function () {});
-        } catch (_) {}
+      const phoneMatch = raw.match(/1[3-9]\d{9}/);
+      let phone = '';
+      let rest = raw;
+      if (phoneMatch) {
+        phone = phoneMatch[0];
+        rest = rest.replace(phone, ' ');
       }
+      rest = rest.replace(/(收件人|收货人|联系人|电话|手机|地址|所在地区|详细地址)[:：]/g, ' ');
+      const parts = rest.split(/[
+,，;；	]+/).map(s => s.trim()).filter(Boolean);
 
-      function syncSoundUI() {
-        var isEgg = state.mode === "form" && getFullBirthday() === EGG_DATE;
-        var chip = document.getElementById("topMusicChip");
-        var chipLabel = document.getElementById("topMusicLabel");
-        var stageMusicBtn = document.getElementById("stageMusicBtn");
-        var stageMusicText = document.getElementById("stageMusicText");
-        var beatDots = document.getElementById("beatDots");
-
-        if (chip) {
-          chip.classList.toggle("show", isEgg);
-          chip.classList.toggle("playing", state.isPlaying);
-        }
-        if (chipLabel) {
-          chipLabel.textContent = state.isPlaying ? "彩蛋旋律 · 播放中" : "点此播放彩蛋旋律 ♪";
-        }
-        if (stageMusicBtn) {
-          var iconSpan = stageMusicBtn.querySelector(".stage-music-icon");
-          if (iconSpan) iconSpan.textContent = state.isPlaying ? "❚❚" : "▶";
-        }
-        if (stageMusicText) {
-          stageMusicText.innerHTML = state.isPlaying
-            ? "内置轻音乐 ·<br/>03.28 · 播放中"
-            : "内置轻音乐 ·<br/>03.28 · 点此播放";
-        }
-        if (beatDots) {
-          beatDots.classList.toggle("active", state.isPlaying);
-        }
-      }
-
-      function handleBirthdayChanged() {
-        var maxD = getDaysInMonth(state.bYear, state.bMonth);
-        if (state.bDay && parseInt(state.bDay, 10) > maxD) {
-          state.bDay = maxD < 10 ? "0" + maxD : "" + maxD;
-        }
-        saveDraft();
-        var fullDate = getFullBirthday();
-        if (fullDate === EGG_DATE) {
-          state.playRippleOnce = true;
-          render();
-          state.playRippleOnce = false;
-          var cardEl = document.getElementById("mainCard");
-          if (cardEl) {
-            cardEl.classList.remove("pulse-hit");
-            void cardEl.offsetWidth;
-            cardEl.classList.add("pulse-hit");
-          }
-          startMelody();
+      let name = '';
+      let address = '';
+      if (parts.length >= 2) {
+        parts.sort((a, b) => a.length - b.length);
+        name = parts[0];
+        address = parts.slice(1).join(' ');
+      } else if (parts.length === 1) {
+        const tokens = parts[0].split(/\s+/);
+        if (tokens.length >= 2 && tokens[0].length <= 6) {
+          name = tokens[0];
+          address = tokens.slice(1).join(' ');
         } else {
-          if (state.isPlaying) stopMelody();
-          render();
+          address = parts[0];
         }
       }
 
-      // =========================================================
-      // 2. 跨设备云端同步引擎（JSONBin v3 读-合并-写，防多人覆盖）
-      // =========================================================
-      function getSubmissions() {
+      if (name) document.getElementById('receiverName').value = name;
+      if (phone) document.getElementById('receiverPhone').value = phone;
+      if (address) document.getElementById('receiverAddress').value = address;
+
+      document.getElementById('smartPasteDrawer').classList.remove('open');
+      showToast('已自动识别并填入');
+    }
+
+    function validateAndNextFromAddress() {
+      const name = document.getElementById('receiverName').value.trim();
+      const phone = document.getElementById('receiverPhone').value.trim();
+      const address = document.getElementById('receiverAddress').value.trim();
+
+      if (!name) return showToast('还没填收件人哦');
+      if (!/^1[3-9]\d{9}$/.test(phone)) return showToast('请填写正确的 11 位手机号');
+      if (address.length < 5) return showToast('收花地址再写详细一点吧');
+
+      goStep(4);
+    }
+
+    /**
+     * =========================================================================
+     * 5. 提交数据（生成专属编号 + 同步 Supabase / 本地存储）与第 5 页反转卡片渲染
+     * =========================================================================
+     */
+    function generateOrderCode(birthday, phone) {
+      const egg = BIRTHDAY_EASTER_EGGS[birthday];
+      if (egg && egg.codeHint) return egg.codeHint;
+      const tail = phone ? phone.slice(-4) : String(Math.floor(1000 + Math.random() * 9000));
+      return `GU-${tail}`;
+    }
+
+    async function submitSurvey() {
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '严肃录入中...';
+
+      const name = document.getElementById('receiverName').value.trim();
+      const phone = document.getElementById('receiverPhone').value.trim();
+      const address = document.getElementById('receiverAddress').value.trim();
+      const flowerNote = document.getElementById('flowerNote').value.trim();
+      const userMessage = document.getElementById('userMessage').value.trim();
+      const orderCode = generateOrderCode(state.birthday, phone);
+      state.lastOrderCode = orderCode;
+
+      const record = {
+        order_code: orderCode,
+        birthday: state.birthday,
+        flower_style: state.flowerStyle,
+        flower_note: flowerNote,
+        name: name,
+        phone: phone,
+        address: address,
+        rate_choice: state.rateChoice,
+        message: userMessage,
+        tracking_no: '',
+        express_company: '',
+        created_at: new Date().toISOString()
+      };
+
+      // 1. 始终写入本地备份，保证当前手机 100% 可查
+      const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+      const existIdx = localList.findIndex(item => item.phone === phone);
+      if (existIdx >= 0) localList[existIdx] = { ...localList[existIdx], ...record };
+      else localList.unshift(record);
+      localStorage.setItem('gu_flower_orders', JSON.stringify(localList));
+
+      // 2. 若已配置 Supabase，同步写入云端
+      const cfg = getActiveCloudConfig();
+      if (cfg.url && cfg.key) {
         try {
-          var raw = localStorage.getItem(SUBMISSIONS_KEY);
-          var arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
-        } catch (_) {
-          return [];
+          await fetch(`${cfg.url}/rest/v1/${cfg.table}`, {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': `Bearer ${cfg.key}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(record)
+          });
+        } catch (err) {
+          console.warn('Supabase sync warning:', err);
         }
       }
 
-      function saveSubmissions(list) {
+      renderStep5Card(name, orderCode);
+      btn.disabled = false;
+      btn.textContent = '提交信息';
+      goStep(5);
+    }
+
+    function renderStep5Card(name, orderCode) {
+      const card = document.getElementById('flipEggCard');
+      card.classList.remove('is-flipped'); // 每次进入第 5 页默认先展示正面
+
+      const egg = BIRTHDAY_EASTER_EGGS[state.birthday];
+      const monthNum = parseInt(state.birthday.split('-')[1], 10);
+      const flower = MONTH_FLOWERS[monthNum] || MONTH_FLOWERS[1];
+
+      const tagFront = document.getElementById('eggTagFront');
+      const tagBack = document.getElementById('eggTagBack');
+      const frontSlot = document.getElementById('flipFrontSvgSlot');
+      const frontHint = document.getElementById('flipFrontHint');
+      const backMsg = document.getElementById('eggBackMessage');
+
+      if (egg) {
+        tagFront.textContent = egg.toTag;
+        tagBack.textContent = egg.toTag;
+        frontSlot.innerHTML = egg.frontSvg;
+        frontHint.textContent = egg.flipFrontHint;
+        backMsg.textContent = egg.backMessage;
+        backMsg.classList.toggle('long-text', !!egg.isLongMessage);
+      } else {
+        const displayTo = `TO · ${name || '朋友'}`;
+        tagFront.textContent = displayTo;
+        tagBack.textContent = displayTo;
+        frontSlot.innerHTML = DACHSHUND_SVG;
+        frontHint.textContent = '点击卡片翻开 · 查看你的生辰花签 ↻';
+        backMsg.textContent = `${flower.title}：${flower.desc}`;
+        backMsg.classList.add('long-text');
+      }
+
+      document.getElementById('finalOrderCodeChip').textContent = `编号 ${orderCode}`;
+    }
+
+    function toggleEggFlip() {
+      const card = document.getElementById('flipEggCard');
+      card.classList.toggle('is-flipped');
+    }
+
+    function copyOrderCode() {
+      if (!state.lastOrderCode) return;
+      copyText(state.lastOrderCode, `已复制专属编号：${state.lastOrderCode}`);
+    }
+
+    function resetAndRestart() {
+      document.getElementById('receiverName').value = '';
+      document.getElementById('receiverPhone').value = '';
+      document.getElementById('receiverAddress').value = '';
+      document.getElementById('flowerNote').value = '';
+      document.getElementById('userMessage').value = '';
+      goStep(0);
+    }
+
+    /**
+     * =========================================================================
+     * 6. 首页快递单号自查（支持手机号或专属编号）
+     * =========================================================================
+     */
+    function openTrackModal() {
+      document.getElementById('trackModalMask').classList.add('open');
+      document.getElementById('trackResultBox').style.display = 'none';
+      setTimeout(() => document.getElementById('trackInput').focus(), 100);
+    }
+
+    function closeTrackModal() {
+      document.getElementById('trackModalMask').classList.remove('open');
+    }
+
+    function maskPhone(phone) {
+      if (!phone || phone.length < 7) return phone || '';
+      return phone.replace(/(\d{3})\d{4}(\d+)/, '$1****$2');
+    }
+
+    async function handleTrackSearch() {
+      const raw = document.getElementById('trackInput').value.trim();
+      const box = document.getElementById('trackResultBox');
+      const btn = document.getElementById('trackSearchBtn');
+
+      if (!raw) {
+        box.style.display = 'block';
+        box.innerHTML = '请输入填地址时的手机号，或你的专属编号。';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '查询中';
+
+      let found = null;
+      const upper = raw.toUpperCase();
+      const cfg = getActiveCloudConfig();
+
+      // 1. 优先从 Supabase 云端查询最新物流单号
+      if (cfg.url && cfg.key) {
         try {
-          localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
-        } catch (_) {}
-      }
-
-      function getCloudConfig() {
-        var binId = EMBEDDED_CLOUD_BIN_ID.trim();
-        var apiKey = EMBEDDED_CLOUD_API_KEY.trim();
-        try {
-          var raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (raw) {
-            var localCfg = JSON.parse(raw);
-            if (localCfg && localCfg.binId) binId = localCfg.binId.trim();
-            if (localCfg && localCfg.apiKey) apiKey = localCfg.apiKey.trim();
-          }
-        } catch (_) {}
-        return {
-          binId: binId,
-          apiKey: apiKey,
-          isEmbedded: Boolean(EMBEDDED_CLOUD_BIN_ID.trim() && EMBEDDED_CLOUD_API_KEY.trim())
-        };
-      }
-
-      function saveCloudConfig(cfg) {
-        try {
-          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
-        } catch (_) {}
-      }
-
-      function formatNow() {
-        var d = new Date();
-        var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-        return (d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-      }
-
-      function mergeRecordArrays(localArr, remoteArr) {
-        var map = {};
-        (remoteArr || []).forEach(function (item) {
-          if (item && item.id) map[item.id] = item;
-        });
-        (localArr || []).forEach(function (item) {
-          if (item && item.id) {
-            var existing = map[item.id];
-            if (!existing || (item.updatedAtTs || item.createdAtTs || 0) >= (existing.updatedAtTs || existing.createdAtTs || 0)) {
-              map[item.id] = item;
+          const queryFilter = encodeURIComponent(`(phone.eq.${raw},order_code.ilike.${upper})`);
+          const res = await fetch(`${cfg.url}/rest/v1/${cfg.table}?or=${queryFilter}&order=created_at.desc&limit=1`, {
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': `Bearer ${cfg.key}`
             }
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (rows && rows.length > 0) found = rows[0];
           }
-        });
-        var merged = Object.keys(map).map(function (k) { return map[k]; });
-        merged.sort(function (a, b) { return (b.createdAtTs || 0) - (a.createdAtTs || 0); });
-        return merged;
-      }
-
-      function pushRecordsSafeToCloud(overrideList, onDone) {
-        var cfg = getCloudConfig();
-        if (!cfg.binId || !cfg.apiKey) {
-          state.cloudSyncState = "unconfigured";
-          if (onDone) onDone(false);
-          return;
+        } catch (e) {
+          console.warn('Cloud query error:', e);
         }
-        state.cloudSyncState = "syncing";
-        updateCloudIndicatorUI();
-
-        var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId);
-        fetch(url + "/latest", {
-          headers: { "X-Master-Key": cfg.apiKey }
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("fetch_failed");
-            return r.json();
-          })
-          .then(function (data) {
-            var remote = data && data.record && Array.isArray(data.record.records) ? data.record.records : [];
-            var finalRecords = overrideList || mergeRecordArrays(getSubmissions(), remote);
-            saveSubmissions(finalRecords);
-            return fetch(url, {
-              method: "PUT",
-              headers: {
-                "Content-Type": "application/json",
-                "X-Master-Key": cfg.apiKey
-              },
-              body: JSON.stringify({ records: finalRecords })
-            });
-          })
-          .then(function (putRes) {
-            if (!putRes.ok) throw new Error("put_failed");
-            state.cloudSyncState = "ok";
-            updateCloudIndicatorUI();
-            if (onDone) onDone(true);
-          })
-          .catch(function () {
-            state.cloudSyncState = "error";
-            updateCloudIndicatorUI();
-            if (onDone) onDone(false);
-          });
       }
 
-      function pullFromCloud(onDone) {
-        var cfg = getCloudConfig();
-        if (!cfg.binId || !cfg.apiKey) {
-          state.cloudSyncState = "unconfigured";
-          if (onDone) onDone(false);
-          return;
-        }
-        state.cloudSyncState = "syncing";
-        fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(cfg.binId) + "/latest", {
-          headers: { "X-Master-Key": cfg.apiKey }
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("pull_failed");
-            return r.json();
-          })
-          .then(function (data) {
-            var remote = data && data.record && Array.isArray(data.record.records) ? data.record.records : [];
-            var merged = mergeRecordArrays(getSubmissions(), remote);
-            saveSubmissions(merged);
-            state.cloudSyncState = "ok";
-            if (onDone) onDone(true);
-          })
-          .catch(function () {
-            state.cloudSyncState = "error";
-            if (onDone) onDone(false);
-          });
+      // 2. 兜底从本地记录查询
+      if (!found) {
+        const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+        found = localList.find(item =>
+          (item.phone && item.phone.trim() === raw) ||
+          (item.order_code && item.order_code.toUpperCase() === upper)
+        ) || null;
       }
 
-      function autoCreateJsonBin(masterKey, onDone) {
-        fetch("https://api.jsonbin.io/v3/b", {
-          method: "POST",
+      btn.disabled = false;
+      btn.textContent = '查询';
+      box.style.display = 'block';
+
+      if (!found) {
+        box.innerHTML = '暂未查到对应记录，请核对手机号或专属编号是否输入正确。';
+        return;
+      }
+
+      const trackingNo = (found.tracking_no || '').trim();
+      const company = (found.express_company || '云南鲜花快递').trim();
+
+      if (trackingNo) {
+        box.innerHTML = `
+          <div>收件人：<b>${found.name || '朋友'}</b>（${maskPhone(found.phone)}）</div>
+          <div>专属编号：<b>${found.order_code || '-'}</b></div>
+          <div>当前状态：<span style="color:#15803D;font-weight:600;">已从云南寄出</span></div>
+          <div>快递单号：<b>${company} · ${trackingNo}</b></div>
+          <button class="copy-full-btn" onclick="copyText('${trackingNo}', '快递单号已复制：${trackingNo}')">一键复制快递单号</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div>收件人：<b>${found.name || '朋友'}</b>（${maskPhone(found.phone)}）</div>
+          <div>专属编号：<b>${found.order_code || '-'}</b></div>
+          <div>当前状态：<span style="color:#B45309;font-weight:600;">已严肃录入 · 待斗南花市挑花寄出</span></div>
+          <div style="font-size:12px;color:#6E6E73;margin-top:4px;">挑好花寄出后单号会直接同步在这里，过阵子再来查就行。</div>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. 内置手机端后台管理（方便你随时填快递单号）
+     * =========================================================================
+     */
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function handleBrandTap() {
+      brandTapCount++;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        openAdminModal();
+      }
+    }
+
+    function saveCloudConfig() {
+      const url = document.getElementById('cfgSupabaseUrl').value.trim();
+      const key = document.getElementById('cfgSupabaseKey').value.trim();
+      const table = document.getElementById('cfgSupabaseTable').value.trim() || 'flower_orders';
+      localStorage.setItem('gu_cloud_cfg', JSON.stringify({ url, key, table }));
+      showToast('云端配置已保存');
+      loadAdminOrders();
+    }
+
+    async function openAdminModal() {
+      const cfg = getActiveCloudConfig();
+      document.getElementById('cfgSupabaseUrl').value = cfg.url;
+      document.getElementById('cfgSupabaseKey').value = cfg.key;
+      document.getElementById('cfgSupabaseTable').value = cfg.table;
+      document.getElementById('adminModalMask').classList.add('open');
+      await loadAdminOrders();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModalMask').classList.remove('open');
+    }
+
+    async function loadAdminOrders() {
+      const container = document.getElementById('adminOrderList');
+      container.innerHTML = '正在读取名单...';
+      const cfg = getActiveCloudConfig();
+      let orders = [];
+
+      if (cfg.url && cfg.key) {
+        try {
+          const res = await fetch(`${cfg.url}/rest/v1/${cfg.table}?select=*&order=created_at.desc`, {
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': `Bearer ${cfg.key}`
+            }
+          });
+          if (res.ok) orders = await res.json();
+        } catch (e) {}
+      }
+
+      if (!orders.length) {
+        orders = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+      }
+
+      if (!orders.length) {
+        container.innerHTML = '<div style="color:#6E6E73;font-size:13px;">暂时还没有收到填写记录。</div>';
+        return;
+      }
+
+      container.innerHTML = orders.map((o, idx) => `
+        <div class="admin-order-item">
+          <div style="display:flex;justify-content:space-between;">
+            <b>${o.name || '未填'} · ${o.phone || ''}</b>
+            <span style="font-family:var(--mono);">${o.order_code || ''}</span>
+          </div>
+          <div>生日：${o.birthday || '-'} ｜ 偏好：${o.flower_style || '-'} ${o.flower_note ? '(' + o.flower_note + ')' : ''}</div>
+          <div>地址：${o.address || '-'}</div>
+          ${o.message ? `<div>留言：${o.message}</div>` : ''}
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_comp_${idx}" value="${o.express_company || '顺丰鲜花'}" placeholder="快递公司" />
+            <input type="text" class="input-box" style="padding:7px 9px;font-size:12px;" id="adm_no_${idx}" value="${o.tracking_no || ''}" placeholder="输入快递单号" />
+            <button class="btn-mini dark" style="white-space:nowrap;" onclick="updateOrderTracking('${o.phone}', '${o.id || ''}', ${idx})">保存</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateOrderTracking(phone, rowId, idx) {
+      const comp = document.getElementById(`adm_comp_${idx}`).value.trim();
+      const no = document.getElementById(`adm_no_${idx}`).value.trim();
+
+      // 更新本地
+      const localList = JSON.parse(localStorage.getItem('gu_flower_orders') || '[]');
+      const target = localList.find(item => item.phone === phone);
+      if (target) {
+        target.express_company = comp;
+        target.tracking_no = no;
+        localStorage.setItem('gu_flower_orders', JSON.stringify(localList));
+      }
+
+      // 更新 Supabase
+      const cfg = getActiveCloudConfig();
+      if (cfg.url && cfg.key) {
+        const filter = rowId ? `id=eq.${rowId}` : `phone=eq.${phone}`;
+        await fetch(`${cfg.url}/rest/v1/${cfg.table}?${filter}`, {
+          method: 'PATCH',
           headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": masterKey.trim(),
-            "X-Bin-Name": "GU15_Flowers_" + new Date().toISOString().slice(0, 10)
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${cfg.key}`,
+            'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ records: getSubmissions() })
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("create_failed");
-            return r.json();
-          })
-          .then(function (data) {
-            var newBinId = data && data.metadata && data.metadata.id ? data.metadata.id : "";
-            if (!newBinId) throw new Error("no_bin_id");
-            saveCloudConfig({ binId: newBinId, apiKey: masterKey.trim() });
-            state.cloudSyncState = "ok";
-            if (onDone) onDone(true, newBinId);
-          })
-          .catch(function () {
-            if (onDone) onDone(false, "");
-          });
-      }
-
-      function downloadBoundHtmlFile() {
-        var cfg = getCloudConfig();
-        if (!cfg.binId || !cfg.apiKey) {
-          showToast("请先填好 Bin ID 和 Master Key");
-          return;
-        }
-        var docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        docHtml = docHtml
-          .replace(/var EMBEDDED_CLOUD_BIN_ID = "[^"]*";/, 'var EMBEDDED_CLOUD_BIN_ID = ' + JSON.stringify(cfg.binId) + ';')
-          .replace(/var EMBEDDED_CLOUD_API_KEY = "[^"]*";/, 'var EMBEDDED_CLOUD_API_KEY = ' + JSON.stringify(cfg.apiKey) + ';');
-
-        var blob = new Blob([docHtml], { type: "text/html;charset=utf-8;" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("已导出成品 index.html，去 GitHub 覆盖即可");
-      }
-
-      function updateCloudIndicatorUI() {
-        var el = document.getElementById("step5CloudStatus");
-        if (!el) return;
-        if (state.cloudSyncState === "syncing") {
-          el.textContent = "⏳ 正在同步给古…";
-        } else if (state.cloudSyncState === "ok") {
-          el.textContent = "✅ 已同步到古的收花清单";
-        } else if (state.cloudSyncState === "error") {
-          el.textContent = "⚠️ 本地已保存（云端网络波动）";
-        } else {
-          el.textContent = "✅ 信息已严肃录入";
-        }
-      }
-
-      function persistCurrentSubmission(onSyncDone) {
-        var list = getSubmissions();
-        if (!state.currentOrderId) {
-          var randTag = Math.floor(1000 + Math.random() * 9000);
-          state.currentOrderId = "GU-" + randTag;
-        }
-        var existingIdx = -1;
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].id === state.currentOrderId) {
-            existingIdx = i;
-            break;
-          }
-        }
-        var nowTs = Date.now();
-        var fullBday = getFullBirthday();
-        var record = {
-          id: state.currentOrderId,
-          nickname: state.nickname.trim(),
-          birthday: fullBday,
-          isEgg: Boolean(BIRTHDAY_EGG_BLESSINGS[fullBday]),
-          flowerPref: state.flowerPref.trim(),
-          recipientName: state.recipientName.trim(),
-          phone: state.phone.trim(),
-          address: state.address.trim(),
-          linkRating: getRatingDisplaySummary(),
-          friendNote: state.friendNote.trim(),
-          status: existingIdx >= 0 ? list[existingIdx].status : "pending",
-          trackingNo: existingIdx >= 0 ? (list[existingIdx].trackingNo || "") : "",
-          createdAt: existingIdx >= 0 ? list[existingIdx].createdAt : formatNow(),
-          createdAtTs: existingIdx >= 0 ? list[existingIdx].createdAtTs : nowTs,
-          updatedAtTs: nowTs
-        };
-
-        if (existingIdx >= 0) {
-          list[existingIdx] = record;
-        } else {
-          list.unshift(record);
-        }
-        saveSubmissions(list);
-        saveDraft();
-        pushRecordsSafeToCloud(null, onSyncDone);
-      }
-
-      // =========================================================
-      // 3. 表单草稿保存
-      // =========================================================
-      function loadDraft() {
-        try {
-          var raw = sessionStorage.getItem(DRAFT_KEY);
-          if (!raw) return;
-          var saved = JSON.parse(raw);
-          if (saved && typeof saved === "object") {
-            state.currentOrderId = saved.currentOrderId || "";
-            state.nickname = saved.nickname || "";
-            state.bYear = saved.bYear || "";
-            state.bMonth = saved.bMonth || "";
-            state.bDay = saved.bDay || "";
-            state.flowerPref = saved.flowerPref || "";
-            state.recipientName = saved.recipientName || "";
-            state.phone = saved.phone || "";
-            state.address = saved.address || "";
-            state.linkRating = saved.linkRating || "";
-            state.friendNote = saved.friendNote || "";
-            if (typeof saved.step === "number" && saved.step >= 0 && saved.step <= 5) {
-              state.step = saved.step;
-            }
-          }
-        } catch (_) {}
-      }
-
-      function saveDraft() {
-        try {
-          sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
-            step: state.step,
-            currentOrderId: state.currentOrderId,
-            nickname: state.nickname,
-            bYear: state.bYear,
-            bMonth: state.bMonth,
-            bDay: state.bDay,
-            flowerPref: state.flowerPref,
-            recipientName: state.recipientName,
-            phone: state.phone,
-            address: state.address,
-            linkRating: state.linkRating,
-            friendNote: state.friendNote
-          }));
-        } catch (_) {}
-      }
-
-      function clearDraft() {
-        try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
-      }
-
-      loadDraft();
-
-      // =========================================================
-      // 4. 左上角 GU · 15 连点 5 下进入后台管理系统
-      // =========================================================
-      var brandTapCount = 0;
-      var brandTapTimer = null;
-      var brandTagEl = document.getElementById("brandTag");
-      if (brandTagEl) {
-        brandTagEl.addEventListener("click", function () {
-          brandTapCount += 1;
-          clearTimeout(brandTapTimer);
-          brandTapTimer = setTimeout(function () {
-            brandTapCount = 0;
-          }, 2200);
-
-          if (brandTapCount >= 5) {
-            brandTapCount = 0;
-            clearTimeout(brandTapTimer);
-            stopMelody();
-            state.mode = "admin";
-            var cfg = getCloudConfig();
-            state.showCloudPanel = !(cfg.binId && cfg.apiKey);
-            render();
-            showToast("已进入后台管理系统");
-            pullFromCloud(function (ok) {
-              if (state.mode === "admin") {
-                render();
-                if (ok) showToast("已从云端拉取最新收花记录");
-              }
-            });
-          }
+          body: JSON.stringify({ express_company: comp, tracking_no: no })
         });
       }
 
-      // =========================================================
-      // 5. 通用工具函数
-      // =========================================================
-      function showToast(msg) {
-        var el = document.getElementById("toastBanner");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2200);
-      }
+      showToast('单号已更新，朋友现在可以查到了');
+    }
 
-      function hideError(id) {
-        var el = document.getElementById(id);
-        if (el) el.style.display = "none";
-      }
-
-      function escapeHtml(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function escapeAttr(s) {
-        return escapeHtml(s).replace(/'/g, "&#39;");
-      }
-
-      function copyToClipboard(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(successMsg || "已复制到剪贴板");
-          }).catch(function () {
-            fallbackCopy(text, successMsg);
-          });
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
-      function fallbackCopy(text, successMsg) {
-        var ta = document.createElement("textarea");
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg));
+      } else {
+        const ta = document.createElement('textarea');
         ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          showToast(successMsg || "已复制到剪贴板");
-        } catch (_) {
-          showToast("复制失败，请长按手动选择");
-        }
+        document.execCommand('copy');
         document.body.removeChild(ta);
+        showToast(toastMsg);
       }
-
-      function parseSmartAddress(raw) {
-        var text = String(raw || "").replace(/\r?\n/g, " ").trim();
-        if (!text) return null;
-        var phoneMatch = text.match(/1[3-9]\d{9}/);
-        var phone = phoneMatch ? phoneMatch[0] : "";
-        var rest = phone ? text.replace(phone, " ") : text;
-        rest = rest.replace(/(收件人|联系人|手机|电话|地址|所在地区|详细地址)[:：]/g, " ")
-                   .replace(/\s+/g, " ")
-                   .trim();
-        var tokens = rest.split(" ");
-        var name = "";
-        var addr = rest;
-        if (tokens.length >= 2) {
-          if (tokens[0].length <= 5 && !/[省市区县路街号]/.test(tokens[0])) {
-            name = tokens[0];
-            addr = tokens.slice(1).join(" ");
-          } else if (tokens[tokens.length - 1].length <= 5 && !/[省市区县路街号]/.test(tokens[tokens.length - 1])) {
-            name = tokens[tokens.length - 1];
-            addr = tokens.slice(0, -1).join(" ");
-          }
-        }
-        return { name: name, phone: phone, address: addr.trim() };
-      }
-
-      function updateProgress() {
-        var shell = document.getElementById("appShell");
-        if (shell) {
-          shell.classList.toggle("admin-wide", state.mode === "admin");
-        }
-
-        var wrap = document.getElementById("progressWrap");
-        var stepText = document.getElementById("progressStepText");
-        var toText = document.getElementById("progressToText");
-        if (!wrap) return;
-
-        if (state.mode === "form" && state.step >= 1 && state.step <= 5) {
-          wrap.classList.add("show");
-          if (stepText) stepText.textContent = "0" + state.step + " / 05";
-          if (toText) toText.textContent = "TO · " + (state.nickname.trim() || "FRIEND");
-          for (var i = 1; i <= 5; i++) {
-            var seg = document.getElementById("seg-" + i);
-            if (seg) seg.classList.toggle("active", i <= state.step);
-          }
-        } else {
-          wrap.classList.remove("show");
-        }
-      }
-
-      // =========================================================
-      // 6. 视图渲染：填表页 (Step 0 ~ 5) & 后台管理页 (Admin)
-      // =========================================================
-      function renderCover() {
-        return '<div class="cover-wrap">' +
-          '<div class="cover-avatar">' +
-          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M5 12 C5 6.8 9 4 13 4 C17 4 20 6.8 20 12"/>' +
-          '<path d="M5 12 L2 13.5"/>' +
-          '<rect x="6" y="12.5" width="5" height="4" rx="1"/>' +
-          '<rect x="13" y="12.5" width="5" height="4" rx="1"/>' +
-          '<path d="M9.5 18.5 Q13 21.5 16.5 18.5"/>' +
-          '</svg></div>' +
-          '<h1 class="cover-title">从云南寄来的一束花</h1>' +
-          '<div class="cover-story">' +
-          '<p>最近一个人在云南，晚上常逛斗南花市。</p>' +
-          '<p>我想做一些让大家开心的事，这样我也会很开心的。</p>' +
-          '<p class="highlight">这是古的风格，一定要填啊。</p>' +
-          '</div>' +
-          '<div class="cover-sign">—— 古</div>' +
-          '<button type="button" class="btn-dark-full" id="btnStart">开始填写</button>' +
-          '</div>';
-      }
-
-      function renderBirthdayStep() {
-        var fullDate = getFullBirthday();
-        var isEgg = fullDate === EGG_DATE;
-        var eggBlock = "";
-        var flowerBlock = "";
-
-        if (isEgg) {
-          var ringHtml = state.playRippleOnce ? '<span class="ring-wave"></span>' : "";
-          eggBlock = '<div class="easter-stage" id="easterStage">' +
-            ringHtml +
-            '<div class="easter-top">' +
-            '<div class="easter-pill-left">EASTER EGG<br/>· 03.28</div>' +
-            '<button type="button" class="easter-pill-music" id="stageMusicBtn">' +
-            '<span class="stage-music-icon">' + (state.isPlaying ? "❚❚" : "▶") + '</span>' +
-            '<span id="stageMusicText">' + (state.isPlaying ? "内置轻音乐 ·<br/>03.28 · 播放中" : "内置轻音乐 ·<br/>03.28 · 点此播放") + '</span>' +
-            '</button>' +
-            '</div>' +
-            '<div class="art-canvas" id="dachshundCanvas">' +
-            '<svg width="196" height="86" viewBox="0 0 196 86" fill="none">' +
-            '<line x1="36" y1="79" x2="140" y2="79" stroke="#D4D4D8" stroke-width="2.6" stroke-linecap="round"/>' +
-            '<path class="dachshund-tail" d="M42 52 Q27 46 22 31" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<line x1="42" y1="52" x2="122" y2="52" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round"/>' +
-            '<path d="M49 52 L48 74 L55 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M61 52 L60 74 L67 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M111 52 L110 74 L117 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M123 52 L122 74 L129 74" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M122 52 C127 52 130 47 132 41 C135 33 144 31 153 33 C161 35 166 40 165 45 C164 50 156 52 146 52 L137 52" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M140 34 C133 34 130 44 131 55 C132 63 137 66 141 62 C144 58 144 48 142 41" stroke="#1B1B1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<circle cx="148" cy="39" r="2.2" fill="#1B1B1D"/>' +
-            '<circle cx="164.5" cy="41.5" r="2.1" fill="#1B1B1D"/>' +
-            '</svg>' +
-            '<div class="beat-dots ' + (state.isPlaying ? "active" : "") + '" id="beatDots" aria-hidden="true">' +
-            '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>' +
-            '</div>' +
-            '<div class="art-caption">彩蛋已敲响 · 点一下腊肠犬弹奏音符并加速摇尾巴</div>' +
-            '</div>' +
-            '</div>';
-        }
-
-        // 只要选了完整生日（包括 03.28 彩蛋日），都保留展示对应月份的花与花语
-        if (fullDate) {
-          var m = parseInt(state.bMonth, 10);
-          var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
-          flowerBlock = '<div class="info-box">' +
-            '<div class="info-tag">月份花签 · ' + m + '月</div>' +
-            '<div class="info-flower-name">' + escapeHtml(fl.name) + '</div>' +
-            '<div class="info-flower-desc">' + escapeHtml(fl.desc) + '</div>' +
-            '</div>';
-        }
-
-        var quickYears = ["2001", "2002", "2003", "2004", "2005"].map(function (yr) {
-          var activeCls = state.bYear === yr ? " active" : "";
-          return '<button type="button" class="year-pill' + activeCls + '" data-quick-year="' + yr + '">' + yr + '年</button>';
-        }).join("");
-
-        var yearOpts = '<option value="">年份</option>';
-        for (var y = 1990; y <= 2010; y++) {
-          var ys = "" + y;
-          yearOpts += '<option value="' + ys + '"' + (state.bYear === ys ? " selected" : "") + '>' + ys + '年</option>';
-        }
-
-        var monthOpts = '<option value="">月份</option>';
-        for (var mo = 1; mo <= 12; mo++) {
-          var ms = mo < 10 ? "0" + mo : "" + mo;
-          monthOpts += '<option value="' + ms + '"' + (state.bMonth === ms ? " selected" : "") + '>' + mo + '月</option>';
-        }
-
-        var maxDays = getDaysInMonth(state.bYear, state.bMonth);
-        var dayOpts = '<option value="">日期</option>';
-        for (var da = 1; da <= maxDays; da++) {
-          var ds = da < 10 ? "0" + da : "" + da;
-          dayOpts += '<option value="' + ds + '"' + (state.bDay === ds ? " selected" : "") + '>' + da + '日</option>';
-        }
-
-        return '<div>' +
-          '<div class="step-kicker">01 / 05</div>' +
-          '<h2 class="step-title">' + (state.nickname.trim() ? escapeHtml(state.nickname.trim()) + "，生日是哪天？" : "怎么称呼你，生日是哪天？") + '</h2>' +
-          '<p class="step-subtitle">留个称呼，顺便看看你的月份对应哪种花。</p>' +
-          '<div class="field-group"><label class="field-label" for="nickInput"><span>怎么称呼你</span></label>' +
-          '<div class="field-shell"><input type="text" class="input-control" id="nickInput" placeholder="比如：老陈 / 阿泽" value="' + escapeAttr(state.nickname) + '" /></div></div>' +
-          '<div class="field-group">' +
-          '<label class="field-label"><span>选择生日日期</span><span class="field-hint">年 · 月 · 日分开选</span></label>' +
-          '<div class="year-pills">' + quickYears + '</div>' +
-          '<div class="ymd-grid">' +
-          '<div class="select-wrap"><select class="select-control' + (state.bYear ? "" : " is-empty") + '" id="bYearSelect">' + yearOpts + '</select><span class="select-arrow">▾</span></div>' +
-          '<div class="select-wrap"><select class="select-control' + (state.bMonth ? "" : " is-empty") + '" id="bMonthSelect">' + monthOpts + '</select><span class="select-arrow">▾</span></div>' +
-          '<div class="select-wrap"><select class="select-control' + (state.bDay ? "" : " is-empty") + '" id="bDaySelect">' + dayOpts + '</select><span class="select-arrow">▾</span></div>' +
-          '</div></div>' +
-          eggBlock +
-          flowerBlock +
-          '<div class="err-text" id="errStep1">先填个称呼，并把年、月、日选完整</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">返回</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
-          '</div>';
-      }
-
-      function renderFlowerStep() {
-        var chips = FLOWER_STYLES.map(function (st) {
-          var active = state.flowerPref === st ? " active" : "";
-          return '<button type="button" class="tag-chip' + active + '" data-chip="' + escapeAttr(st) + '">' + escapeHtml(st) + '</button>';
-        }).join("");
-
-        var reactionText = getFlowerStyleReaction(state.flowerPref);
-        var reactionBox = reactionText
-          ? '<div class="info-box"><div class="info-tag">古的备忘</div><div class="info-flower-desc" id="flowerReactionText" style="color:var(--ink-body);font-size:13px;">' + escapeHtml(reactionText) + '</div></div>'
-          : "";
-
-        return '<div>' +
-          '<div class="step-kicker">02 / 05</div>' +
-          '<h2 class="step-title">想要什么风格的花？</h2>' +
-          '<p class="step-subtitle">晚上去斗南花市时，我按你的偏好挑。</p>' +
-          '<div class="chips-wrap">' + chips + '</div>' +
-          '<div class="field-shell"><input type="text" class="input-control" id="flowerInput" placeholder="或者自己写喜欢的花名 / 色系" value="' + escapeAttr(state.flowerPref) + '" /></div>' +
-          reactionBox +
-          '<div class="err-text" id="errStep2">选一个风格或者自己填个花名再走呀</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
-          '</div>';
-      }
-
-      function renderAddressStep() {
-        var smartPanel = state.showSmartPaste
-          ? '<div class="smart-paste-panel">' +
-            '<textarea class="textarea-control" id="smartPasteBox" placeholder="把整段收件信息粘贴进来，例如：林同学 13800138000 广东省深圳市南山区……">' + escapeHtml(state.smartPasteRaw) + '</textarea>' +
-            '<div class="smart-paste-actions"><button type="button" class="btn-mini-pill" id="btnRunSmartParse">自动拆分填入</button></div>' +
-            '</div>'
-          : "";
-
-        return '<div>' +
-          '<div class="step-kicker">03 / 05</div>' +
-          '<h2 class="step-title">花寄到哪里？</h2>' +
-          '<p class="step-subtitle">留个收件信息，花挑好寄出后我把单号发你。</p>' +
-          '<div class="smart-paste-bar">' +
-          '<button type="button" class="mini-link-btn" id="btnToggleSmartPaste">' + (state.showSmartPaste ? "收起智能识别" : "粘贴整段地址自动识别") + '</button>' +
-          '</div>' +
-          smartPanel +
-          '<div class="two-cols">' +
-          '<div><label class="field-label" for="recipNameInput"><span>收件人</span></label>' +
-          '<div class="field-shell"><input type="text" class="input-control" id="recipNameInput" placeholder="收件人姓名" value="' + escapeAttr(state.recipientName) + '" /></div></div>' +
-          '<div><label class="field-label" for="phoneInput"><span>手机号</span></label>' +
-          '<div class="field-shell"><input type="tel" inputmode="numeric" maxlength="11" class="input-control" id="phoneInput" placeholder="11位手机号" value="' + escapeAttr(state.phone) + '" /></div></div>' +
-          '</div>' +
-          '<div class="field-group"><label class="field-label" for="addrInput"><span>收花地址</span></label>' +
-          '<div class="field-shell"><textarea class="textarea-control" id="addrInput" placeholder="省市区 + 街道小区/学校 + 门牌或驿站">' + escapeHtml(state.address) + '</textarea></div></div>' +
-          '<div class="err-text" id="errStep3">请把收件人、11位手机号和详细地址填写完整</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">下一步</button></div>' +
-          '</div>';
-      }
-
-      function renderLinkQuizStep() {
-        var selectedOpt = LINK_RATING_OPTIONS.filter(function (o) { return o.code === state.linkRating; })[0];
-
-        var optionsHtml = LINK_RATING_OPTIONS.map(function (opt) {
-          var isSelected = state.linkRating === opt.code;
-          return '<button type="button" class="quiz-opt-btn' + (isSelected ? " active" : "") + '" data-rate-code="' + opt.code + '">' +
-            '<span class="quiz-opt-left">' +
-            '<span class="quiz-opt-letter">' + opt.code + '</span>' +
-            '<span class="quiz-opt-label">' + escapeHtml(opt.label) + '</span>' +
-            '</span>' +
-            '</button>';
-        }).join("");
-
-        var eggBoxHtml = "";
-        if (selectedOpt) {
-          var shakeCls = state.shakeRoastOnce ? " shake-hit" : "";
-          var customInputHtml = "";
-          if (selectedOpt.code === "D") {
-            customInputHtml = '<div style="margin-top:12px;">' +
-              '<div class="field-shell" style="background:#FFFFFF;border:1px solid var(--line-strong);">' +
-              '<textarea class="textarea-control" style="background:#FFFFFF;min-height:76px;" id="customRateInput" placeholder="写几句你的评价，或者顺带留句想对古说的话…">' + escapeHtml(state.friendNote) + '</textarea>' +
-              '</div>' +
-              '<div class="sound-label" id="customRateLiveTip" style="margin-top:6px;">' + escapeHtml(getCustomRatingFeedback(state.friendNote)) + '</div>' +
-              '</div>';
-          }
-
-          eggBoxHtml = '<div class="roast-egg-card' + shakeCls + '">' +
-            '<div class="roast-badge">' + escapeHtml(selectedOpt.badge) + '</div>' +
-            '<div class="roast-main-text">' + escapeHtml(selectedOpt.reply) + '</div>' +
-            '<div class="roast-sub-text">' + escapeHtml(selectedOpt.sub) + '</div>' +
-            customInputHtml +
-            '</div>';
-        }
-
-        return '<div>' +
-          '<div class="step-kicker">04 / 05</div>' +
-          '<h2 class="step-title">这个链接做的怎么样？</h2>' +
-          '<p class="step-subtitle">地址收好了，顺便给这个小页面做个评价。</p>' +
-          '<div class="quiz-options">' + optionsHtml + '</div>' +
-          eggBoxHtml +
-          '<div class="err-text" id="errStep4">先选一个选项（A / B / C / D），选 D 的话记得写两句再继续</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnNext">完成录入</button></div>' +
-          '</div>';
-      }
-
-      function renderFinalStep() {
-        var toName = state.nickname.trim() || "FRIEND";
-        var orderLabel = state.currentOrderId || "GU · 15";
-        var specialBlessing = getBirthdayEggBlessing();
-        var m = parseInt(state.bMonth, 10);
-        var fl = MONTH_FLOWERS[m] || MONTH_FLOWERS[3];
-
-        var cardContentHtml = "";
-        if (specialBlessing) {
-          cardContentHtml = '<div class="recorded-card">' +
-            '<div class="recorded-header">' +
-            '<span class="recorded-tag">EASTER EGG · 专属彩蛋</span>' +
-            '<span class="recorded-id">TO · ' + escapeHtml(toName) + '</span>' +
-            '</div>' +
-            '<div class="blessing-quote">' + escapeHtml(specialBlessing) + '</div>' +
-            '<div class="blessing-from">—— 古</div>' +
-            '</div>';
-        } else {
-          cardContentHtml = '<div class="recorded-card">' +
-            '<div class="recorded-header">' +
-            '<span class="recorded-tag">' + m + '月花签 · ' + escapeHtml(fl.name) + '</span>' +
-            '<span class="recorded-id">' + escapeHtml(orderLabel) + '</span>' +
-            '</div>' +
-            '<div class="blessing-quote" style="font-size:15.5px;font-weight:600;">' + escapeHtml(fl.desc) + '</div>' +
-            '<div class="blessing-from">—— 古</div>' +
-            '</div>';
-        }
-
-        return '<div>' +
-          '<div class="step-kicker">05 / 05</div>' +
-          '<h2 class="step-title">你的信息已严肃录入</h2>' +
-          '<p class="step-subtitle">地址和偏好都记下了，今晚去斗南花市挑好花寄出。</p>' +
-          cardContentHtml +
-          '<div class="sync-status-line">' +
-          '<span id="step5CloudStatus">⏳ 正在同步给古…</span>' +
-          '<span style="font-family:var(--font-mono);font-size:11px;">' + escapeHtml(orderLabel) + '</span>' +
-          '</div>' +
-          '<div class="action-row"><button type="button" class="btn-soft-half" id="btnPrev">上一步</button>' +
-          '<button type="button" class="btn-dark-main" id="btnRestart">再填一份</button></div>' +
-          '</div>';
-      }
-
-      // =========================================================
-      // 7. 后台管理系统视图（点左上角 GU · 15 五次进入）
-      // =========================================================
-      function renderAdminPanel() {
-        var allList = getSubmissions();
-        var pendingCount = 0;
-        var shippedCount = 0;
-        allList.forEach(function (item) {
-          if (item.status === "shipped") shippedCount += 1;
-          else pendingCount += 1;
-        });
-
-        var cfg = getCloudConfig();
-        var hasCloud = Boolean(cfg.binId && cfg.apiKey);
-
-        var bannerHtml = "";
-        if (!hasCloud) {
-          bannerHtml = '<div class="cloud-banner is-warn">' +
-            '<strong>⚠️ 当前尚未绑定云端数据库（仅能看到本机记录）</strong><br/>' +
-            '按照下方 3 步绑定免费 JSONBin 并导出替换 <code>index.html</code> 后，所有朋友在各自手机填写的地址都会自动汇总到这里。' +
-            '</div>';
-        } else if (!cfg.isEmbedded) {
-          bannerHtml = '<div class="cloud-banner is-warn">' +
-            '<strong>⚡ 云端参数已填好，还差最后一步生效给朋友：</strong><br/>' +
-            '当前参数只保存在你这台手机里。请点下方<strong>「导出已绑定云端的 index.html」</strong>，去 GitHub 覆盖替换原文件，之后发链接给朋友他们填完你就能收到了！' +
-            '</div>';
-        } else {
-          bannerHtml = '<div class="cloud-banner is-ok">' +
-            '<strong>✅ 云端跨设备接收已生效</strong>（Bin: <code>' + escapeHtml(cfg.binId.slice(0, 8)) + '…</code>）· 朋友在任何手机填写都会自动同步至此。' +
-            '</div>';
-        }
-
-        var q = state.adminSearch.trim().toLowerCase();
-        var filtered = allList.filter(function (item) {
-          if (state.adminFilter === "pending" && item.status === "shipped") return false;
-          if (state.adminFilter === "shipped" && item.status !== "shipped") return false;
-          if (!q) return true;
-          var hay = [item.id, item.nickname, item.recipientName, item.phone, item.address, item.flowerPref, item.linkRating, item.friendNote].join(" ").toLowerCase();
-          return hay.indexOf(q) !== -1;
-        });
-
-        var listHtml = "";
-        if (filtered.length === 0) {
-          listHtml = '<div class="empty-state">' +
-            (allList.length === 0 ? "暂无收花登记记录，等朋友填写后会出现在这里。" : "没有匹配当前筛选条件的记录。") +
-            '</div>';
-        } else {
-          listHtml = '<div class="admin-list">' + filtered.map(function (item) {
-            var isShipped = item.status === "shipped";
-            var statusCls = isShipped ? "status-badge status-shipped" : "status-badge status-pending";
-            var statusTxt = isShipped ? "已寄出" : "待挑花";
-            var eggBadge = item.isEgg ? '<span class="egg-mini-tag">🎂 专属彩蛋</span>' : "";
-
-            return '<div class="order-card">' +
-              '<div class="order-top">' +
-              '<div><span class="order-id">' + escapeHtml(item.id) + '</span><span class="order-time">' + escapeHtml(item.createdAt || "") + '</span>' + eggBadge + '</div>' +
-              '<span class="' + statusCls + '">' + statusTxt + '</span>' +
-              '</div>' +
-              '<div class="order-grid">' +
-              '<div><strong>朋友称呼：</strong>' + escapeHtml(item.nickname) + (item.birthday ? '（生日 ' + escapeHtml(item.birthday) + '）' : '') + '</div>' +
-              '<div><strong>花材偏好：</strong>' + escapeHtml(item.flowerPref) + '</div>' +
-              '<div><strong>收件信息：</strong>' + escapeHtml(item.recipientName) + ' · ' + escapeHtml(item.phone) + '</div>' +
-              '<div><strong>收花地址：</strong>' + escapeHtml(item.address) + '</div>' +
-              (item.linkRating ? '<div><strong>链接评价：</strong>' + escapeHtml(item.linkRating) + '</div>' : '') +
-              '</div>' +
-              (item.friendNote ? '<div class="order-note-quote">💬 留言：' + escapeHtml(item.friendNote) + '</div>' : '') +
-              '<div class="ship-row">' +
-              '<input type="text" class="ship-input" data-track-input="' + escapeAttr(item.id) + '" placeholder="填快递公司+单号（如 顺丰 SF123…）" value="' + escapeAttr(item.trackingNo || "") + '" />' +
-              '<button type="button" class="btn-xs-dark" data-save-track="' + escapeAttr(item.id) + '">保存单号</button>' +
-              '</div>' +
-              '<div class="order-actions">' +
-              '<button type="button" class="btn-xs" data-copy-addr="' + escapeAttr(item.id) + '">一键复制收件地址</button>' +
-              '<button type="button" class="btn-xs-danger" data-del-order="' + escapeAttr(item.id) + '">删除</button>' +
-              '</div>' +
-              '</div>';
-          }).join("") + '</div>';
-        }
-
-        var cloudHtml = state.showCloudPanel
-          ? '<div class="cloud-box">' +
-            '<div style="font-weight:700;color:var(--ink-primary);margin-bottom:4px;">云端收单配置（JSONBin 免费版 · 2分钟搞定）</div>' +
-            '<ol class="cloud-steps">' +
-            '<li>打开 <strong>jsonbin.io</strong>，直接用你的 <strong>GitHub 账号</strong>一键登录；</li>' +
-            '<li>点左侧 <strong>API Keys</strong>，复制 <code>X-Master-Key</code> 粘贴到下方第一个框，点「一键自动建库」；</li>' +
-            '<li>建库成功后，点「导出已绑定云端的 index.html」，把下载的新文件覆盖上传到 GitHub 即可！</li>' +
-            '</ol>' +
-            '<div class="field-group" style="margin-bottom:8px;">' +
-            '<label class="field-label" style="margin-bottom:4px;"><span>1. JSONBin X-Master-Key</span></label>' +
-            '<input type="text" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudKeyInput" placeholder="粘贴 $2a$10$... 开头的 Master Key" value="' + escapeAttr(cfg.apiKey || "") + '" />' +
-            '</div>' +
-            '<div class="field-group" style="margin-bottom:10px;">' +
-            '<label class="field-label" style="margin-bottom:4px;"><span>2. Bin ID（可点下方按钮自动生成，也可手动粘贴）</span></label>' +
-            '<input type="text" class="input-control" style="background:#fff;padding:9px 11px;font-size:13px;" id="cloudBinInput" placeholder="自动生成或手动填入 Bin ID" value="' + escapeAttr(cfg.binId || "") + '" />' +
-            '</div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
-            '<button type="button" class="btn-xs" id="btnAutoCreateBin">一键自动建库</button>' +
-            '<button type="button" class="btn-xs" id="btnSaveCloudCfg">保存参数</button>' +
-            '<button type="button" class="btn-xs-dark" id="btnDownloadBoundHtml">导出已绑定云端的 index.html</button>' +
-            '</div>' +
-            '</div>'
-          : "";
-
-        return '<div>' +
-          '<div class="admin-header-bar">' +
-          '<h2 class="admin-title">后台管理 · 收花登记</h2>' +
-          '<div style="display:flex;gap:6px;">' +
-          (hasCloud ? '<button type="button" class="btn-xs" id="btnRefreshCloud">刷新同步</button>' : '') +
-          '<button type="button" class="btn-xs" id="btnExitAdmin">返回填表页</button>' +
-          '</div>' +
-          '</div>' +
-          bannerHtml +
-          '<div class="admin-stats">' +
-          '<div class="stat-card"><div class="stat-num">' + allList.length + '</div><div class="stat-label">总登记</div></div>' +
-          '<div class="stat-card"><div class="stat-num">' + pendingCount + '</div><div class="stat-label">待挑花</div></div>' +
-          '<div class="stat-card"><div class="stat-num">' + shippedCount + '</div><div class="stat-label">已寄出</div></div>' +
-          '</div>' +
-          '<div class="admin-toolbar">' +
-          '<div class="admin-filter-row">' +
-          '<div class="filter-pills">' +
-          '<button type="button" class="filter-pill' + (state.adminFilter === "all" ? " active" : "") + '" data-admin-filter="all">全部</button>' +
-          '<button type="button" class="filter-pill' + (state.adminFilter === "pending" ? " active" : "") + '" data-admin-filter="pending">待挑花</button>' +
-          '<button type="button" class="filter-pill' + (state.adminFilter === "shipped" ? " active" : "") + '" data-admin-filter="shipped">已寄出</button>' +
-          '</div>' +
-          '<button type="button" class="mini-link-btn" id="btnToggleCloudPanel">' + (state.showCloudPanel ? "收起云端设置" : "展开云端设置") + '</button>' +
-          '</div>' +
-          '<div class="field-shell"><input type="text" class="input-control" style="padding:10px 13px;font-size:13.5px;" id="adminSearchInput" placeholder="搜索称呼 / 收件人 / 手机号 / 地址…" value="' + escapeAttr(state.adminSearch) + '" /></div>' +
-          '</div>' +
-          listHtml +
-          '<div class="admin-footer-box">' +
-          '<div class="admin-export-row">' +
-          '<button type="button" class="btn-xs" id="btnExportCsv">导出 Excel 表格 (CSV)</button>' +
-          '<button type="button" class="btn-xs" id="btnExportJson">导出 JSON 备份</button>' +
-          '</div>' +
-          cloudHtml +
-          '</div>' +
-          '</div>';
-      }
-
-      function render() {
-        updateProgress();
-        var container = document.getElementById("viewContainer");
-        if (!container) return;
-
-        if (state.mode === "admin") {
-          container.innerHTML = renderAdminPanel();
-          bindAdminEvents();
-          syncSoundUI();
-          return;
-        }
-
-        var html = "";
-        if (state.step === 0) html = renderCover();
-        else if (state.step === 1) html = renderBirthdayStep();
-        else if (state.step === 2) html = renderFlowerStep();
-        else if (state.step === 3) html = renderAddressStep();
-        else if (state.step === 4) html = renderLinkQuizStep();
-        else html = renderFinalStep();
-
-        container.innerHTML = html;
-        bindEvents();
-        syncSoundUI();
-        if (state.step === 5) updateCloudIndicatorUI();
-      }
-
-      function bindAdminEvents() {
-        var btnExitAdmin = document.getElementById("btnExitAdmin");
-        if (btnExitAdmin) {
-          btnExitAdmin.addEventListener("click", function () {
-            state.mode = "form";
-            render();
-          });
-        }
-
-        var btnRefreshCloud = document.getElementById("btnRefreshCloud");
-        if (btnRefreshCloud) {
-          btnRefreshCloud.addEventListener("click", function () {
-            showToast("正在拉取最新记录…");
-            pullFromCloud(function (ok) {
-              render();
-              showToast(ok ? "已同步到最新记录" : "同步失败，请检查网络或密钥");
-            });
-          });
-        }
-
-        document.querySelectorAll("[data-admin-filter]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            state.adminFilter = btn.getAttribute("data-admin-filter") || "all";
-            render();
-          });
-        });
-
-        var adminSearchInput = document.getElementById("adminSearchInput");
-        if (adminSearchInput) {
-          adminSearchInput.addEventListener("input", function (e) {
-            state.adminSearch = e.target.value;
-            render();
-            var reInput = document.getElementById("adminSearchInput");
-            if (reInput) {
-              reInput.focus();
-              reInput.setSelectionRange(reInput.value.length, reInput.value.length);
-            }
-          });
-        }
-
-        document.querySelectorAll("[data-copy-addr]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-copy-addr");
-            var list = getSubmissions();
-            var target = list.filter(function (x) { return x.id === id; })[0];
-            if (!target) return;
-            var formatted = target.recipientName + " " + target.phone + " " + target.address;
-            copyToClipboard(formatted, "已复制：" + target.recipientName + " 的收件信息");
-          });
-        });
-
-        document.querySelectorAll("[data-save-track]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-save-track");
-            var input = document.querySelector('[data-track-input="' + id + '"]');
-            var val = input ? input.value.trim() : "";
-            var list = getSubmissions();
-            for (var i = 0; i < list.length; i++) {
-              if (list[i].id === id) {
-                list[i].trackingNo = val;
-                list[i].status = val ? "shipped" : "pending";
-                list[i].updatedAtTs = Date.now();
-                break;
-              }
-            }
-            saveSubmissions(list);
-            pushRecordsSafeToCloud(list, function () {});
-            render();
-            showToast(val ? "已保存单号并标记为已寄出" : "已清空单号，恢复为待挑花");
-          });
-        });
-
-        document.querySelectorAll("[data-del-order]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-del-order");
-            if (!window.confirm("确定删除 " + id + " 这条记录吗？")) return;
-            var list = getSubmissions().filter(function (x) { return x.id !== id; });
-            saveSubmissions(list);
-            pushRecordsSafeToCloud(list, function () {});
-            render();
-            showToast("已删除该记录");
-          });
-        });
-
-        var btnExportCsv = document.getElementById("btnExportCsv");
-        if (btnExportCsv) {
-          btnExportCsv.addEventListener("click", function () {
-            var list = getSubmissions();
-            if (list.length === 0) {
-              showToast("当前没有可导出的记录");
-              return;
-            }
-            var headers = ["编号", "提交时间", "状态", "朋友称呼", "生日", "花材偏好", "收件人", "手机号", "收花地址", "链接评价", "留言", "快递单号"];
-            var escCsv = function (v) {
-              return '"' + String(v || "").replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
-            };
-            var rows = [headers.map(escCsv).join(",")];
-            list.forEach(function (it) {
-              rows.push([
-                it.id,
-                it.createdAt,
-                it.status === "shipped" ? "已寄出" : "待挑花",
-                it.nickname,
-                it.birthday,
-                it.flowerPref,
-                it.recipientName,
-                it.phone,
-                it.address,
-                it.linkRating || "",
-                it.friendNote,
-                it.trackingNo || ""
-              ].map(escCsv).join(","));
-            });
-            var blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = "GU15_收花登记_" + new Date().toISOString().slice(0, 10) + ".csv";
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("CSV 表格已导出");
-          });
-        }
-
-        var btnExportJson = document.getElementById("btnExportJson");
-        if (btnExportJson) {
-          btnExportJson.addEventListener("click", function () {
-            var list = getSubmissions();
-            var blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = "GU15_备份_" + new Date().toISOString().slice(0, 10) + ".json";
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("JSON 备份已导出");
-          });
-        }
-
-        var btnToggleCloudPanel = document.getElementById("btnToggleCloudPanel");
-        if (btnToggleCloudPanel) {
-          btnToggleCloudPanel.addEventListener("click", function () {
-            state.showCloudPanel = !state.showCloudPanel;
-            render();
-          });
-        }
-
-        var btnAutoCreateBin = document.getElementById("btnAutoCreateBin");
-        if (btnAutoCreateBin) {
-          btnAutoCreateBin.addEventListener("click", function () {
-            var keyEl = document.getElementById("cloudKeyInput");
-            var mk = keyEl ? keyEl.value.trim() : "";
-            if (!mk) {
-              showToast("请先粘贴 JSONBin 的 X-Master-Key");
-              return;
-            }
-            showToast("正在自动创建云端数据库…");
-            autoCreateJsonBin(mk, function (ok, newBinId) {
-              if (ok) {
-                render();
-                showToast("建库成功！Bin ID: " + newBinId);
-              } else {
-                showToast("建库失败，请检查 Master Key 是否正确");
-              }
-            });
-          });
-        }
-
-        var btnSaveCloudCfg = document.getElementById("btnSaveCloudCfg");
-        if (btnSaveCloudCfg) {
-          btnSaveCloudCfg.addEventListener("click", function () {
-            var binEl = document.getElementById("cloudBinInput");
-            var keyEl = document.getElementById("cloudKeyInput");
-            var b = binEl ? binEl.value.trim() : "";
-            var k = keyEl ? keyEl.value.trim() : "";
-            if (!b || !k) {
-              showToast("请填完整 Master Key 和 Bin ID");
-              return;
-            }
-            saveCloudConfig({ binId: b, apiKey: k });
-            pullFromCloud(function () {
-              render();
-              showToast("参数已保存，请点「导出已绑定云端的 index.html」");
-            });
-          });
-        }
-
-        var btnDownloadBoundHtml = document.getElementById("btnDownloadBoundHtml");
-        if (btnDownloadBoundHtml) {
-          btnDownloadBoundHtml.addEventListener("click", function () {
-            var binEl = document.getElementById("cloudBinInput");
-            var keyEl = document.getElementById("cloudKeyInput");
-            if (binEl && keyEl && binEl.value.trim() && keyEl.value.trim()) {
-              saveCloudConfig({ binId: binEl.value.trim(), apiKey: keyEl.value.trim() });
-            }
-            downloadBoundHtmlFile();
-          });
-        }
-      }
-
-      function bindEvents() {
-        var btnStart = document.getElementById("btnStart");
-        if (btnStart) {
-          btnStart.addEventListener("click", function () {
-            unlockMobileAudio();
-            state.step = 1;
-            saveDraft();
-            render();
-          });
-        }
-
-        var btnPrev = document.getElementById("btnPrev");
-        if (btnPrev) {
-          btnPrev.addEventListener("click", function () {
-            state.step = Math.max(0, state.step - 1);
-            saveDraft();
-            render();
-          });
-        }
-
-        var nickInput = document.getElementById("nickInput");
-        if (nickInput) {
-          nickInput.addEventListener("input", function (e) {
-            state.nickname = e.target.value;
-            hideError("errStep1");
-            updateProgress();
-            saveDraft();
-          });
-        }
-
-        document.querySelectorAll("[data-quick-year]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            unlockMobileAudio();
-            state.bYear = btn.getAttribute("data-quick-year") || "";
-            hideError("errStep1");
-            handleBirthdayChanged();
-          });
-        });
-
-        var bYearSelect = document.getElementById("bYearSelect");
-        if (bYearSelect) {
-          bYearSelect.addEventListener("change", function (e) {
-            unlockMobileAudio();
-            state.bYear = e.target.value;
-            hideError("errStep1");
-            handleBirthdayChanged();
-          });
-        }
-
-        var bMonthSelect = document.getElementById("bMonthSelect");
-        if (bMonthSelect) {
-          bMonthSelect.addEventListener("change", function (e) {
-            unlockMobileAudio();
-            state.bMonth = e.target.value;
-            hideError("errStep1");
-            handleBirthdayChanged();
-          });
-        }
-
-        var bDaySelect = document.getElementById("bDaySelect");
-        if (bDaySelect) {
-          bDaySelect.addEventListener("change", function (e) {
-            unlockMobileAudio();
-            state.bDay = e.target.value;
-            hideError("errStep1");
-            handleBirthdayChanged();
-          });
-        }
-
-        var dogCanvas = document.getElementById("dachshundCanvas");
-        if (dogCanvas) {
-          dogCanvas.addEventListener("click", function () {
-            dogCanvas.classList.remove("pluck");
-            void dogCanvas.offsetWidth;
-            dogCanvas.classList.add("pluck");
-            pluckDachshundNote();
-            showToast("弹奏了一个音符 ♪");
-          });
-        }
-
-        var stageMusicBtn = document.getElementById("stageMusicBtn");
-        if (stageMusicBtn) {
-          stageMusicBtn.addEventListener("click", function () {
-            toggleMelody();
-          });
-        }
-
-        document.querySelectorAll("[data-chip]").forEach(function (chipBtn) {
-          chipBtn.addEventListener("click", function () {
-            state.flowerPref = chipBtn.getAttribute("data-chip") || "";
-            hideError("errStep2");
-            saveDraft();
-            render();
-          });
-        });
-
-        var flowerInput = document.getElementById("flowerInput");
-        if (flowerInput) {
-          flowerInput.addEventListener("input", function (e) {
-            state.flowerPref = e.target.value;
-            hideError("errStep2");
-            saveDraft();
-            var reactEl = document.getElementById("flowerReactionText");
-            if (reactEl) {
-              reactEl.textContent = getFlowerStyleReaction(state.flowerPref);
-            } else if (state.flowerPref.trim().length === 1) {
-              render();
-              var reIn = document.getElementById("flowerInput");
-              if (reIn) {
-                reIn.focus();
-                reIn.setSelectionRange(reIn.value.length, reIn.value.length);
-              }
-            }
-          });
-        }
-
-        var btnToggleSmartPaste = document.getElementById("btnToggleSmartPaste");
-        if (btnToggleSmartPaste) {
-          btnToggleSmartPaste.addEventListener("click", function () {
-            state.showSmartPaste = !state.showSmartPaste;
-            render();
-          });
-        }
-
-        var smartPasteBox = document.getElementById("smartPasteBox");
-        if (smartPasteBox) {
-          smartPasteBox.addEventListener("input", function (e) {
-            state.smartPasteRaw = e.target.value;
-          });
-        }
-
-        var btnRunSmartParse = document.getElementById("btnRunSmartParse");
-        if (btnRunSmartParse) {
-          btnRunSmartParse.addEventListener("click", function () {
-            var parsed = parseSmartAddress(state.smartPasteRaw);
-            if (!parsed) {
-              showToast("先粘贴一段收件信息吧");
-              return;
-            }
-            if (parsed.name) state.recipientName = parsed.name;
-            if (parsed.phone) state.phone = parsed.phone;
-            if (parsed.address) state.address = parsed.address;
-            state.showSmartPaste = false;
-            hideError("errStep3");
-            saveDraft();
-            render();
-            showToast("已自动拆分填入，核对一下就行");
-          });
-        }
-
-        var recipNameInput = document.getElementById("recipNameInput");
-        if (recipNameInput) {
-          recipNameInput.addEventListener("input", function (e) {
-            state.recipientName = e.target.value;
-            hideError("errStep3");
-            saveDraft();
-          });
-        }
-
-        var phoneInput = document.getElementById("phoneInput");
-        if (phoneInput) {
-          phoneInput.addEventListener("input", function (e) {
-            state.phone = e.target.value.replace(/\D/g, "").slice(0, 11);
-            e.target.value = state.phone;
-            hideError("errStep3");
-            saveDraft();
-          });
-        }
-
-        var addrInput = document.getElementById("addrInput");
-        if (addrInput) {
-          addrInput.addEventListener("input", function (e) {
-            state.address = e.target.value;
-            hideError("errStep3");
-            saveDraft();
-          });
-        }
-
-        document.querySelectorAll("[data-rate-code]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var code = btn.getAttribute("data-rate-code") || "";
-            state.linkRating = code;
-            state.shakeRoastOnce = (code === "A" || code === "B");
-            hideError("errStep4");
-            saveDraft();
-            render();
-            state.shakeRoastOnce = false;
-            if (code === "D") {
-              var cInput = document.getElementById("customRateInput");
-              if (cInput) cInput.focus();
-            }
-          });
-        });
-
-        var customRateInput = document.getElementById("customRateInput");
-        if (customRateInput) {
-          customRateInput.addEventListener("input", function (e) {
-            state.friendNote = e.target.value;
-            hideError("errStep4");
-            saveDraft();
-            var tipEl = document.getElementById("customRateLiveTip");
-            if (tipEl) {
-              tipEl.textContent = getCustomRatingFeedback(state.friendNote);
-            }
-          });
-        }
-
-        var btnNext = document.getElementById("btnNext");
-        if (btnNext) {
-          btnNext.addEventListener("click", function () {
-            if (state.step === 1) {
-              var err1 = document.getElementById("errStep1");
-              if (!state.nickname.trim() || !getFullBirthday()) {
-                if (err1) err1.style.display = "block";
-                return;
-              }
-              if (!state.recipientName.trim()) {
-                state.recipientName = state.nickname.trim();
-              }
-              state.step = 2;
-              saveDraft();
-              render();
-            } else if (state.step === 2) {
-              var err2 = document.getElementById("errStep2");
-              if (!state.flowerPref.trim()) {
-                if (err2) err2.style.display = "block";
-                return;
-              }
-              state.step = 3;
-              saveDraft();
-              render();
-            } else if (state.step === 3) {
-              var err3 = document.getElementById("errStep3");
-              var validPhone = /^1[3-9]\d{9}$/.test(state.phone.trim());
-              if (!state.recipientName.trim() || !validPhone || state.address.trim().length < 5) {
-                if (err3) err3.style.display = "block";
-                return;
-              }
-              state.step = 4;
-              saveDraft();
-              render();
-            } else if (state.step === 4) {
-              var err4 = document.getElementById("errStep4");
-              if (!state.linkRating || (state.linkRating === "D" && !state.friendNote.trim())) {
-                if (err4) err4.style.display = "block";
-                return;
-              }
-              state.step = 5;
-              saveDraft();
-              render();
-              persistCurrentSubmission();
-            }
-          });
-        }
-
-        var btnRestart = document.getElementById("btnRestart");
-        if (btnRestart) {
-          btnRestart.addEventListener("click", function () {
-            stopMelody();
-            clearDraft();
-            state.step = 0;
-            state.currentOrderId = "";
-            state.nickname = "";
-            state.bYear = "";
-            state.bMonth = "";
-            state.bDay = "";
-            state.flowerPref = "";
-            state.recipientName = "";
-            state.phone = "";
-            state.address = "";
-            state.linkRating = "";
-            state.friendNote = "";
-            state.showSmartPaste = false;
-            state.smartPasteRaw = "";
-            state.playRippleOnce = false;
-            render();
-          });
-        }
-      }
-
-      var topChip = document.getElementById("topMusicChip");
-      if (topChip) {
-        topChip.addEventListener("click", function () {
-          toggleMelody();
-        });
-      }
-
-      render();
-    })();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // 启动初始化
+    initSelectors();
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      openAdminModal();
+    }
   </script>
 </body>
 </html>
