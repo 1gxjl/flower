@@ -288,10 +288,10 @@
       text-decoration: none;
       cursor: pointer;
       border-bottom: 1px dotted #C5C8C6;
-      padding-bottom: 1px;
+      padding: 6px 10px;
+      display: inline-block;
     }
 
-    /* Admin View */
     #admin-view {
       display: none;
     }
@@ -483,7 +483,7 @@
           <div class="success-icon">✓</div>
           <div class="success-title">已经收到啦</div>
           <p class="success-desc">信息已保存，接下来就等花束送达吧。</p>
-          <button type="button" class="btn-ghost" onclick="resetForm()">再帮别人填一份</button>
+          <button type="button" class="btn-ghost" id="reset-btn">再帮别人填一份</button>
         </div>
       </div>
     </div>
@@ -503,7 +503,7 @@
           <div class="hint">默认初始密码为 2026</div>
           <input type="password" id="admin-pwd" placeholder="请输入密码" />
         </div>
-        <button type="button" class="btn-primary" onclick="unlockAdmin()">进入后台</button>
+        <button type="button" class="btn-primary" id="unlock-btn">进入后台</button>
         <div class="error-msg" id="login-err">密码不对，默认密码是 2026</div>
       </div>
 
@@ -512,9 +512,9 @@
         <div class="admin-bar">
           <div class="admin-stats" id="resp-count">加载中...</div>
           <div class="admin-actions">
-            <button type="button" class="btn-sm" onclick="fetchResponses()">刷新</button>
-            <button type="button" class="btn-sm" onclick="exportCSV()">导出表格</button>
-            <button type="button" class="btn-sm" onclick="showSurvey()">返回问卷</button>
+            <button type="button" class="btn-sm" id="refresh-btn">刷新</button>
+            <button type="button" class="btn-sm" id="export-btn">导出表格</button>
+            <button type="button" class="btn-sm" id="back-btn">返回问卷</button>
           </div>
         </div>
         <div id="resp-list"></div>
@@ -522,27 +522,25 @@
     </div>
 
     <div class="footer">
-      <span class="admin-trigger" onclick="toggleAdmin()">后台管理</span>
+      <span class="admin-trigger" id="admin-trigger">后台管理</span>
     </div>
   </div>
 
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    // 已绑定你的 Supabase 配置
     const SUPABASE_URL = "https://gbgkztqhntbktmslgcbe.supabase.co";
     const SUPABASE_KEY = "sb_publishable_cqItWRBqinihXtO6yvcOpw_U7IBu4OJ";
     const ADMIN_PASSWORD = "2026";
 
     let cachedResponses = [];
 
-    function getHeaders(extra = {}) {
-      const headers = {
+    function getHeaders(extra) {
+      const headers = Object.assign({
         "apikey": SUPABASE_KEY,
-        "Content-Type": "application/json",
-        ...extra
-      };
-      if (SUPABASE_KEY.startsWith("eyJ")) {
+        "Content-Type": "application/json"
+      }, extra || {});
+      if (SUPABASE_KEY.indexOf("eyJ") === 0) {
         headers["Authorization"] = "Bearer " + SUPABASE_KEY;
       }
       return headers;
@@ -552,18 +550,20 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(function () {
+        t.classList.remove("show");
+      }, 2200);
     }
 
     // 快捷花材标签点选联动
-    document.querySelectorAll("#flower-tags .tag-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
+    document.querySelectorAll("#flower-tags .tag-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
         const input = document.getElementById("flower");
         const val = btn.getAttribute("data-val");
         btn.classList.toggle("active");
 
         const activeVals = Array.from(document.querySelectorAll("#flower-tags .tag-btn.active"))
-          .map(b => b.getAttribute("data-val"));
+          .map(function (b) { return b.getAttribute("data-val"); });
 
         if (activeVals.length > 0) {
           input.value = activeVals.join("、");
@@ -574,7 +574,7 @@
     });
 
     // 提交表单到 Supabase
-    document.getElementById("flower-form").addEventListener("submit", async (e) => {
+    document.getElementById("flower-form").addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = document.getElementById("submit-btn");
       const errBox = document.getElementById("error-msg");
@@ -585,7 +585,7 @@
       const address = document.getElementById("address").value.trim();
       const flower = document.getElementById("flower").value.trim();
       const taboos = Array.from(document.querySelectorAll('input[name="taboo"]:checked'))
-        .map(el => el.value);
+        .map(function (el) { return el.value; });
 
       if (!nickname || !phone || !address || !flower) {
         errBox.textContent = "请把带星号的 4 项信息填写完整哦。";
@@ -598,16 +598,16 @@
 
       const payload = {
         answers: {
-          nickname,
-          phone,
-          address,
-          flower,
-          taboos
+          nickname: nickname,
+          phone: phone,
+          address: address,
+          flower: flower,
+          taboos: taboos
         }
       };
 
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/survey_responses`, {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/survey_responses", {
           method: "POST",
           headers: getHeaders({ "Prefer": "return=minimal" }),
           body: JSON.stringify(payload)
@@ -615,7 +615,7 @@
 
         if (!res.ok) {
           const errText = await res.text();
-          throw new Error(`提交失败 (${res.status}): ${errText}`);
+          throw new Error("提交失败 (" + res.status + "): " + errText);
         }
 
         document.getElementById("flower-form").style.display = "none";
@@ -631,12 +631,13 @@
 
     function resetForm() {
       document.getElementById("flower-form").reset();
-      document.querySelectorAll("#flower-tags .tag-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#flower-tags .tag-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
       document.getElementById("flower-form").style.display = "block";
       document.getElementById("success-view").style.display = "none";
     }
 
-    // 视图切换与后台逻辑
     function toggleAdmin() {
       const adminView = document.getElementById("admin-view");
       if (adminView.style.display === "block") {
@@ -656,7 +657,7 @@
       document.getElementById("admin-view").style.display = "none";
       document.getElementById("survey-view").style.display = "block";
       if (window.location.hash === "#admin") {
-        history.replaceState(null, "", window.location.pathname);
+        history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     }
 
@@ -674,7 +675,14 @@
       }
     }
 
-    document.getElementById("admin-pwd").addEventListener("keydown", (e) => {
+    document.getElementById("admin-trigger").addEventListener("click", toggleAdmin);
+    document.getElementById("reset-btn").addEventListener("click", resetForm);
+    document.getElementById("unlock-btn").addEventListener("click", unlockAdmin);
+    document.getElementById("refresh-btn").addEventListener("click", fetchResponses);
+    document.getElementById("export-btn").addEventListener("click", exportCSV);
+    document.getElementById("back-btn").addEventListener("click", showSurvey);
+
+    document.getElementById("admin-pwd").addEventListener("keydown", function (e) {
       if (e.key === "Enter") unlockAdmin();
     });
 
@@ -685,7 +693,7 @@
 
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/survey_responses?select=*&order=created_at.desc`,
+          SUPABASE_URL + "/rest/v1/survey_responses?select=*&order=created_at.desc",
           { method: "GET", headers: getHeaders() }
         );
 
@@ -695,40 +703,47 @@
 
         const data = await res.json();
         cachedResponses = data;
-        countEl.textContent = `共收到 ${data.length} 份填写`;
+        countEl.textContent = "共收到 " + data.length + " 份填写";
 
         if (data.length === 0) {
-          listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:14px;">暂时还没有人填写，把链接发给朋友试试吧。</div>`;
+          listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:14px;">暂时还没有人填写，把链接发给朋友试试吧。</div>';
           return;
         }
 
-        listEl.innerHTML = data.map((item, idx) => {
+        listEl.innerHTML = data.map(function (item, idx) {
           const a = item.answers || {};
           const timeStr = new Date(item.created_at).toLocaleString("zh-CN", {
             month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
           });
           const taboos = Array.isArray(a.taboos) ? a.taboos : [];
           const tabooHtml = taboos.length > 0
-            ? `<div class="alert-badge">⚠️ 避坑提醒：${escapeHtml(taboos.join("；"))}</div>`
+            ? '<div class="alert-badge">⚠️ 避坑提醒：' + escapeHtml(taboos.join("；")) + '</div>'
             : "";
 
-          return `
-            <div class="resp-card">
-              <div class="resp-top">
-                <span class="resp-name">${escapeHtml(a.nickname || "未命名")}</span>
-                <span class="resp-time">${timeStr}</span>
-              </div>
-              ${tabooHtml}
-              <div class="resp-row"><span class="resp-label">喜欢花材：</span><strong>${escapeHtml(a.flower || "-")}</strong></div>
-              <div class="resp-row"><span class="resp-label">联系电话：</span>${escapeHtml(a.phone || "-")}</div>
-              <div class="resp-row"><span class="resp-label">收花地址：</span>${escapeHtml(a.address || "-")}</div>
-              <button type="button" class="copy-btn" onclick="copyOrder(${idx})">一键复制花店下单信息</button>
-            </div>
-          `;
+          return (
+            '<div class="resp-card">' +
+              '<div class="resp-top">' +
+                '<span class="resp-name">' + escapeHtml(a.nickname || "未命名") + '</span>' +
+                '<span class="resp-time">' + timeStr + '</span>' +
+              '</div>' +
+              tabooHtml +
+              '<div class="resp-row"><span class="resp-label">喜欢花材：</span><strong>' + escapeHtml(a.flower || "-") + '</strong></div>' +
+              '<div class="resp-row"><span class="resp-label">联系电话：</span>' + escapeHtml(a.phone || "-") + '</div>' +
+              '<div class="resp-row"><span class="resp-label">收花地址：</span>' + escapeHtml(a.address || "-") + '</div>' +
+              '<button type="button" class="copy-btn" data-idx="' + idx + '">一键复制花店下单信息</button>' +
+            '</div>'
+          );
         }).join("");
+
+        listEl.querySelectorAll(".copy-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = parseInt(btn.getAttribute("data-idx"), 10);
+            copyOrder(idx);
+          });
+        });
       } catch (err) {
         countEl.textContent = "加载异常";
-        listEl.innerHTML = `<div class="card" style="color:var(--warn-text);font-size:13.5px;">读取云端数据失败：${escapeHtml(err.message)}</div>`;
+        listEl.innerHTML = '<div class="card" style="color:var(--warn-text);font-size:13.5px;">读取云端数据失败：' + escapeHtml(err.message) + '</div>';
       }
     }
 
@@ -745,17 +760,18 @@
       if (!item) return;
       const a = item.answers || {};
       const taboos = Array.isArray(a.taboos) && a.taboos.length > 0
-        ? `
-注意事项：${a.taboos.join("；")}`
+        ? "\n注意事项：" + a.taboos.join("；")
         : "";
-      const text = `【订花信息】
-收花人：${a.nickname || ""}
-电话：${a.phone || ""}
-地址：${a.address || ""}
-花材偏好：${a.flower || ""}${taboos}`;
+      const text = "【订花信息】\n" +
+        "收花人：" + (a.nickname || "") + "\n" +
+        "电话：" + (a.phone || "") + "\n" +
+        "地址：" + (a.address || "") + "\n" +
+        "花材偏好：" + (a.flower || "") + taboos;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("已复制，可直接发给花店"));
+        navigator.clipboard.writeText(text).then(function () {
+          showToast("已复制，可直接发给花店");
+        });
       } else {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -773,30 +789,36 @@
         return;
       }
       const rows = [["提交时间", "昵称", "电话", "地址", "喜欢什么花", "避坑提醒"]];
-      cachedResponses.forEach(item => {
+      cachedResponses.forEach(function (item) {
         const a = item.answers || {};
         const t = new Date(item.created_at).toLocaleString("zh-CN");
         const tb = Array.isArray(a.taboos) ? a.taboos.join(" / ") : "";
         rows.push([t, a.nickname || "", a.phone || "", a.address || "", a.flower || "", tb]);
       });
 
-      const csvContent = "﻿" + rows.map(r =>
-        r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
-      ).join("
-");
+      const csvContent = "\uFEFF" + rows.map(function (r) {
+        return r.map(function (v) {
+          return '"' + String(v).replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\n");
 
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `送花问卷汇总_${new Date().toISOString().slice(0,10)}.csv`;
+      link.download = "送花问卷汇总_" + new Date().toISOString().slice(0, 10) + ".csv";
       link.click();
       URL.revokeObjectURL(url);
     }
 
-    if (window.location.hash === "#admin") {
-      toggleAdmin();
+    function checkHashOnLoad() {
+      if (window.location.hash === "#admin") {
+        toggleAdmin();
+      }
     }
+
+    window.addEventListener("hashchange", checkHashOnLoad);
+    checkHashOnLoad();
   </script>
 </body>
 </html>
