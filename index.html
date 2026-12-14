@@ -1618,8 +1618,7 @@
       }
 
       rest = rest.replace(/(收件人|收货人|联系人|电话|手机号码|手机|地址|所在地区|详细地址)[:：]/g, ' ');
-      const parts = rest.split(/[
-,，;；	]+/).map(s => s.trim()).filter(Boolean);
+      const parts = rest.split(/[\n,，;；\t]+/).map(s => s.trim()).filter(Boolean);
 
       let name = '';
       let address = '';
