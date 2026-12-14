@@ -918,7 +918,69 @@
       50% { transform: scaleY(1.05) translateY(-1.5px); }
     }
 
-    /* 10. 情侣画像互动动画 */
+    /* 10. 戴眼镜抽烟人物互动动画 */
+    .egg-art-svg.anim-head .smoker-head {
+      transform-origin: 68px 42px;
+      animation: smokerHeadNod 0.65s ease-in-out 1;
+    }
+    .egg-art-svg.anim-head .glasses-glint {
+      opacity: 1;
+      animation: glassesShine 0.55s ease-in-out 1;
+    }
+    .egg-art-svg .glasses-glint {
+      opacity: 0;
+    }
+    .egg-art-svg.anim-smoke .smoker-hand {
+      transform-origin: 86px 56px;
+      animation: smokeHandLift 0.75s ease-in-out 1;
+    }
+    .egg-art-svg.anim-smoke .cig-ember {
+      opacity: 1;
+      animation: emberGlow 0.75s ease-in-out 1;
+    }
+    .egg-art-svg .cig-ember {
+      opacity: 0.35;
+    }
+    .egg-art-svg.anim-smoke .smoke-wisp-1 {
+      opacity: 1;
+      animation: smokeRise1 1.15s ease-out 1;
+    }
+    .egg-art-svg.anim-smoke .smoke-wisp-2 {
+      opacity: 1;
+      animation: smokeRise2 1.25s ease-out 0.12s 1;
+    }
+    .egg-art-svg .smoke-wisp-1,
+    .egg-art-svg .smoke-wisp-2 {
+      opacity: 0.45;
+    }
+
+    @keyframes smokerHeadNod {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-6deg) translateY(1px); }
+      75% { transform: rotate(3deg); }
+    }
+    @keyframes glassesShine {
+      0%, 100% { opacity: 0; transform: translateX(-2px); }
+      50% { opacity: 1; transform: translateX(2px); }
+    }
+    @keyframes smokeHandLift {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      40% { transform: rotate(-8deg) translate(-2px, -3px); }
+    }
+    @keyframes emberGlow {
+      0%, 100% { fill: #FDBA74; transform: scale(1); }
+      40% { fill: #F97316; transform: scale(1.35); }
+    }
+    @keyframes smokeRise1 {
+      0% { transform: translate(0, 0) scale(0.85); opacity: 0.9; }
+      100% { transform: translate(4px, -13px) scale(1.25); opacity: 0; }
+    }
+    @keyframes smokeRise2 {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0.85; }
+      100% { transform: translate(-3px, -15px) scale(1.3); opacity: 0; }
+    }
+
+    /* 11. 情侣画像互动动画 */
     .egg-art-svg.anim-couple .couple-boy {
       transform-origin: 52px 68px;
       animation: leanBoy 0.65s ease-in-out 2;
@@ -1425,6 +1487,7 @@
           <div class="note-burst-layer" id="step1NoteLayer"></div>
           <div id="bdayCustomSvgWrap"></div>
           <div class="dachshund-tip" id="bdayCustomHint">点一下小简笔画，听一段专属音效 ♪</div>
+          <div class="dachshund-tip" style="font-size:11px;color:var(--text-muted);margin-top:3px;">🔇 静音模式无声，关闭静音可听音效</div>
         </div>
 
         <div class="flower-sign-title" id="flowerSignTitle">一月 · 腊梅与水仙</div>
@@ -2019,6 +2082,52 @@
       </svg>
     `;
 
+    // 戴眼镜抽烟人物简笔画 SVG（2003-10-12 · 支持点头部/眼镜微微点头闪光、点香烟/手部烟头微亮飘烟）
+    const GLASSES_SMOKER_SVG = `
+      <svg class="egg-art-svg" width="144" height="76" viewBox="0 0 156 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 头部与眼镜热区 -->
+        <g data-part="head" pointer-events="all">
+          <rect x="42" y="8" width="52" height="42" fill="transparent"/>
+          <g class="smoker-head">
+            <!-- 头发轮廓 -->
+            <path d="M53 26 C52 15, 62 11, 71 12 C79 13, 84 18, 83 26" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 15 L61 19 M67 13 L68 18" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- 脸部轮廓 -->
+            <path d="M55 26 V34 C55 42.5, 81 42.5, 81 34 V26" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round"/>
+            <!-- 眼镜框与镜腿 -->
+            <rect x="57.5" y="26.5" width="9" height="6.5" rx="1.6" stroke="#1A1A1A" stroke-width="2"/>
+            <rect x="69.5" y="26.5" width="9" height="6.5" rx="1.6" stroke="#1A1A1A" stroke-width="2"/>
+            <path d="M66.5 29.5 H69.5" stroke="#1A1A1A" stroke-width="1.9"/>
+            <path d="M55 29 H57.5 M78.5 29 H81" stroke="#1A1A1A" stroke-width="1.8"/>
+            <!-- 镜片高光 -->
+            <path class="glasses-glint" d="M60 28.5 L62.5 31 M72 28.5 L74.5 31" stroke="#C69214" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 淡定神情 -->
+            <path d="M64.5 37.5 C66.5 38.3, 69.5 38.3, 71.5 37.5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- 肩膀、手夹香烟与烟雾热区 -->
+        <g data-part="smoke" pointer-events="all">
+          <rect x="40" y="22" width="92" height="52" fill="transparent"/>
+          <!-- 休闲上衣领口与肩线 -->
+          <path d="M45 70 C47 56, 56 50, 68 50 C77 50, 84 53, 88 61" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M62 50 L68 56 L74 50" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- 抬手夹烟 -->
+          <g class="smoker-hand">
+            <path d="M84 69 L93 52 L100 47" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M96 49 L101 52" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+            <!-- 香烟 -->
+            <path d="M98 48 L114 43" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M110 44.2 L114 43" stroke="#9A9A9E" stroke-width="2.3" stroke-linecap="round"/>
+            <!-- 烟头火星 -->
+            <circle class="cig-ember" cx="115" cy="42.7" r="2" fill="#FDBA74"/>
+          </g>
+          <!-- 袅袅烟雾 -->
+          <path class="smoke-wisp-1" d="M116 38 C113 33, 120 29, 117 23" stroke="#6E6E73" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="smoke-wisp-2" d="M121 36 C124 31, 118 26, 122 20" stroke="#9A9A9E" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    `;
+
     // 极简线条花束 SVG（普通朋友第 4 页卡片正面）
     const DEFAULT_FLOWER_SVG = `
       <svg class="egg-art-svg" width="88" height="72" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2036,7 +2145,7 @@
     // 专属生日彩蛋配置表（配置对应简笔画、分部位动作列表、卡片名称与拟真音效）
     const BIRTHDAY_EASTER_EGGS = {
       '2003-10-03': {
-        toTag: 'TO · 专属彩蛋',
+        toTag: 'TO · 张',
         cardTitle: '金喇叭',
         frontSvg: GOLDEN_HORN_SVG,
         parts: ['bell', 'handle'],
@@ -2047,7 +2156,7 @@
         isLongMessage: true
       },
       '2004-10-03': {
-        toTag: 'TO · 专属彩蛋',
+        toTag: 'TO · 张',
         cardTitle: '金喇叭',
         frontSvg: GOLDEN_HORN_SVG,
         parts: ['bell', 'handle'],
@@ -2068,20 +2177,31 @@
         backMessage: '兄弟，保持痛苦吧，这次这个有没有味道，猜猜我给dwj的是什么',
         isLongMessage: true
       },
+      '2003-10-12': {
+        toTag: 'TO · 小肿',
+        cardTitle: '眼镜青年',
+        frontSvg: GLASSES_SMOKER_SVG,
+        parts: ['head', 'smoke'],
+        sfxType: 'smoke',
+        step1Hint: '点一点眼镜或香烟，听一段专属音效 ♪',
+        flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
+        backMessage: '小肿，开心一点呀，真担心你自己心里头憋着所有的事，有时候说出来很好受很多。',
+        isLongMessage: true
+      },
       '2004-03-28': {
         toTag: 'TO · c',
         codeHint: 'GU-0328',
         cardTitle: '腊肠犬',
         frontSvg: DACHSHUND_SVG,
         parts: ['head', 'tail', 'body'],
-        sfxType: 'bark',
-        step1Hint: '戳一戳小腊肠的头、尾巴或身体试试 ♪',
+        sfxType: 'squish',
+        step1Hint: '捏一捏小腊肠，听脆皮捏捏声（快慢点声音不同）♪',
         flipFrontHint: '点击卡片连续翻转 · 查看生辰花签与专属彩蛋 ↻',
         backMessage: '你美',
         isLongMessage: false
       },
       '2004-08-29': {
-        toTag: 'TO · 专属彩蛋',
+        toTag: 'TO · ajj',
         cardTitle: '消防员',
         frontSvg: FIREFIGHTER_SVG,
         parts: ['hose', 'helmet'],
@@ -2125,7 +2245,7 @@
         isLongMessage: true
       },
       '2002-08-27': {
-        toTag: 'TO · 专属彩蛋',
+        toTag: 'TO · 金',
         cardTitle: '考拉',
         frontSvg: KOALA_SVG,
         parts: ['head', 'tree'],
@@ -2147,7 +2267,7 @@
         isLongMessage: true
       },
       '2004-02-10': {
-        toTag: 'TO · 弟弟',
+        toTag: 'TO · abg',
         cardTitle: '情侣画像',
         frontSvg: COUPLE_PORTRAIT_SVG,
         parts: ['couple', 'heart'],
@@ -2378,96 +2498,134 @@
       });
     }
 
+    let squishTapCount = 0;
+    let lastSquishTapMs = 0;
+    let muteTipShown = false;
+
     function playEggSoundEffect(sfxType) {
+      if (!muteTipShown) {
+        muteTipShown = true;
+        showToast('🔇 若无声音，请关闭手机静音并调大音量');
+      }
       const ctx = getAudioContext();
       if (!ctx) return;
       const now = ctx.currentTime;
 
       try {
-        if (sfxType === 'bark') {
-          // 腊肠犬：拟真小型犬清脆双连“汪、汪！”（声带基频瞬态上冲下坠 + 双口腔共振峰 + 喉部气声）
-          const barks = [
-            { offset: 0, peakF: 470, endF: 195, dur: 0.125, gainVal: 0.24 },
-            { offset: 0.23, peakF: 520, endF: 215, dur: 0.115, gainVal: 0.26 }
+        if (sfxType === 'squish') {
+          // 腊肠犬：脆皮捏捏（crispy squishy）拟真音效 —— 每次点击音色随机变化，且随点击快慢动态改变脆度与时长
+          const perfNow = performance.now();
+          const dt = lastSquishTapMs > 0 ? (perfNow - lastSquishTapMs) : 9999;
+          lastSquishTapMs = perfNow;
+          const tapIdx = squishTapCount++;
+
+          // 判断点击快慢：快速连点 (<260ms) / 中速 (260~750ms) / 慢速深捏 (>=750ms)
+          let speedMode = 'slow';
+          if (dt < 260) {
+            speedMode = 'fast';
+          } else if (dt < 750) {
+            speedMode = 'medium';
+          }
+
+          const duration = speedMode === 'fast' ? 0.12 : (speedMode === 'medium' ? 0.22 : 0.34);
+          const speedPitchFactor = speedMode === 'fast' ? 1.28 : (speedMode === 'medium' ? 1.05 : 0.88);
+          const crackDensity = speedMode === 'fast' ? 6 : (speedMode === 'medium' ? 11 : 17);
+
+          // 每次点击在多种脆壳音色基底间变化（糖衣脆壳 / 薄蜡碎裂 / 酥脆气泡 / 双层脆皮）
+          const profiles = [
+            { f1: 2350, f2: 4100, q1: 4.2, squishStart: 360, squishEnd: 540 },
+            { f1: 1850, f2: 3350, q1: 3.6, squishStart: 290, squishEnd: 460 },
+            { f1: 2800, f2: 4750, q1: 5.0, squishStart: 420, squishEnd: 620 },
+            { f1: 2050, f2: 3750, q1: 4.5, squishStart: 320, squishEnd: 510 },
+            { f1: 2550, f2: 4400, q1: 3.9, squishStart: 380, squishEnd: 570 }
           ];
-          barks.forEach(b => {
-            const t = now + b.offset;
+          const prof = profiles[(tapIdx + Math.floor(Math.random() * 2)) % profiles.length];
+          const jitter = 0.92 + Math.random() * 0.18;
+          const centerF1 = prof.f1 * speedPitchFactor * jitter;
+          const centerF2 = prof.f2 * speedPitchFactor * jitter;
 
-            // 1. 声带主音源（锯齿波 + 三角波低八度厚实感）
-            const oscMain = ctx.createOscillator();
-            const oscSub = ctx.createOscillator();
-            oscMain.type = 'sawtooth';
-            oscSub.type = 'triangle';
+          // 1. 生成包含多颗粒脆皮碎裂脉冲的音频缓冲
+          const bufLen = Math.max(1, Math.floor(ctx.sampleRate * duration));
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
 
-            oscMain.frequency.setValueAtTime(b.peakF * 0.62, t);
-            oscMain.frequency.exponentialRampToValueAtTime(b.peakF, t + 0.022);
-            oscMain.frequency.exponentialRampToValueAtTime(b.endF, t + b.dur);
+          // 底层细微塑料膜沙沙底噪
+          for (let i = 0; i < bufLen; i++) {
+            const env = Math.sin((i / bufLen) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * 0.14 * env;
+          }
 
-            oscSub.frequency.setValueAtTime(b.peakF * 0.31, t);
-            oscSub.frequency.exponentialRampToValueAtTime(b.peakF * 0.5, t + 0.022);
-            oscSub.frequency.exponentialRampToValueAtTime(b.endF * 0.5, t + b.dur);
-
-            // 2. 双口腔共振峰滤波器（模拟犬类张口发“汪”的 F1/F2 共振）
-            const f1 = ctx.createBiquadFilter();
-            f1.type = 'bandpass';
-            f1.frequency.setValueAtTime(620, t);
-            f1.frequency.exponentialRampToValueAtTime(420, t + b.dur);
-            f1.Q.setValueAtTime(2.6, t);
-
-            const f2 = ctx.createBiquadFilter();
-            f2.type = 'bandpass';
-            f2.frequency.setValueAtTime(1420, t);
-            f2.frequency.exponentialRampToValueAtTime(980, t + b.dur);
-            f2.Q.setValueAtTime(3.2, t);
-
-            const f1Gain = ctx.createGain();
-            f1Gain.gain.setValueAtTime(1.1, t);
-            const f2Gain = ctx.createGain();
-            f2Gain.gain.setValueAtTime(0.65, t);
-
-            const masterEnv = ctx.createGain();
-            masterEnv.gain.setValueAtTime(0.001, t);
-            masterEnv.gain.linearRampToValueAtTime(b.gainVal, t + 0.016);
-            masterEnv.gain.setValueAtTime(b.gainVal * 0.85, t + b.dur * 0.45);
-            masterEnv.gain.exponentialRampToValueAtTime(0.001, t + b.dur + 0.025);
-
-            oscMain.connect(f1);
-            oscMain.connect(f2);
-            oscSub.connect(f1);
-            f1.connect(f1Gain);
-            f2.connect(f2Gain);
-            f1Gain.connect(masterEnv);
-            f2Gain.connect(masterEnv);
-            masterEnv.connect(ctx.destination);
-
-            oscMain.start(t);
-            oscSub.start(t);
-            oscMain.stop(t + b.dur + 0.03);
-            oscSub.stop(t + b.dur + 0.03);
-
-            // 3. 喉部喷气噪声瞬态（模拟犬吠开头的“呼”气声）
-            const noiseLen = Math.floor(ctx.sampleRate * 0.055);
-            const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-            const chData = noiseBuf.getChannelData(0);
-            for (let i = 0; i < noiseLen; i++) {
-              chData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.018));
+          // 叠加脆皮捏碎的离散高能微爆裂颗粒（crackle pops）
+          for (let c = 0; c < crackDensity; c++) {
+            const progress = c / crackDensity;
+            const posRatio = Math.min(0.92, Math.max(0.02, progress * 0.85 + Math.random() * 0.12));
+            const startIdx = Math.floor(posRatio * bufLen);
+            const popLen = Math.floor(ctx.sampleRate * (0.003 + Math.random() * 0.0045));
+            const popAmp = (0.55 + Math.random() * 0.45) * (speedMode === 'fast' ? 1.05 : 0.95);
+            for (let j = 0; j < popLen && (startIdx + j) < bufLen; j++) {
+              const decay = Math.exp(-j / (ctx.sampleRate * 0.0012));
+              data[startIdx + j] += (Math.random() * 2 - 1) * popAmp * decay;
             }
-            const noiseSrc = ctx.createBufferSource();
-            noiseSrc.buffer = noiseBuf;
-            const noiseFilter = ctx.createBiquadFilter();
-            noiseFilter.type = 'bandpass';
-            noiseFilter.frequency.setValueAtTime(1150, t);
-            noiseFilter.Q.setValueAtTime(1.5, t);
-            const noiseGain = ctx.createGain();
-            noiseGain.gain.setValueAtTime(0.001, t);
-            noiseGain.gain.linearRampToValueAtTime(0.14, t + 0.008);
-            noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+          }
 
-            noiseSrc.connect(noiseFilter);
-            noiseFilter.connect(noiseGain);
-            noiseGain.connect(ctx.destination);
-            noiseSrc.start(t);
-          });
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          // 双共振带通滤波塑造“脆皮壳”清脆质感
+          const bp1 = ctx.createBiquadFilter();
+          bp1.type = 'bandpass';
+          bp1.frequency.setValueAtTime(centerF1 * 0.92, now);
+          bp1.frequency.linearRampToValueAtTime(centerF1 * 1.12, now + duration);
+          bp1.Q.setValueAtTime(prof.q1, now);
+
+          const bp2 = ctx.createBiquadFilter();
+          bp2.type = 'bandpass';
+          bp2.frequency.setValueAtTime(centerF2, now);
+          bp2.Q.setValueAtTime(5.2, now);
+
+          const g1 = ctx.createGain();
+          g1.gain.setValueAtTime(0.36, now);
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.28, now);
+
+          const crackleMaster = ctx.createGain();
+          crackleMaster.gain.setValueAtTime(0.001, now);
+          crackleMaster.gain.linearRampToValueAtTime(0.95, now + 0.012);
+          crackleMaster.gain.setValueAtTime(0.85, now + duration * 0.65);
+          crackleMaster.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.015);
+
+          src.connect(bp1);
+          src.connect(bp2);
+          bp1.connect(g1);
+          bp2.connect(g2);
+          g1.connect(crackleMaster);
+          g2.connect(crackleMaster);
+          crackleMaster.connect(ctx.destination);
+          src.start(now);
+
+          // 2. 捏捏内部硅胶/海绵回弹的轻微软糯气声（随速度改变回弹音高）
+          const squishOsc = ctx.createOscillator();
+          const squishFilter = ctx.createBiquadFilter();
+          const squishGain = ctx.createGain();
+          squishOsc.type = 'triangle';
+          const sStart = prof.squishStart * speedPitchFactor * (0.95 + Math.random() * 0.1);
+          const sEnd = prof.squishEnd * speedPitchFactor * (0.95 + Math.random() * 0.1);
+          squishOsc.frequency.setValueAtTime(sStart, now);
+          squishOsc.frequency.exponentialRampToValueAtTime(sStart * 0.78, now + duration * 0.45);
+          squishOsc.frequency.exponentialRampToValueAtTime(sEnd, now + duration);
+
+          squishFilter.type = 'lowpass';
+          squishFilter.frequency.setValueAtTime(780, now);
+
+          squishGain.gain.setValueAtTime(0.001, now);
+          squishGain.gain.linearRampToValueAtTime(0.065, now + duration * 0.35);
+          squishGain.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.01);
+
+          squishOsc.connect(squishFilter);
+          squishFilter.connect(squishGain);
+          squishGain.connect(ctx.destination);
+          squishOsc.start(now);
+          squishOsc.stop(now + duration + 0.02);
         } else if (sfxType === 'f1') {
           // F1 赛车：低频点火轰鸣 + 升档拉高呼啸
           const osc1 = ctx.createOscillator();
@@ -2718,6 +2876,45 @@
             gain.connect(ctx.destination);
             osc.start(t);
             osc.stop(t + n.d + 0.03);
+          });
+        } else if (sfxType === 'smoke') {
+          // 戴眼镜抽烟人物：清脆打火机点火声 + 温暖舒缓的治愈和弦
+          const sparkLen = Math.floor(ctx.sampleRate * 0.045);
+          const sparkBuf = ctx.createBuffer(1, sparkLen, ctx.sampleRate);
+          const sData = sparkBuf.getChannelData(0);
+          for (let i = 0; i < sparkLen; i++) {
+            sData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+          }
+          const sparkSrc = ctx.createBufferSource();
+          sparkSrc.buffer = sparkBuf;
+          const sparkFilter = ctx.createBiquadFilter();
+          sparkFilter.type = 'bandpass';
+          sparkFilter.frequency.setValueAtTime(3400, now);
+          sparkFilter.Q.setValueAtTime(2.5, now);
+          const sparkGain = ctx.createGain();
+          sparkGain.gain.setValueAtTime(0.001, now);
+          sparkGain.gain.linearRampToValueAtTime(0.18, now + 0.004);
+          sparkGain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+          sparkSrc.connect(sparkFilter);
+          sparkFilter.connect(sparkGain);
+          sparkGain.connect(ctx.destination);
+          sparkSrc.start(now);
+
+          // 温暖治愈和弦（Fmaj7 柔和电钢音色）
+          const chord = [349.23, 440.00, 523.25, 659.25];
+          chord.forEach((freq, idx) => {
+            const t = now + 0.06 + idx * 0.055;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.065, t + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.88);
           });
         }
       } catch (e) {}
@@ -3008,7 +3205,7 @@
           localList.unshift({ ...record, tracking_no: '', express_company: '', created_at: new Date().toISOString() });
         }
         localStorage.setItem('gu_flower_orders', JSON.stringify(localList.slice(0, 20)));
-        localStorage.setItem('gu_last_query_key', orderCode);
+        localStorage.removeItem('gu_last_query_key');
       } catch (e) {}
 
       const cfg = getCloudConfig();
@@ -3186,17 +3383,11 @@
       document.getElementById('trackModalMask').classList.add('open');
       const input = document.getElementById('trackInput');
       const box = document.getElementById('trackResultBox');
+      try { localStorage.removeItem('gu_last_query_key'); } catch (e) {}
+      input.value = '';
       box.style.display = 'none';
-
-      const remembered = localStorage.getItem('gu_last_query_key') || '';
-      if (remembered && !input.value) {
-        input.value = remembered;
-      }
-      if (input.value.trim()) {
-        handleTrackSearch();
-      } else {
-        setTimeout(() => input.focus(), 100);
-      }
+      box.innerHTML = '';
+      setTimeout(() => input.focus(), 100);
     }
 
     function closeTrackModal() {
@@ -3300,6 +3491,7 @@
     let brandTapCount = 0;
     let brandTapTimer = null;
     let cachedAdminOrders = [];
+    let currentAdminPass = '';
 
     function handleBrandTap() {
       brandTapCount++;
@@ -3312,20 +3504,38 @@
     }
 
     function openAdminModal() {
+      try { sessionStorage.removeItem('gu_admin_pass'); } catch (e) {}
+      currentAdminPass = '';
+      cachedAdminOrders = [];
+      const passInput = document.getElementById('adminPasscodeInput');
+      const authBar = document.getElementById('adminAuthBar');
+      const listEl = document.getElementById('adminOrderList');
+      passInput.value = '';
+      authBar.style.display = 'flex';
+      listEl.style.display = 'none';
+      listEl.innerHTML = '';
       document.getElementById('adminModalMask').classList.add('open');
-      const savedPass = sessionStorage.getItem('gu_admin_pass') || '';
-      if (savedPass) {
-        document.getElementById('adminPasscodeInput').value = savedPass;
-        unlockAdmin();
-      }
+      setTimeout(() => passInput.focus(), 100);
     }
 
     function closeAdminModal() {
+      currentAdminPass = '';
+      cachedAdminOrders = [];
+      const passInput = document.getElementById('adminPasscodeInput');
+      const authBar = document.getElementById('adminAuthBar');
+      const listEl = document.getElementById('adminOrderList');
+      if (passInput) passInput.value = '';
+      if (authBar) authBar.style.display = 'flex';
+      if (listEl) {
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+      }
       document.getElementById('adminModalMask').classList.remove('open');
     }
 
     async function unlockAdmin() {
-      const pass = document.getElementById('adminPasscodeInput').value.trim();
+      const inputVal = document.getElementById('adminPasscodeInput').value.trim();
+      const pass = inputVal || currentAdminPass;
       if (!pass) {
         showToast('请输入管理暗号');
         return;
@@ -3348,12 +3558,12 @@
         });
 
         if (!res.ok) {
-          sessionStorage.removeItem('gu_admin_pass');
+          currentAdminPass = '';
           listEl.innerHTML = '<div style="color:#DC2626;font-size:13px;">管理暗号错误，无法读取名单。</div>';
           return;
         }
 
-        sessionStorage.setItem('gu_admin_pass', pass);
+        currentAdminPass = pass;
         document.getElementById('adminAuthBar').style.display = 'none';
         const orders = await res.json();
         cachedAdminOrders = Array.isArray(orders) ? orders : [];
@@ -3416,7 +3626,7 @@
       const label = `${o.name}（${o.order_code || o.id}）`;
       if (!confirm(`确定要删除这条记录吗？\n${label}`)) return;
 
-      const pass = sessionStorage.getItem('gu_admin_pass') || '';
+      const pass = currentAdminPass || '';
       const cfg = getCloudConfig();
       const normalizedId = typeof o.id === 'number'
         ? o.id
@@ -3480,7 +3690,7 @@
     async function updateOrderTracking(idx) {
       const o = cachedAdminOrders[idx];
       if (!o) return;
-      const pass = sessionStorage.getItem('gu_admin_pass') || '';
+      const pass = currentAdminPass || '';
       const comp = document.getElementById(`adm_comp_${idx}`).value.trim();
       const no = document.getElementById(`adm_no_${idx}`).value.trim();
       const cfg = getCloudConfig();
