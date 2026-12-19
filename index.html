@@ -6,37 +6,38 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#DCE6F2" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A101A" />
-  <title>GU · 云南限定</title>
-  <meta name="description" content="圣诞快乐呀，古又制作了一点新货，快点来发现我的小巧思，哈哈。" />
-  <meta property="og:title" content="GU · 云南限定" />
-  <meta property="og:description" content="圣诞快乐呀，古又制作了一点新货，快点来发现我的小巧思，哈哈。" />
+  <title>GU</title>
+  <meta name="description" content="空气中弥漫着圣诞味道，鲜花是送不了了，但是古又制作了一些新货，快点来发现我的小巧思吧，哈哈。" />
+  <meta property="og:title" content="GU" />
+  <meta property="og:description" content="空气中弥漫着圣诞味道，鲜花是送不了了，但是古又制作了一些新货，快点来发现我的小巧思吧，哈哈。" />
   <meta property="og:type" content="website" />
   <style>
     :root {
       color-scheme: light dark;
       /* Apple Liquid Glass — Winter Daylight (Light) */
       --bg-base: #DCE6F2;
-      --bg-grad: radial-gradient(120% 80% at 12% 8%, rgba(154, 198, 245, 0.52) 0%, transparent 55%),
+      --bg-grad: radial-gradient(120% 80% at 12% 8%, rgba(154, 198, 245, 0.54) 0%, transparent 55%),
                  radial-gradient(100% 70% at 88% 12%, rgba(224, 102, 102, 0.16) 0%, transparent 50%),
                  radial-gradient(110% 80% at 80% 86%, rgba(86, 165, 142, 0.24) 0%, transparent 56%),
                  radial-gradient(90% 70% at 15% 88%, rgba(242, 206, 140, 0.22) 0%, transparent 55%),
                  linear-gradient(180deg, #E6EEF8 0%, #D9E4F0 52%, #E3EAF2 100%);
       --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-card-solid: rgba(250, 252, 255, 0.92);
       --glass-bg-soft: rgba(255, 255, 255, 0.38);
-      --glass-border: rgba(255, 255, 255, 0.76);
-      --glass-border-subtle: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-subtle: rgba(255, 255, 255, 0.50);
       --glass-specular-top: rgba(255, 255, 255, 0.94);
       --glass-specular-bottom: rgba(130, 158, 192, 0.18);
       --glass-shadow: 0 24px 60px rgba(24, 48, 82, 0.12), 0 2px 12px rgba(24, 48, 82, 0.05);
       --glass-dock-shadow: 0 18px 42px rgba(20, 42, 74, 0.16), 0 2px 8px rgba(20, 42, 74, 0.06);
 
       --text-main: #1D1D1F;
-      --text-sub: rgba(29, 29, 31, 0.64);
+      --text-sub: rgba(29, 29, 31, 0.66);
       --text-muted: rgba(29, 29, 31, 0.42);
       --divider: rgba(29, 29, 31, 0.09);
 
-      --btn-primary-bg: rgba(28, 30, 34, 0.88);
+      --btn-primary-bg: rgba(28, 30, 34, 0.90);
       --btn-primary-text: #FFFFFF;
       --btn-primary-rim: rgba(255, 255, 255, 0.26);
 
@@ -55,6 +56,7 @@
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.32, 1.12, 0.36, 1);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -66,8 +68,9 @@
                    radial-gradient(110% 80% at 82% 88%, rgba(56, 112, 206, 0.26) 0%, transparent 56%),
                    radial-gradient(85% 65% at 16% 86%, rgba(214, 162, 78, 0.14) 0%, transparent 54%),
                    linear-gradient(180deg, #090F19 0%, #0E1726 52%, #0A111C 100%);
-        --glass-bg: rgba(28, 36, 48, 0.52);
-        --glass-bg-strong: rgba(34, 43, 58, 0.68);
+        --glass-bg: rgba(28, 36, 48, 0.54);
+        --glass-bg-strong: rgba(34, 43, 58, 0.72);
+        --glass-card-solid: rgba(26, 35, 48, 0.92);
         --glass-bg-soft: rgba(255, 255, 255, 0.07);
         --glass-border: rgba(255, 255, 255, 0.16);
         --glass-border-subtle: rgba(255, 255, 255, 0.10);
@@ -77,11 +80,11 @@
         --glass-dock-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.35);
 
         --text-main: #F5F5F7;
-        --text-sub: rgba(245, 245, 247, 0.68);
+        --text-sub: rgba(245, 245, 247, 0.70);
         --text-muted: rgba(245, 245, 247, 0.42);
         --divider: rgba(255, 255, 255, 0.10);
 
-        --btn-primary-bg: rgba(245, 245, 247, 0.92);
+        --btn-primary-bg: rgba(245, 245, 247, 0.94);
         --btn-primary-text: #111318;
         --btn-primary-rim: rgba(255, 255, 255, 0.65);
 
@@ -126,15 +129,15 @@
       padding: calc(18px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
       position: relative;
       overflow-x: hidden;
-      transition: padding-bottom 0.3s var(--spring);
+      transition: padding-bottom 0.35s var(--spring);
     }
 
     body.layer-two {
       align-items: flex-start;
-      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      padding-bottom: calc(112px + env(safe-area-inset-bottom));
     }
 
-    /* 冬季背景装饰层：柔光极光 + 底部远山松林剪影 + 分层飘雪 */
+    /* 冬季背景装饰层 */
     .winter-backdrop {
       position: fixed;
       inset: 0;
@@ -214,7 +217,6 @@
       overflow: hidden;
     }
 
-    /* 液体玻璃折射高光斜纹 */
     .liquid-shell::before {
       content: "";
       position: absolute;
@@ -232,19 +234,50 @@
       z-index: 1;
     }
 
-    /* 顶部栏 */
+    /* 顶部栏：左上放返回按钮（仅第二层），右上放带圣诞帽子的 GU 头像胶囊 */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 34px;
-      margin-bottom: 12px;
+      min-height: 36px;
+      margin-bottom: 10px;
     }
 
-    .top-left-group {
+    .top-left-slot {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-soft);
+      color: var(--text-main);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-specular-top);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-8px) scale(0.88);
+      transition: opacity 0.25s ease, transform 0.34s var(--spring);
+    }
+
+    .back-home-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    .back-home-btn:active {
+      transform: scale(0.92);
     }
 
     .brand-tag {
@@ -258,7 +291,7 @@
       color: var(--text-sub);
       cursor: pointer;
       user-select: none;
-      padding: 4px 10px 4px 6px;
+      padding: 5px 11px 5px 7px;
       border-radius: 999px;
       background: var(--glass-bg-soft);
       border: 1px solid var(--glass-border-subtle);
@@ -270,86 +303,93 @@
       transform: scale(0.95);
     }
 
-    .back-home-btn {
+    /* ==================== 层级容器：第一层 <-> 第二层丝滑过渡 ==================== */
+    .stage-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .layer-home {
+      transition: opacity 0.34s ease, transform 0.44s var(--spring);
+    }
+
+    .layer-home.is-hidden {
       display: none;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-border-subtle);
-      background: var(--glass-bg-soft);
-      color: var(--text-main);
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--glass-specular-top);
-      transition: transform 0.16s var(--spring), background 0.2s ease;
     }
 
-    .back-home-btn.visible {
-      display: inline-flex;
+    .layer-home.anim-enter {
+      animation: homeEnter 0.42s var(--spring);
     }
 
-    .back-home-btn:active {
-      transform: scale(0.92);
+    @keyframes homeEnter {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .top-holiday-pill {
+    /* 第二层横向滑动视口（逛逛 <-> 小角落 物理弹簧横滑） */
+    .layer-two-viewport {
       display: none;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--glass-bg-soft);
-      border: 1px solid var(--glass-border-subtle);
-      box-shadow: inset 0 1px 0 var(--glass-specular-top);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: transform 0.16s var(--spring);
+      width: 100%;
+      overflow: hidden;
+      transition: height 0.44s var(--spring);
     }
 
-    .top-holiday-pill.visible {
-      display: inline-flex;
-    }
-
-    .top-holiday-pill:active {
-      transform: scale(0.95);
-    }
-
-    /* 视图切换 */
-    .view-panel {
-      display: none;
-      animation: viewEnter 0.34s var(--spring);
-    }
-
-    .view-panel.active {
+    .layer-two-viewport.active {
       display: block;
+      animation: layerTwoEnter 0.42s var(--spring);
     }
 
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    @keyframes layerTwoEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .layer-two-track {
+      display: flex;
+      align-items: flex-start;
+      width: 200%;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.5s var(--spring);
+      will-change: transform;
+    }
+
+    .layer-two-track.show-corner {
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .layer-two-track.is-dragging {
+      transition: none !important;
+    }
+
+    .layer-pane {
+      width: 50%;
+      flex-shrink: 0;
+      padding: 2px 1px 4px;
+      transition: opacity 0.38s ease, transform 0.48s var(--spring);
+    }
+
+    .layer-pane.inactive-pane {
+      opacity: 0.38;
+      transform: scale(0.975);
+      pointer-events: none;
     }
 
     /* ==================== 第一层：首页 ==================== */
     .cover-hero {
-      padding: 18px 4px 6px;
+      padding: 20px 4px 8px;
       text-align: center;
     }
 
     .cover-avatar-wrap {
       position: relative;
-      width: 92px;
-      height: 92px;
-      margin: 4px auto 22px;
+      width: 96px;
+      height: 96px;
+      margin: 4px auto 26px;
     }
 
     .cover-avatar-circle {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       background: var(--glass-bg-strong);
       border: 1px solid var(--glass-border);
@@ -381,26 +421,19 @@
       color: var(--accent-ice);
     }
 
-    .cover-title {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin: 0 0 16px;
-      color: var(--text-main);
-    }
-
     .cover-copy {
-      font-size: 15.5px;
-      line-height: 1.78;
-      color: var(--text-sub);
-      margin: 0 auto 14px;
-      max-width: 310px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-main);
+      font-weight: 500;
+      margin: 0 auto 16px;
+      max-width: 320px;
     }
 
     .cover-sign {
       font-size: 13.5px;
       color: var(--text-muted);
-      margin: 0 0 28px;
+      margin: 0 0 30px;
       letter-spacing: 0.04em;
     }
 
@@ -431,24 +464,6 @@
       transform: scale(0.975);
     }
 
-    .btn-glass {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-soft);
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--glass-specular-top);
-      transition: transform 0.18s var(--spring), background 0.18s ease;
-    }
-
-    .btn-glass:active {
-      transform: scale(0.975);
-    }
-
     .btn-mini {
       padding: 6px 12px;
       border-radius: 999px;
@@ -467,22 +482,11 @@
       border-color: var(--btn-primary-rim);
     }
 
-    /* ==================== 第二层：逛逛（生日 + 圣诞延续） ==================== */
-    .section-eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--accent-pine);
-      margin-bottom: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    /* ==================== 第二层 A：逛逛 ==================== */
     .section-title {
       font-size: 23px;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 2px 0 6px;
       letter-spacing: -0.01em;
     }
 
@@ -597,7 +601,7 @@
       transform: translateX(16px);
     }
 
-    /* 3D 液体玻璃翻转卡片 */
+    /* ==================== 3D 液体玻璃翻转卡片（彻底修复 Safari/WebKit 镜像透出 Bug） ==================== */
     .flip-egg-scene {
       width: 100%;
       perspective: 1100px;
@@ -610,8 +614,8 @@
     .flip-egg-card {
       position: relative;
       width: 100%;
-      min-height: 274px;
-      transition: transform 0.72s var(--spring);
+      min-height: 278px;
+      transition: transform 0.62s cubic-bezier(0.42, 0.04, 0.24, 1);
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       cursor: pointer;
@@ -627,7 +631,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: var(--glass-bg-strong);
+      background: var(--glass-card-solid);
       border: 1px solid var(--glass-border);
       border-radius: 24px;
       padding: 16px 18px;
@@ -636,25 +640,50 @@
       justify-content: space-between;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      overflow: hidden;
       box-shadow:
-        0 14px 34px rgba(15, 30, 55, 0.09),
+        0 14px 34px rgba(15, 30, 55, 0.10),
         inset 0 1.5px 1px var(--glass-specular-top),
         inset 0 -1px 2px var(--glass-specular-bottom);
+      /* 双重保险：配合翻转过 90° 时自动隐藏背面，彻底杜绝 Safari 透字重影 */
+      transition: opacity 0.06s linear 0.19s, visibility 0.06s linear 0.19s;
+    }
+
+    .flip-egg-front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .flip-egg-back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .flip-egg-card.is-flipped .flip-egg-front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .flip-egg-card.is-flipped .flip-egg-back {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .flip-egg-face.xmas-tint::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 92% 8%, rgba(217, 56, 58, 0.08), transparent 42%),
-                  radial-gradient(circle at 10% 92%, rgba(45, 130, 108, 0.09), transparent 45%);
+      border-radius: 24px;
+      background: radial-gradient(circle at 92% 8%, rgba(217, 56, 58, 0.09), transparent 44%),
+                  radial-gradient(circle at 10% 92%, rgba(45, 130, 108, 0.10), transparent 46%);
       pointer-events: none;
-    }
-
-    .flip-egg-back {
-      transform: rotateY(180deg);
-      -webkit-transform: rotateY(180deg);
     }
 
     .flip-egg-header {
@@ -709,6 +738,8 @@
     .card-snow-overlay {
       position: absolute;
       inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease;
@@ -766,7 +797,7 @@
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 2px;
     }
 
     .phase-dot {
@@ -774,7 +805,7 @@
       height: 6px;
       border-radius: 50%;
       background: var(--divider);
-      transition: all 0.22s var(--spring);
+      transition: all 0.24s var(--spring);
     }
 
     .phase-dot.active {
@@ -964,42 +995,7 @@
     @keyframes heartBeatBig { 0%,100%{transform:scale(1)} 50%{transform:scale(1.32)} }
     @keyframes miniHeartFloatUp { 0%{transform:translateY(0) scale(0.6);opacity:0.95} 100%{transform:translateY(-14px) scale(1.05);opacity:0} }
 
-    /* 第二层底部快捷卡片入口 */
-    .quick-entry-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .quick-entry-card {
-      padding: 13px 14px;
-      border-radius: 18px;
-      border: 1px solid var(--glass-border-subtle);
-      background: var(--glass-bg-soft);
-      box-shadow: inset 0 1px 0 var(--glass-specular-top);
-      color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.16s var(--spring), background 0.18s ease;
-    }
-
-    .quick-entry-card:active {
-      transform: scale(0.97);
-    }
-
-    .quick-entry-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .quick-entry-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* ==================== 小角落（去称呼、图片主角、有内容才生成评论区） ==================== */
+    /* ==================== 第二层 B：小角落 ==================== */
     .moment-composer {
       background: var(--glass-bg-soft);
       border: 1px solid var(--glass-border);
@@ -1097,7 +1093,7 @@
       margin-bottom: 12px;
     }
 
-    /* 评论区：默认不渲染，有内容时才显现 */
+    /* 评论区：没人说就不生成，有人说才显现 */
     .moment-feed-section {
       display: none;
       margin-top: 20px;
@@ -1107,7 +1103,12 @@
 
     .moment-feed-section.has-items {
       display: block;
-      animation: viewEnter 0.3s var(--spring);
+      animation: fadeSlideUp 0.32s var(--spring);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .moment-feed-bar {
@@ -1170,15 +1171,15 @@
       color: var(--text-muted);
     }
 
-    /* ==================== Apple Liquid Glass 浮动底部栏（仅第二层显示） ==================== */
+    /* ==================== Apple Liquid Glass 悬浮底部栏（带液态滑动胶囊指示器） ==================== */
     .floating-dock {
       position: fixed;
       left: 50%;
       bottom: calc(16px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(24px);
+      transform: translateX(-50%) translateY(28px) scale(0.95);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       padding: 6px;
       border-radius: 999px;
       background: var(--glass-bg-strong);
@@ -1192,16 +1193,35 @@
       z-index: 50;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.34s var(--spring);
+      transition: opacity 0.28s ease, transform 0.38s var(--spring);
     }
 
     .floating-dock.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* 真正的弹性滑动液态胶囊 */
+    .dock-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--btn-primary-bg);
+      box-shadow:
+        0 4px 16px rgba(15, 25, 42, 0.20),
+        inset 0 1px 0 var(--btn-primary-rim);
+      z-index: 0;
+      transition: transform 0.46s var(--spring-bounce), width 0.42s var(--spring);
+      pointer-events: none;
+      will-change: transform, width;
     }
 
     .dock-item {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1214,17 +1234,24 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.22s var(--spring);
+      transition: color 0.26s ease, transform 0.16s var(--spring);
     }
 
     .dock-item.active {
-      background: var(--btn-primary-bg);
       color: var(--btn-primary-text);
-      box-shadow: 0 4px 14px rgba(15, 25, 42, 0.16), inset 0 1px 0 var(--btn-primary-rim);
     }
 
     .dock-item:active {
       transform: scale(0.95);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--divider);
+      margin: 0 2px;
+      position: relative;
+      z-index: 1;
     }
 
     /* ==================== Liquid Glass 弹窗 ==================== */
@@ -1419,223 +1446,202 @@
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <main class="liquid-shell">
-    <!-- 顶部栏：首页仅留左上角戴红圣诞帽的小人 GU；第二层才显示返回与节日状态 -->
+    <!-- 顶部栏：左上为返回按钮（第二层浮现），右上为带红色圣诞帽子的 GU 头像 -->
     <header class="top-bar">
-      <div class="top-left-group">
+      <div class="top-left-slot">
         <button class="back-home-btn" id="backHomeBtn" onclick="switchView('home')" aria-label="返回首页">‹</button>
-        <div class="brand-tag" onclick="handleBrandTap()" title="GU">
-          <!-- 左上角小人 + 红色圣诞帽 -->
-          <svg width="20" height="22" viewBox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- 红色圣诞帽 -->
-            <path d="M7.5 10.5 C9.2 3.8, 17.5 2.4, 21.5 7.4 L18.4 10.8 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="1.5" stroke-linejoin="round"/>
-            <rect x="6" y="9.8" width="13.5" height="3.2" rx="1.6" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.3"/>
-            <circle cx="22" cy="8.2" r="2.1" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.3"/>
-            <!-- 戴眼镜小人 -->
-            <path d="M6.8 13.5v3.8a6.2 6.2 0 0 0 12.4 0v-3.8" stroke="var(--svg-ink)" stroke-width="1.8" stroke-linecap="round"/>
-            <rect x="7.8" y="14.5" width="4" height="3" rx="0.9" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <rect x="14.2" y="14.5" width="4" height="3" rx="0.9" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <path d="M11.8 16h2.4" stroke="var(--svg-ink)" stroke-width="1.6"/>
-          </svg>
-          <span>GU</span>
-        </div>
       </div>
 
-      <button class="top-holiday-pill" id="topTrackPill" onclick="openTrackModal()">
-        <span>查单号</span>
-      </button>
+      <div class="brand-tag" onclick="handleBrandTap()" title="GU">
+        <svg width="20" height="22" viewBox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 10.5 C9.2 3.8, 17.5 2.4, 21.5 7.4 L18.4 10.8 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="6" y="9.8" width="13.5" height="3.2" rx="1.6" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.3"/>
+          <circle cx="22" cy="8.2" r="2.1" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.3"/>
+          <path d="M6.8 13.5v3.8a6.2 6.2 0 0 0 12.4 0v-3.8" stroke="var(--svg-ink)" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="7.8" y="14.5" width="4" height="3" rx="0.9" stroke="var(--svg-ink)" stroke-width="1.6"/>
+          <rect x="14.2" y="14.5" width="4" height="3" rx="0.9" stroke="var(--svg-ink)" stroke-width="1.6"/>
+          <path d="M11.8 16h2.4" stroke="var(--svg-ink)" stroke-width="1.6"/>
+        </svg>
+        <span>GU</span>
+      </div>
     </header>
 
-    <!-- ==================== 第一层：极简首页（只有一个“进来逛逛”） ==================== -->
-    <section class="view-panel active" id="viewHome">
-      <div class="cover-hero">
-        <div class="cover-avatar-wrap">
-          <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜、戴红色圣诞帽的微笑人物形象">
-            <svg width="62" height="66" viewBox="0 0 56 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- 红色圣诞帽 -->
-              <path d="M16.5 22.5 C19.5 9.5, 36.5 6.5, 45.5 16.5 L39.5 23 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M23 14.5 C27 12.2, 33 12.2, 37.5 14.8" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
-              <rect x="14" y="20.5" width="27.5" height="5.6" rx="2.8" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.8"/>
-              <circle cx="46.5" cy="18.2" r="3.6" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.8"/>
-
-              <!-- 原反戴帽帽檐 -->
-              <path d="M38.5 26.2h7.2c0.4 2.1-2 3.6-6.5 3.6" stroke="var(--svg-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- 脸庞、眼镜、微笑 -->
-              <path d="M17.5 26.5v9.5a10.5 10.5 0 0 0 21 0v-9.5" stroke="var(--svg-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="19.5" y="30" width="6.8" height="4.8" rx="1.4" stroke="var(--svg-ink)" stroke-width="2"/>
-              <rect x="29.7" y="30" width="6.8" height="4.8" rx="1.4" stroke="var(--svg-ink)" stroke-width="2"/>
-              <path d="M26.3 32.4h3.4" stroke="var(--svg-ink)" stroke-width="2"/>
-              <path d="M24 40.5c1.8 2.3 6.2 2.3 8 0" stroke="var(--svg-ink)" stroke-width="2.1" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <!-- 精致雪花徽章 -->
-          <span class="avatar-snow-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
-              <path d="M10 4l2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>
-            </svg>
-          </span>
-        </div>
-
-        <h1 class="cover-title">大爷去也</h1>
-
-        <p class="cover-copy">圣诞快乐呀，古又制作了一点新货，快点来发现我的小巧思，哈哈。</p>
-
-        <div class="cover-sign">—— 古</div>
-
-        <button class="btn-primary" onclick="enterLayerTwo()">进来逛逛</button>
-      </div>
-    </section>
-
-    <!-- ==================== 第二层 A：逛逛（生日 + 圣诞延续卡片） ==================== -->
-    <section class="view-panel" id="viewExplore">
-      <div class="section-eyebrow">
-        <span>❄</span>
-        <span>YUNNAN LIMITED · DEC</span>
-      </div>
-      <h2 class="section-title">选个生日翻翻看</h2>
-      <p class="section-desc">点小图有互动，点空白处或底部翻面。</p>
-
-      <div class="date-grid">
-        <select class="select-box" id="birthYear" onchange="onYearOrMonthChange()"></select>
-        <select class="select-box" id="birthMonth" onchange="onYearOrMonthChange()"></select>
-        <select class="select-box" id="birthDay" onchange="onBirthdayChange(true)"></select>
-      </div>
-
-      <div class="xmas-toggle-row">
-        <span class="xmas-label-left">
-          <span>🎄</span>
-          <span id="xmasRowLabel">圣诞延续模式</span>
-        </span>
-        <div class="xmas-switch" onclick="toggleXmasMode()" role="switch" aria-checked="true" id="xmasSwitchBtn">
-          <div class="switch-track on" id="xmasSwitchTrack">
-            <div class="switch-thumb"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4 面循环翻转卡片 -->
-      <div class="flip-egg-scene xmas-on" id="flipEggScene">
-        <div class="note-burst-layer" id="exploreNoteLayer"></div>
-        <div class="flip-egg-card" id="flipEggCard" onclick="handleCardTap(event)">
-          <!-- 正面（phase 0 或 phase 2） -->
-          <div class="flip-egg-face xmas-tint" id="flipFaceFront">
-            <div class="flip-egg-header">
-              <span id="eggHeaderFront">FLOWER CARD · 生辰花签</span>
-              <span id="eggTagFront">TO · 朋友</span>
+    <div class="stage-container">
+      <!-- ==================== 第一层：极简首页 ==================== -->
+      <section class="layer-home" id="viewHome">
+        <div class="cover-hero">
+          <div class="cover-avatar-wrap">
+            <div class="cover-avatar-circle" aria-label="反戴帽子、戴眼镜、戴红色圣诞帽的微笑人物形象">
+              <svg width="64" height="68" viewBox="0 0 56 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 22.5 C19.5 9.5, 36.5 6.5, 45.5 16.5 L39.5 23 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M23 14.5 C27 12.2, 33 12.2, 37.5 14.8" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
+                <rect x="14" y="20.5" width="27.5" height="5.6" rx="2.8" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.8"/>
+                <circle cx="46.5" cy="18.2" r="3.6" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.8"/>
+                <path d="M38.5 26.2h7.2c0.4 2.1-2 3.6-6.5 3.6" stroke="var(--svg-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 26.5v9.5a10.5 10.5 0 0 0 21 0v-9.5" stroke="var(--svg-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="19.5" y="30" width="6.8" height="4.8" rx="1.4" stroke="var(--svg-ink)" stroke-width="2"/>
+                <rect x="29.7" y="30" width="6.8" height="4.8" rx="1.4" stroke="var(--svg-ink)" stroke-width="2"/>
+                <path d="M26.3 32.4h3.4" stroke="var(--svg-ink)" stroke-width="2"/>
+                <path d="M24 40.5c1.8 2.3 6.2 2.3 8 0" stroke="var(--svg-ink)" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div class="flip-egg-front-body" id="flipFrontBody">
-              <div class="card-snow-overlay" aria-hidden="true">
-                <svg width="100%" height="100%" viewBox="0 0 320 190" fill="none">
-                  <circle cx="26" cy="24" r="2.2" fill="var(--accent-ice)" opacity="0.35"/>
-                  <circle cx="76" cy="52" r="1.6" fill="var(--accent-ice)" opacity="0.28"/>
-                  <circle cx="280" cy="28" r="2.4" fill="var(--accent-ice)" opacity="0.35"/>
-                  <circle cx="246" cy="82" r="1.8" fill="var(--accent-ice)" opacity="0.28"/>
-                  <circle cx="46" cy="142" r="2" fill="var(--accent-ice)" opacity="0.28"/>
-                  <circle cx="286" cy="150" r="1.8" fill="var(--accent-ice)" opacity="0.3"/>
-                  <path d="M294 22 L294 30 M290 26 L298 26" stroke="var(--accent-ice)" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
-                  <path d="M24 92 L24 98 M21 95 L27 95" stroke="var(--accent-ice)" stroke-opacity="0.42" stroke-width="1.3" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="svg-stage-wrap" id="flipFrontSvgWrap">
-                <div id="flipFrontSvgSlot"></div>
-                <div class="xmas-hat-overlay" id="xmasHatOverlay" aria-hidden="true">
-                  <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
-                    <path d="M4 17 C6 8, 16 4, 22 10 L19 17 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="1.6" stroke-linejoin="round"/>
-                    <rect x="2" y="16" width="19" height="4.5" rx="2.2" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.5"/>
-                    <circle cx="23.5" cy="11" r="2.5" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.4"/>
-                  </svg>
+            <span class="avatar-snow-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                <path d="M10 4l2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>
+              </svg>
+            </span>
+          </div>
+
+          <p class="cover-copy">空气中弥漫着圣诞味道，鲜花是送不了了，但是古又制作了一些新货，快点来发现我的小巧思吧，哈哈。</p>
+
+          <div class="cover-sign">—— 古</div>
+
+          <button class="btn-primary" onclick="enterLayerTwo()">进来逛逛</button>
+        </div>
+      </section>
+
+      <!-- ==================== 第二层：横向滑动视口（逛逛 <-> 小角落） ==================== -->
+      <div class="layer-two-viewport" id="layerTwoViewport">
+        <div class="layer-two-track" id="layerTwoTrack">
+
+          <!-- 面板 1：逛逛 -->
+          <section class="layer-pane" id="paneExplore">
+            <h2 class="section-title">选个生日翻翻看</h2>
+            <p class="section-desc">点小图有互动，点空白处或底部翻面。</p>
+
+            <div class="date-grid">
+              <select class="select-box" id="birthYear" onchange="onYearOrMonthChange()"></select>
+              <select class="select-box" id="birthMonth" onchange="onYearOrMonthChange()"></select>
+              <select class="select-box" id="birthDay" onchange="onBirthdayChange(true)"></select>
+            </div>
+
+            <div class="xmas-toggle-row">
+              <span class="xmas-label-left">
+                <span>🎄</span>
+                <span id="xmasRowLabel">圣诞延续模式</span>
+              </span>
+              <div class="xmas-switch" onclick="toggleXmasMode()" role="switch" aria-checked="true" id="xmasSwitchBtn">
+                <div class="switch-track on" id="xmasSwitchTrack">
+                  <div class="switch-thumb"></div>
                 </div>
               </div>
-              <div class="flip-egg-hint" id="flipFrontHint">点卡片翻面 ↻</div>
             </div>
-          </div>
 
-          <!-- 背面（phase 1 或 phase 3） -->
-          <div class="flip-egg-face flip-egg-back xmas-tint" id="flipFaceBack">
-            <div class="flip-egg-header">
-              <span id="eggHeaderBack">FLOWER CARD · 生辰花签</span>
-              <span id="eggTagBack">TO · 朋友</span>
+            <!-- 4 面循环翻转卡片 -->
+            <div class="flip-egg-scene xmas-on" id="flipEggScene">
+              <div class="note-burst-layer" id="exploreNoteLayer"></div>
+              <div class="flip-egg-card" id="flipEggCard" onclick="handleCardTap(event)">
+                <!-- 正面（phase 0 或 phase 2） -->
+                <div class="flip-egg-face flip-egg-front xmas-tint" id="flipFaceFront">
+                  <div class="flip-egg-header">
+                    <span id="eggHeaderFront">FLOWER CARD · 生辰花签</span>
+                    <span id="eggTagFront">TO · 朋友</span>
+                  </div>
+                  <div class="flip-egg-front-body" id="flipFrontBody">
+                    <div class="card-snow-overlay" aria-hidden="true">
+                      <svg width="100%" height="100%" viewBox="0 0 320 190" fill="none">
+                        <circle cx="26" cy="24" r="2.2" fill="var(--accent-ice)" opacity="0.35"/>
+                        <circle cx="76" cy="52" r="1.6" fill="var(--accent-ice)" opacity="0.28"/>
+                        <circle cx="280" cy="28" r="2.4" fill="var(--accent-ice)" opacity="0.35"/>
+                        <circle cx="246" cy="82" r="1.8" fill="var(--accent-ice)" opacity="0.28"/>
+                        <circle cx="46" cy="142" r="2" fill="var(--accent-ice)" opacity="0.28"/>
+                        <circle cx="286" cy="150" r="1.8" fill="var(--accent-ice)" opacity="0.3"/>
+                        <path d="M294 22 L294 30 M290 26 L298 26" stroke="var(--accent-ice)" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M24 92 L24 98 M21 95 L27 95" stroke="var(--accent-ice)" stroke-opacity="0.42" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div class="svg-stage-wrap" id="flipFrontSvgWrap">
+                      <div id="flipFrontSvgSlot"></div>
+                      <div class="xmas-hat-overlay" id="xmasHatOverlay" aria-hidden="true">
+                        <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+                          <path d="M4 17 C6 8, 16 4, 22 10 L19 17 Z" fill="#D9383A" stroke="var(--svg-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+                          <rect x="2" y="16" width="19" height="4.5" rx="2.2" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.5"/>
+                          <circle cx="23.5" cy="11" r="2.5" fill="#FFFFFF" stroke="var(--svg-ink)" stroke-width="1.4"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="flip-egg-hint" id="flipFrontHint">点卡片翻面 ↻</div>
+                  </div>
+                </div>
+
+                <!-- 背面（phase 1 或 phase 3） -->
+                <div class="flip-egg-face flip-egg-back xmas-tint" id="flipFaceBack">
+                  <div class="flip-egg-header">
+                    <span id="eggHeaderBack">FLOWER CARD · 生辰花签</span>
+                    <span id="eggTagBack">TO · 朋友</span>
+                  </div>
+                  <div class="flip-egg-back-body" id="eggBackMessage">
+                    <span class="xmas-tag-line" id="eggBackSubTag" style="display:none;"></span>
+                    <span id="eggBackText"></span>
+                  </div>
+                  <div class="flip-egg-footer">
+                    <span class="flip-egg-hint" id="flipBackHint">继续点卡片 ↺</span>
+                    <span>—— 古</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="flip-egg-back-body" id="eggBackMessage">
-              <span class="xmas-tag-line" id="eggBackSubTag" style="display:none;"></span>
-              <span id="eggBackText"></span>
+
+            <div class="phase-dots" id="phaseDots"></div>
+          </section>
+
+          <!-- 面板 2：小角落 -->
+          <section class="layer-pane inactive-pane" id="paneCorner">
+            <h2 class="section-title">小角落</h2>
+            <p class="section-desc">po 张照片就行，想说话再写。</p>
+
+            <div class="moment-composer">
+              <label class="photo-dropzone" id="photoDropzone" for="momentPhotoInput">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 21"/>
+                </svg>
+                <span class="photo-dropzone-title">选一张照片</span>
+                <span class="photo-dropzone-sub">自动压缩，不占空间</span>
+                <input type="file" id="momentPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoPicked(event)" />
+              </label>
+
+              <div class="photo-preview-wrap" id="photoPreviewWrap">
+                <img id="photoPreviewImg" src="" alt="预览照片" />
+                <span class="photo-size-chip" id="photoSizeChip"></span>
+                <button type="button" class="photo-remove-btn" onclick="clearPickedPhoto()" title="移除图片">✕</button>
+              </div>
+
+              <textarea class="textarea-box" id="momentContent" maxlength="300" placeholder="想说点什么（也可以不写）"></textarea>
+
+              <button class="btn-primary" id="momentSubmitBtn" onclick="submitMoment()">发出来</button>
             </div>
-            <div class="flip-egg-footer">
-              <span class="flip-egg-hint" id="flipBackHint">继续点卡片 ↺</span>
-              <span>—— 古</span>
+
+            <!-- 评论区：默认不显示，有内容才渲染 -->
+            <div class="moment-feed-section" id="momentFeedSection">
+              <div class="moment-feed-bar">
+                <span class="moment-feed-count" id="momentCountLabel"></span>
+                <button class="btn-mini" onclick="loadMoments()">刷新</button>
+              </div>
+              <div class="moment-list" id="momentList"></div>
             </div>
-          </div>
+          </section>
+
         </div>
       </div>
-
-      <div class="phase-dots" id="phaseDots"></div>
-
-      <div class="quick-entry-row">
-        <button class="quick-entry-card" onclick="switchView('corner')">
-          <div class="quick-entry-title">收到花了吗</div>
-          <div class="quick-entry-sub">去小角落 po 张图 ›</div>
-        </button>
-        <button class="quick-entry-card" onclick="openTrackModal()">
-          <div class="quick-entry-title">快递单号</div>
-          <div class="quick-entry-sub">查一下物流进度 ›</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 第二层 B：小角落（极简、无称呼、有图/有话才出评论区） ==================== -->
-    <section class="view-panel" id="viewCorner">
-      <div class="section-eyebrow">
-        <span>✦</span>
-        <span>CORNER</span>
-      </div>
-      <h2 class="section-title">小角落</h2>
-      <p class="section-desc">po 张照片就行，想说话再写。</p>
-
-      <div class="moment-composer">
-        <label class="photo-dropzone" id="photoDropzone" for="momentPhotoInput">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="4"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <path d="M21 15l-5-5L5 21"/>
-          </svg>
-          <span class="photo-dropzone-title">选一张照片</span>
-          <span class="photo-dropzone-sub">自动压缩，不占空间</span>
-          <input type="file" id="momentPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoPicked(event)" />
-        </label>
-
-        <div class="photo-preview-wrap" id="photoPreviewWrap">
-          <img id="photoPreviewImg" src="" alt="预览照片" />
-          <span class="photo-size-chip" id="photoSizeChip"></span>
-          <button type="button" class="photo-remove-btn" onclick="clearPickedPhoto()" title="移除图片">✕</button>
-        </div>
-
-        <textarea class="textarea-box" id="momentContent" maxlength="300" placeholder="想说点什么（也可以不写）"></textarea>
-
-        <button class="btn-primary" id="momentSubmitBtn" onclick="submitMoment()">发出来</button>
-      </div>
-
-      <!-- 评论区：默认隐藏，有内容时才渲染 -->
-      <div class="moment-feed-section" id="momentFeedSection">
-        <div class="moment-feed-bar">
-          <span class="moment-feed-count" id="momentCountLabel"></span>
-          <button class="btn-mini" onclick="loadMoments()">刷新</button>
-        </div>
-        <div class="moment-list" id="momentList"></div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- ==================== 浮动 Liquid Glass 底部栏（仅第二层显示） ==================== -->
+  <!-- ==================== 集成后的底部 Liquid Glass 浮动导航（带液态滑动胶囊） ==================== -->
   <nav class="floating-dock" id="floatingDock" aria-label="底部导航">
-    <button class="dock-item active" data-dock="explore" onclick="switchView('explore')">
+    <div class="dock-indicator" id="dockIndicator"></div>
+    <button class="dock-item active" id="dockExplore" data-dock="explore" onclick="switchView('explore')">
       <span>❄</span>
       <span>逛逛</span>
     </button>
-    <button class="dock-item" data-dock="corner" onclick="switchView('corner')">
+    <button class="dock-item" id="dockCorner" data-dock="corner" onclick="switchView('corner')">
       <span>✦</span>
       <span>小角落</span>
     </button>
-    <button class="dock-item" data-dock="track" onclick="openTrackModal()">
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="dock-item" id="dockTrack" data-dock="track" onclick="openTrackModal()">
       <span>📦</span>
       <span>快递单号</span>
     </button>
@@ -1716,7 +1722,7 @@
 
     /**
      * =========================================================================
-     * 2. 原有 11 套极简线条 SVG（适配深浅色系统主题）+ 圣诞延续祝福
+     * 2. 原有 11 套极简线条 SVG（适配深浅系统主题）+ 圣诞延续祝福
      * =========================================================================
      */
     const DACHSHUND_SVG = `
@@ -2191,7 +2197,7 @@
 
     /**
      * =========================================================================
-     * 3. 冬季氛围飘雪与层级导航（第一层极简，第二层浮现工具栏）
+     * 3. 飘雪 + 横向丝滑切换引擎 + 液态胶囊 Dock 定位 + 手势左右滑
      * =========================================================================
      */
     const state = {
@@ -2207,7 +2213,6 @@
     function initSnow() {
       const wrap = document.getElementById('snowLayer');
       if (!wrap) return;
-      // 细腻圆雪花（分近中远三层景深）
       for (let i = 0; i < 28; i++) {
         const dot = document.createElement('span');
         dot.className = 'snow-flake';
@@ -2223,7 +2228,6 @@
         if (depth > 0.8) dot.style.filter = 'blur(1px)';
         wrap.appendChild(dot);
       }
-      // 稀疏精致冰晶雪花
       const crystals = ['❄', '❅', '✦'];
       for (let j = 0; j < 10; j++) {
         const flake = document.createElement('span');
@@ -2239,32 +2243,159 @@
       }
     }
 
+    function updateViewportHeight() {
+      const vp = document.getElementById('layerTwoViewport');
+      if (!vp || !vp.classList.contains('active')) return;
+      const activePane = state.currentView === 'corner'
+        ? document.getElementById('paneCorner')
+        : document.getElementById('paneExplore');
+      if (activePane) {
+        vp.style.height = `${activePane.offsetHeight + 4}px`;
+      }
+    }
+
+    function updateDockIndicator(targetName) {
+      const dock = document.getElementById('floatingDock');
+      const indicator = document.getElementById('dockIndicator');
+      const btnId = targetName === 'corner' ? 'dockCorner' : 'dockExplore';
+      const activeBtn = document.getElementById(btnId);
+      if (!dock || !indicator || !activeBtn) return;
+
+      const left = activeBtn.offsetLeft;
+      const width = activeBtn.offsetWidth;
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    }
+
     function enterLayerTwo() {
       switchView('explore');
     }
 
     function switchView(viewName) {
+      const prevView = state.currentView;
       state.currentView = viewName;
-      document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
-      const map = { home: 'viewHome', explore: 'viewExplore', corner: 'viewCorner' };
-      const target = document.getElementById(map[viewName] || 'viewHome');
-      if (target) target.classList.add('active');
 
-      const isLayerTwo = viewName !== 'home';
-      document.body.classList.toggle('layer-two', isLayerTwo);
-      document.getElementById('floatingDock').classList.toggle('visible', isLayerTwo);
-      document.getElementById('backHomeBtn').classList.toggle('visible', isLayerTwo);
-      document.getElementById('topTrackPill').classList.toggle('visible', isLayerTwo);
+      const homeEl = document.getElementById('viewHome');
+      const vp = document.getElementById('layerTwoViewport');
+      const track = document.getElementById('layerTwoTrack');
+      const paneExplore = document.getElementById('paneExplore');
+      const paneCorner = document.getElementById('paneCorner');
+      const dock = document.getElementById('floatingDock');
+      const backBtn = document.getElementById('backHomeBtn');
+
+      if (viewName === 'home') {
+        document.body.classList.remove('layer-two');
+        dock.classList.remove('visible');
+        backBtn.classList.remove('visible');
+        vp.classList.remove('active');
+        vp.style.height = '';
+        homeEl.classList.remove('is-hidden');
+        homeEl.classList.remove('anim-enter');
+        void homeEl.offsetWidth;
+        homeEl.classList.add('anim-enter');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // 进入第二层（逛逛 或 小角落）
+      document.body.classList.add('layer-two');
+      homeEl.classList.add('is-hidden');
+      const wasHome = prevView === 'home';
+      if (wasHome) {
+        vp.classList.add('active');
+      }
+
+      const isCorner = viewName === 'corner';
+      track.classList.toggle('show-corner', isCorner);
+      paneExplore.classList.toggle('inactive-pane', isCorner);
+      paneCorner.classList.toggle('inactive-pane', !isCorner);
 
       document.querySelectorAll('.dock-item').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-dock') === viewName);
       });
 
-      if (viewName === 'corner') {
+      backBtn.classList.add('visible');
+      dock.classList.add('visible');
+
+      requestAnimationFrame(() => {
+        updateDockIndicator(viewName);
+        updateViewportHeight();
+      });
+
+      if (isCorner) {
         loadMoments();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // 支持第二层手指左右轻滑切换（逛逛 <-> 小角落）
+    function initSwipeGesture() {
+      const vp = document.getElementById('layerTwoViewport');
+      const track = document.getElementById('layerTwoTrack');
+      if (!vp || !track) return;
+
+      let startX = 0, startY = 0, dx = 0, dragging = false, lockedAxis = '';
+
+      vp.addEventListener('touchstart', (e) => {
+        if (state.currentView === 'home' || e.touches.length !== 1) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (['select', 'input', 'textarea'].includes(tag)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dx = 0;
+        dragging = true;
+        lockedAxis = '';
+      }, { passive: true });
+
+      vp.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        const curX = e.touches[0].clientX;
+        const curY = e.touches[0].clientY;
+        const diffX = curX - startX;
+        const diffY = curY - startY;
+
+        if (!lockedAxis) {
+          if (Math.abs(diffX) > 10 || Math.abs(diffY) > 10) {
+            lockedAxis = Math.abs(diffX) > Math.abs(diffY) * 1.15 ? 'x' : 'y';
+          }
+        }
+        if (lockedAxis !== 'x') return;
+
+        dx = diffX;
+        const baseOffset = state.currentView === 'corner' ? -vp.offsetWidth : 0;
+        let nextPx = baseOffset + dx;
+        // 边缘轻微阻尼
+        if (nextPx > 0) nextPx *= 0.25;
+        if (nextPx < -vp.offsetWidth) nextPx = -vp.offsetWidth + (nextPx + vp.offsetWidth) * 0.25;
+
+        track.classList.add('is-dragging');
+        track.style.transform = `translate3d(${nextPx}px, 0, 0)`;
+      }, { passive: true });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('is-dragging');
+        track.style.transform = '';
+        if (lockedAxis === 'x' && Math.abs(dx) > 56) {
+          if (dx < 0 && state.currentView === 'explore') {
+            switchView('corner');
+          } else if (dx > 0 && state.currentView === 'corner') {
+            switchView('explore');
+          }
+        }
+      };
+
+      vp.addEventListener('touchend', endDrag, { passive: true });
+      vp.addEventListener('touchcancel', endDrag, { passive: true });
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.currentView !== 'home') {
+        updateDockIndicator(state.currentView);
+        updateViewportHeight();
+      }
+    });
 
     /**
      * =========================================================================
@@ -2476,7 +2607,6 @@
         if (partNode) clickedPart = partNode.getAttribute('data-part') || '';
       }
 
-      // 在第 0 面直接点中互动小图部位时，原地触发动画和音效，不立刻翻走，方便反复玩（如狂捏腊肠犬）
       if (state.cardPhase === 0 && egg && clickedPart) {
         const curSvg = document.querySelector('#flipFrontSvgSlot .egg-art-svg');
         if (curSvg) animateEggSvgPart(curSvg, egg, clickedPart);
@@ -2815,11 +2945,14 @@
             if (!blob) return showToast('图片处理失败，换一张试试');
             state.pickedPhotoBlob = blob;
             state.pickedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-            document.getElementById('photoPreviewImg').src = state.pickedPhotoDataUrl;
+            const previewEl = document.getElementById('photoPreviewImg');
+            previewEl.onload = () => updateViewportHeight();
+            previewEl.src = state.pickedPhotoDataUrl;
             document.getElementById('photoPreviewWrap').classList.add('show');
             document.getElementById('photoDropzone').classList.add('hidden');
             const kb = Math.max(1, Math.round(blob.size / 1024));
             document.getElementById('photoSizeChip').textContent = `${kb} KB`;
+            requestAnimationFrame(updateViewportHeight);
           }, 'image/jpeg', 0.78);
         };
         img.src = reader.result;
@@ -2835,6 +2968,7 @@
       document.getElementById('photoDropzone').classList.remove('hidden');
       document.getElementById('photoPreviewImg').src = '';
       document.getElementById('photoSizeChip').textContent = '';
+      requestAnimationFrame(updateViewportHeight);
     }
 
     function getLocalMoments() {
@@ -2877,12 +3011,12 @@
         items = getLocalMoments();
       }
 
-      // 过滤掉既没图也没字的无效空项
       items = items.filter(it => (it.image_url && it.image_url.trim()) || (it.content && it.content.trim()));
 
       if (!items.length) {
         feedSection.classList.remove('has-items');
         listEl.innerHTML = '';
+        requestAnimationFrame(updateViewportHeight);
         return;
       }
 
@@ -2892,7 +3026,7 @@
         const hasText = !!(item.content && item.content.trim());
         return `
           <article class="moment-card">
-            ${hasImg ? `<img class="moment-img" src="${escapeHtml(item.image_url)}" alt="照片" loading="lazy" onclick="openLightbox(this.src)" />` : ''}
+            ${hasImg ? `<img class="moment-img" src="${escapeHtml(item.image_url)}" alt="照片" loading="lazy" onload="updateViewportHeight()" onclick="openLightbox(this.src)" />` : ''}
             ${hasText ? `<div class="moment-text${hasImg ? '' : ' no-img'}">${escapeHtml(item.content)}</div>` : ''}
             <div class="moment-meta">
               <span>${formatShortTime(item.created_at)}</span>
@@ -2902,6 +3036,7 @@
       }).join('');
 
       feedSection.classList.add('has-items');
+      requestAnimationFrame(updateViewportHeight);
     }
 
     async function submitMoment() {
@@ -2940,7 +3075,6 @@
             }
           }
 
-          // author 传空字符串以兼容已建好的 not null 表字段，前端无需填写称呼
           const postRes = await fetch(`${cfg.url}/rest/v1/${cfg.momentsTable}`, {
             method: 'POST',
             headers: {
@@ -3109,7 +3243,7 @@
 
     /**
      * =========================================================================
-     * 8. 隐藏后台管理（连点左上角 GU 五次 或 ?admin=1）
+     * 8. 隐藏后台管理（连点右上角 GU 五次 或 ?admin=1）
      * =========================================================================
      */
     let brandTapCount = 0;
@@ -3285,6 +3419,7 @@
     // 启动初始化
     initSnow();
     initSelectors();
+    initSwipeGesture();
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       openAdminModal();
     }
